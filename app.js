@@ -11,12 +11,13 @@ const colorOf = h => TEA[h.tea[0]]?.[1] || "#66757a";
 /* ---------- 영업 상태 (한국 시각) ---------- */
 function now() {
   const d = new Date(Date.now() + 9 * 3600e3);
-  return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  return { day: d.getUTCDay(), date: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
 }
 const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const hoursOn = (h, day) => h.closed.includes(day) ? null : h.except?.[day] || h.hours;
 function status(h) {
-  const { day, min } = now(), t = hoursOn(h, day);
+  const { day, min, date } = now(), t = hoursOn(h, day);
+  if (h.until && date > h.until) return ["shut", "이전 준비 중"];
   if (!t) return ["shut", "오늘 휴무"];
   if (min < toMin(t[0])) return ["open", `오늘 ${t[0]}에 열어요`];
   if (min < toMin(t[1])) return ["open", `${t[1]}까지 열어요`];
