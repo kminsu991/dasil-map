@@ -9,6 +9,7 @@
    photo  : 직접 찍은 사진 경로를 넣으면 그림 대신 사진이 나옵니다. 예) photo:"photos/yawon.jpg"
    hours  : [여는 시간, 닫는 시간], closed : 쉬는 요일 (0 일요일 ~ 6 토요일)
    except : 요일별로 다른 시간. 예) {0:["11:00","20:00"]}
+   ask    : 자료가 엇갈려 여는지 확실하지 않은 요일. 이날은 '영업 확인 필요'로 나옵니다. 예) [3]
    until  : 이 날짜가 지나면 '이전 준비 중'으로 나옵니다. 예) "2026-12-20"
    quiet  : quiet 조용 / mid 보통 / busy 붐빔 / none 정보 부족
    park   : yes 주차 가능 / near 주변에 주차 / none 확인 필요
@@ -26,14 +27,14 @@ const HOUSES = [
     solo:"혼자 간 후기가 많아요.", src:[dc("huPoPlyrpoGZ")] },
 
   { id:"gyurae", name:"규래차", region:"city", lat:33.5150638, lng:126.5195046, addr:"제주시 무근성길 36", tel:"0507-1392-0392",
-    hours:["12:00","19:00"], closed:[3], hoursNote:"마지막 주문은 17:30이에요. 마지막 주문을 16:30으로, 쉬는 날을 화요일로 적은 곳도 있어 확인이 필요해요.", tea:["herb"], mood:["neat"], scene:"table",
+    hours:["12:00","19:00"], closed:[3], ask:[2], hoursNote:"마지막 주문은 17:30이에요. 마지막 주문을 16:30으로, 쉬는 날을 화요일로 적은 곳도 있어 확인이 필요해요.", tea:["herb"], mood:["neat"], scene:"table",
     desc:"말린 탱자 속에 찻잎을 채워 우리는 원도심의 작은 찻집.",
     menu:["1인 찻자리 13,800원 (차, 빙수, 다식)"],
     quiet:"quiet", quietNote:"차분하고 조용하다는 후기가 있어요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
     solo:"1인 찻자리가 있어요.", cls:"다도 체험이 가능한 곳으로 소개돼 있어요.", src:[dc("wTxtl0Fkp2kS"),["야놀자 여행","https://tour.yanolja.com/content/restaurants/d5489878-cce8-4b0e-8e6a-f09c0dcf8e25"]] },
 
   { id:"dobana", name:"도바나", region:"city", lat:33.5099361, lng:126.5200909, addr:"제주시 서사로 29", tel:"0507-1488-6792",
-    hours:["10:30","21:00"], closed:[], hoursNote:"마지막 주문은 20:30이에요. 일요일에 쉬는 날이 있을 수 있으니 확인하고 가세요.", tea:["green"], mood:["garden","neat"], scene:"garden",
+    hours:["10:30","21:00"], closed:[], ask:[0], hoursNote:"마지막 주문은 20:30이에요. 일요일에 쉬는 날이 있을 수 있으니 확인하고 가세요.", tea:["green"], mood:["garden","neat"], scene:"garden",
     desc:"넓은 자리와 개별룸을 갖춘 시내 티하우스. 늦은 시간에도 들르기 좋아요.",
     menu:["잎차 5,000원","말차오름 6,800원","호지라떼 5,500원"],
     quiet:"mid", quietNote:"조용하다는 후기도 있지만, 규모가 크고 손님이 많은 날도 있어요.", park:"yes", parkNote:"전용 무료 주차장이 있어요.",
@@ -54,7 +55,7 @@ const HOUSES = [
     src:[["인스타그램","https://www.instagram.com/sasisa.official/"],dc("BimYX9CUCXH2")] },
 
   { id:"houseoon", name:"하우스오온", region:"city", lat:33.4928497, lng:126.5435233, addr:"제주시 신설로6길 21, 1층", tel:"0507-1340-0503",
-    hours:["11:00","21:00"], closed:[], except:{0:["11:00","20:00"]}, hoursNote:"월요일에 쉰다는 글도 있으니 전화로 확인하세요.", tea:["herb"], mood:["neat"], scene:"table",
+    hours:["11:00","21:00"], closed:[], ask:[1], except:{0:["11:00","20:00"]}, hoursNote:"월요일에 쉰다는 글도 있으니 전화로 확인하세요.", tea:["herb"], mood:["neat"], scene:"table",
     desc:"달마다 바뀌는 계절차와 제주 재료 디저트를 편하게 즐기는 곳. 좌식 자리도 있어요.",
     menu:["이달의 계절차","도라야키와 떡구이"],
     quiet:"quiet", quietNote:"넓고 조용하다는 후기가 있어요.", park:"yes", parkNote:"무료로 주차했다는 후기가 있어요. 자리 수는 확인이 필요해요.",
@@ -75,7 +76,7 @@ const HOUSES = [
     src:[["당근","https://www.daangn.com/kr/local-profile/%EC%8C%8D%ED%99%94153-kycmbg77fddc/"],dc("jU66VYbQqd9W")] },
 
   { id:"jian", name:"찻집 지안", region:"west", lat:33.4407902, lng:126.4023654, addr:"제주시 애월읍 유수암로 23", tel:"0507-1335-9551",
-    hours:["10:00","19:00"], closed:[3], book:true, hoursNote:"2023년 자료 기준이에요. 요즘은 단체 수업 위주로 소개하고 있으니 꼭 문의하고 가세요.", tea:["dark"], mood:["hanok"], scene:"table",
+    hours:["10:00","19:00"], closed:[3], ask:[0,1,2,4,5,6], book:true, hoursNote:"2023년 자료 기준이에요. 요즘은 단체 수업 위주로 소개하고 있으니 꼭 문의하고 가세요.", tea:["dark"], mood:["hanok"], scene:"table",
     desc:"보이차를 중심으로 여러 차를 차례로 맛보는 애월 중산간의 찻집.",
     menu:["티 오마카세 (가격 문의)"],
     quiet:"none", quietNote:"차분한 분위기로 소개되지만 붐비는 정도를 알 만한 후기가 적어요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
@@ -89,14 +90,14 @@ const HOUSES = [
     solo:"혼자 간 후기가 여럿 있어요.", src:[["인스타그램","https://www.instagram.com/gb_tea_room/"],dc("76RRyQ2FXl9Q")] },
 
   { id:"maligawa", name:"말리가", region:"west", lat:33.3871281, lng:126.2489889, addr:"제주시 한림읍 협재로 124", tel:"0507-1357-7672",
-    hours:["10:00","18:00"], closed:[1], hoursNote:"쉬는 날을 화요일로 적은 예전 자료도 있으니 확인하고 가세요.", tea:["black"], mood:["exotic"], scene:"sea",
+    hours:["10:00","18:00"], closed:[1], ask:[2], hoursNote:"쉬는 날을 화요일로 적은 예전 자료도 있으니 확인하고 가세요.", tea:["black"], mood:["exotic"], scene:"sea",
     desc:"스리랑카 실론티를 전문으로 하는 협재의 홍차집.",
     menu:["실론 홍차","밀크티"],
     quiet:"quiet", quietNote:"조용하다는 후기가 있어요.", park:"yes", parkNote:"무료 주차가 가능해요.",
     solo:"혼자 간 후기가 있어요.", cls:"나만의 홍차를 섞어 보는 체험이 있어요.", src:[dc("zYg6RkksU20U")] },
 
   { id:"irip", name:"이립", region:"west", lat:33.314895, lng:126.249326, addr:"제주시 한경면 청수로 82-10, 2층", tel:"0507-1395-7073",
-    hours:["11:30","18:00"], closed:[], hoursNote:"수요일에 쉰다고 적은 자료가 여럿 있어요. 수요일에는 꼭 확인하고 가세요.", tea:["green"], mood:["garden","view"], scene:"garden",
+    hours:["11:30","18:00"], closed:[], ask:[3], hoursNote:"수요일에 쉰다고 적은 자료가 여럿 있어요. 수요일에는 꼭 확인하고 가세요.", tea:["green"], mood:["garden","view"], scene:"garden",
     desc:"감귤밭이 내려다보이는 2층 찻집. 모르는 이와 편지를 주고받는 자리가 있고 고양이가 함께 지내요.",
     menu:["호지차크림라떼"],
     quiet:"quiet", quietNote:"조용히 생각하기 좋다는 후기가 많아요.", park:"yes", parkNote:"무료 주차가 가능해요.",
@@ -215,7 +216,7 @@ const HOUSES = [
     solo:"혼자 간 후기가 있어요.", src:[["비짓제주","https://visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022686"],dc("O9DzhnE6hkEX")] },
 
   { id:"pier7", name:"카페7부두", region:"east", lat:33.3260033, lng:126.844259, addr:"서귀포시 표선면 표선당포로 17", tel:"0507-1434-2553",
-    hours:["08:00","22:00"], closed:[], except:{3:["08:00","17:00"]}, hoursNote:"수요일에 격주로 쉰다는 글도 있으니 수요일에는 확인하고 가세요.", tea:["hanbang"], mood:["view","garden"], scene:"sea",
+    hours:["08:00","22:00"], closed:[], ask:[3], except:{3:["08:00","17:00"]}, hoursNote:"수요일에 격주로 쉰다는 글도 있으니 수요일에는 확인하고 가세요.", tea:["hanbang"], mood:["view","garden"], scene:"sea",
     desc:"표선항 앞에서 설탕 없이 끓인 대추차와 쌍화탕을 내는 곳.",
     menu:["대추차","쌍화탕","생강차"],
     quiet:"none", quietNote:"붐비는 정도를 알 만한 후기가 적어요.", park:"yes", parkNote:"무료 주차가 가능해요.",

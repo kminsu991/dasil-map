@@ -19,10 +19,12 @@ function status(h) {
   const { day, min, date } = now(), t = hoursOn(h, day);
   if (h.until && date > h.until) return ["shut", "이전 준비 중"];
   if (!t) return ["shut", "오늘 휴무"];
+  if (h.ask?.includes(day) && min < toMin(t[1])) return ["ask", "영업 확인 필요"];
   if (min < toMin(t[0])) return ["open", `오늘 ${t[0]}에 열어요`];
   if (min < toMin(t[1])) return ["open", `${t[1]}까지 열어요`];
   return ["shut", "오늘 영업 끝"];
 }
+const order = { open: 0, ask: 1, shut: 2 }, openFirst = (a, b) => order[status(a)[0]] - order[status(b)[0]];
 const closedText = h => h.closed.length ? "매주 " + h.closed.map(d => DAY[d] + "요일").join(", ") : "정기 휴무 없음";
 
 /* ---------- 먹색 그림 ---------- */
@@ -65,7 +67,7 @@ function card(h) {
   return `<button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${REGION[h.region]}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${QUIET[h.quiet] === "정보 부족" ? "한적함 정보 부족" : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>예약제</span>" : ""}</p></div></button>`;
 }
 function render(fit) {
-  shown = filter();
+  shown = filter().sort(openFirst); // 오늘 여는 곳부터
   const any = $("q").value || $("fRegion").value || $("fMood").value || $("fTea").value || on.size;
   $("count").textContent = any ? `조건에 맞는 찻집 ${shown.length}곳` : `찻집 ${shown.length}곳`;
   $("reset").hidden = !any;
@@ -218,9 +220,9 @@ function openDetail(id) {
   const h = HOUSES.find(x => x.id === id), s = status(h), q = encodeURIComponent("제주 " + h.name);
   const row = (a, b, c) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ""}</dd></div>`;
   const ex = h.except ? Object.entries(h.except).map(([d, t]) => `${DAY[d]}요일은 ${t[0]}~${t[1]}`).join(", ") + ". " : "";
-  dlg.innerHTML = `<div class="hero">${picture(h, true)}<button class="close" id="dClose">닫기</button></div><div class="body">
+  dlg.innerHTML = `<div class="shutbar"><button class="close" id="dClose">닫기</button></div><div class="hero">${picture(h, true)}</div><div class="body">
     <h2 id="dName">${h.name}</h2><p class="where">${REGION[h.region]} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
-    <dl>${row("오늘", `<span class="${s[0]}">${s[1]}</span>`, "등록된 영업시간 기준")}
+    <dl>${row("오늘", `<span class="${s[0]}">${s[1]}</span>`, s[0] === "ask" ? "오늘 여는지 자료마다 달라요. 전화로 확인하고 가세요." : "등록된 영업시간 기준")}
     ${row("영업시간", `${h.hours[0]}~${h.hours[1]}`, ex + (h.hoursNote || ""))}
     ${row("쉬는 날", closedText(h))}
     ${row("주차", PARK[h.park], h.parkNote)}
@@ -231,8 +233,8 @@ function openDetail(id) {
     ${h.book ? row("예약", "미리 예약하세요") : ""}
     ${row("주소", h.addr, h.approx ? "지도 표시는 길 이름 기준의 대략적인 위치예요." : "")}
     ${h.tel ? row("전화", `<a href="tel:${h.tel}">${h.tel}</a>`) : ""}</dl>
-    <div class="go"><a class="btn main" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도에서 보기</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">카카오맵에서 보기</a></div>
-    <p class="srcs">정보 출처: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${x[0]}</a>`).join(", ")} (${CHECKED} 확인)</p></div>`;
+    <p class="srcs">정보 출처: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${x[0]}</a>`).join(", ")} (${CHECKED} 확인)</p></div>
+    <div class="go dock">${h.tel ? `<a class="btn main" href="tel:${h.tel}">전화하기</a>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">카카오맵</a></div>`;
   dlg.showModal(); dlg.scrollTop = 0;
   $("dClose").onclick = () => dlg.close();
 }
@@ -255,6 +257,43 @@ const ASK = [
   ["쉬는 날 아침, 먼저 하는 일은?", [["동네 한 바퀴 걷기", "herb", "green"], ["느긋한 늦은 아침 먹기", "black", "hanbang"], ["따끈한 국물로 속 풀기", "hanbang", "black"], ["가만히 앉아 있기", "dark", "green", "quiet"]]],
   ["오늘 나에게 가장 필요한 것은?", [["맑은 머리", "green", "dark"], ["작은 기분 전환", "herb", "black"], ["달콤한 위로", "black", "hanbang"], ["따뜻한 몸", "hanbang", "dark"]]]
 ];
+/* 결과 보내기와 그림으로 저장 */
+const SITE = "https://kminsu991.github.io/jeju-dasil/";
+async function share(t) {
+  const text = `나는 ${t[0]}! 당신은 어떤 차일까요?`, url = SITE + "#quiz";
+  if (navigator.share) {
+    try { await navigator.share({ title: "제주다실 나의 차 유형", text, url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); $("told").textContent = "결과와 링크를 복사했어요. 대화창에 붙여 넣어 보내세요."; }
+  catch { $("told").textContent = `이 주소를 보내 주세요. ${url}`; }
+}
+async function save(best, t) {
+  const W = 1080, H = 1350, c = Object.assign(document.createElement("canvas"), { width: W, height: H }), g = c.getContext("2d");
+  const serif = '"Gowun Batang",Batang,serif', sans = '"IBM Plex Sans KR","Malgun Gothic",sans-serif', all = t.join("") + "제주다실 나의 차 유형";
+  await Promise.all([`700 92px ${serif}`, `400 40px ${sans}`].map(f => document.fonts.load(f, all))).catch(() => {});
+  const write = (text, y, font, color, gap) => { // 낱말 단위로 줄 바꾸기
+    g.font = font; g.fillStyle = color; let line = "";
+    for (const w of text.split(" ")) { const next = line ? line + " " + w : w; if (g.measureText(next).width > W - 200 && line) { g.fillText(line, W / 2, y); y += gap; line = w; } else line = next; }
+    g.fillText(line, W / 2, y); return y + gap;
+  };
+  g.fillStyle = "#2c4650"; g.fillRect(0, 0, W, H); g.textAlign = "center";
+  g.save(); g.translate(W / 2 - 300, 130); g.scale(1.5, 1.5);
+  const shape = (d, f) => { g.fillStyle = f; g.fill(new Path2D(d)); };
+  g.fillStyle = "#0003"; g.beginPath(); g.ellipse(200, 318, 150, 16, 0, 0, 7); g.fill();
+  g.strokeStyle = "#f3f4ef80"; g.lineWidth = 5; g.lineCap = "round"; g.stroke(new Path2D("M170 88c-16-20 14-30 0-54M214 92c-16-24 16-36 0-66"));
+  shape("M60 112H340C338 228 280 288 200 288S62 228 60 112Z", "#e9ebe3"); shape("M260 112H340C338 228 280 288 200 288C250 262 268 190 260 112Z", "#c9cec2");
+  shape("M73 140H327C320 226 270 276 200 276S80 226 73 140Z", TEA[best][1]); shape("M152 284h96l8 28H144Z", "#d5d9cd"); g.restore();
+  g.font = `400 40px ${sans}`; g.fillStyle = "#cfdbd8"; g.fillText("나의 차 유형", W / 2, 760);
+  let y = write(t[0], 870, `700 92px ${serif}`, "#f3f4ef", 110);
+  y = write(t[1], y + 10, `400 40px ${sans}`, "#f3f4ef", 60); write(t[2], y + 14, `400 40px ${sans}`, "#e0ab35", 60);
+  g.font = `700 44px ${serif}`; g.fillStyle = "#f3f4ef"; g.fillText("제주다실", W / 2, H - 60);
+  c.toBlob(b => {
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(b), download: `제주다실 ${t[0]}.png` });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    $("told").textContent = "결과 그림을 저장했어요. 내려받은 파일에서 확인하세요.";
+  }, "image/png");
+}
 let picks = [];
 const setCup = (part, color) => { $("liquid").setAttribute("y", 276 - 136 * part); $("liquid").style.y = 276 - 136 * part + "px"; $("liquid").setAttribute("fill", color); };
 function tally() {
@@ -271,15 +310,23 @@ function showQuiz(focus) {
     $("ask").innerHTML = `<p class="step">나의 차 유형 찾기, ${ASK.length}개 중 ${i + 1}번째 질문</p><h1 tabindex="-1">${ASK[i][0]}</h1><div class="opts">${ASK[i][1].map((o, n) => `<button data-n="${n}">${o[0]}</button>`).join("")}</div>${i ? `<button class="back" id="qBack">이전 질문</button>` : ""}`;
   } else {
     const t = TYPES[best], rank = h => CHIPS.reduce((a, c) => a + (want.has(c[0]) && c[2](h) ? 2 : 0), 0) + (h.tea[0] === best ? 1 : 0) + (h.quiet === "busy" ? -2 : 0);
-    const three = HOUSES.filter(h => h.tea.includes(best)).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
-    $("ask").innerHTML = `<p class="step">당신은</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><h2>이런 찻집은 어때요</h2><div class="picks">${three.map(card).join("")}</div><div class="go"><button class="btn main" id="qAll">${TEA[best][0]} 찻집 모두 보기</button><button class="btn" id="qAgain">다시 해 보기</button></div>`;
+    const three = HOUSES.filter(h => h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a)).slice(0, 3);
+    $("ask").innerHTML = `<p class="step">당신은</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">친구에게 보내기</button><button class="btn" id="qSave">결과 저장</button></div><p class="told" id="told" role="status"></p><h2>이런 찻집은 어때요</h2><div class="picks">${three.map(card).join("")}</div><div class="go"><button class="btn" id="qAll">${TEA[best][0]} 찻집 모두 보기</button><button class="btn" id="qAgain">다시 해 보기</button></div>`;
     $("qAll").onclick = () => { clearAll(); $("fTea").value = best; location.hash = ""; render(true); };
+    $("qShare").onclick = () => share(t);
+    $("qSave").onclick = () => save(best, t);
     $("qAgain").onclick = () => { picks = []; showQuiz(true); };
   }
   if ($("qBack")) $("qBack").onclick = () => { picks.pop(); showQuiz(true); };
   if (focus) { $("ask").querySelector("h1").focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 $("ask").addEventListener("click", e => { const b = e.target.closest(".opts button"); if (b) { picks.push(+b.dataset.n); showQuiz(true); } });
+
+/* ---------- 휴대폰에서 지도와 목록 오가기 ---------- */
+const glide = el => el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+$("toList").onclick = () => glide($("count"));
+$("toMap").onclick = () => glide($("finder"));
+new IntersectionObserver(([e]) => $("toMap").classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector(".sea"));
 
 /* ---------- 화면 전환 ---------- */
 function route() {
