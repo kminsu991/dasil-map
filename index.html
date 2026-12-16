@@ -22,46 +22,46 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#">제주다실</a>
-  <nav><a href="#" id="navFind">찻집 찾기</a><a href="#quiz" id="navQuiz">나의 차 유형</a></nav>
+  <a class="brand" href="#" data-en="Jeju Dasil">제주다실</a>
+  <nav><a href="#" id="navFind" data-en="Teahouses">찻집 찾기</a><a href="#quiz" id="navQuiz" data-en="Tea type">나의 차 유형</a><button id="lang" type="button" lang="en">English</button></nav>
 </header>
 
 <main id="finder">
-  <section class="sea" aria-label="찻집 지도">
+  <section class="sea" aria-label="찻집 지도" data-at="aria-label" data-en="Teahouse map">
     <div class="intro">
-      <h1>오늘은 어느 다실에 <br>앉아 볼까요</h1>
-      <p>제주 곳곳의 찻집 <span id="total"></span>곳을 모았습니다.</p>
+      <h1 data-en="Which teahouse <br>today?">오늘은 어느 다실에 <br>앉아 볼까요</h1>
+      <p data-en="<span id='total'></span> teahouses across Jeju Island.">제주 곳곳의 찻집 <span id="total"></span>곳을 모았습니다.</p>
     </div>
     <div class="mapbox">
-      <svg id="map" role="group" aria-label="제주 찻집 지도. 표시를 누르면 찻집 정보가 열립니다."></svg>
-      <button class="jump" id="toList" type="button">목록 보기</button>
+      <svg id="map" role="group" aria-label="제주 찻집 지도. 표시를 누르면 찻집 정보가 열립니다." data-at="aria-label" data-en="Map of Jeju teahouses. Select a marker to open its details."></svg>
+      <button class="jump" id="toList" data-en="View list" type="button">목록 보기</button>
       <div class="zoom">
-        <button id="zoomIn" aria-label="지도 확대">+</button>
-        <button id="zoomOut" aria-label="지도 축소">−</button>
-        <button id="zoomAll">전체</button>
+        <button id="zoomIn" aria-label="지도 확대" data-at="aria-label" data-en="Zoom in">+</button>
+        <button id="zoomOut" aria-label="지도 축소" data-at="aria-label" data-en="Zoom out">−</button>
+        <button id="zoomAll" data-en="All">전체</button>
       </div>
     </div>
     <div class="legend" id="legend"></div>
   </section>
 
-  <section class="side" aria-label="찻집 목록">
+  <section class="side" aria-label="찻집 목록" data-at="aria-label" data-en="Teahouse list">
     <form class="filters" id="filters">
-      <input id="q" type="search" placeholder="이름, 동네, 차 이름으로 찾기" aria-label="찻집 검색">
+      <input id="q" type="search" placeholder="이름, 동네, 차 이름으로 찾기" data-at="placeholder" data-en="Search by name, area or tea">
       <div class="selects">
-        <label>지역<select id="fRegion"></select></label>
-        <label>분위기<select id="fMood"></select></label>
-        <label>차 종류<select id="fTea"></select></label>
+        <label><span data-en="Area">지역</span><select id="fRegion"></select></label>
+        <label><span data-en="Mood">분위기</span><select id="fMood"></select></label>
+        <label><span data-en="Tea">차 종류</span><select id="fTea"></select></label>
       </div>
       <div class="chips" id="chips"></div>
     </form>
-    <div class="count"><p id="count" role="status"></p><button id="reset" type="button">조건 지우기</button></div>
+    <div class="count"><p id="count" role="status"></p><button id="reset" type="button" data-en="Clear filters">조건 지우기</button></div>
     <ul id="list"></ul>
-    <button class="jump" id="toMap" type="button">지도 보기</button>
+    <button class="jump" id="toMap" data-en="View map" type="button">지도 보기</button>
     <footer>
-      <p>정보 확인일 <span id="checked"></span>. 공개된 안내와 후기를 모아 정리했습니다. 영업시간, 휴무, 가격은 바뀔 수 있으니 가기 전에 전화로 확인하세요.</p>
-      <p>한적한 정도는 후기에 적힌 표현을 바탕으로 나눴으며, 직접 방문해 잰 값이 아닙니다.</p>
-      <p>그림은 찻집의 특징을 떠올리며 그린 것으로, 실제 모습과 다를 수 있습니다.</p>
-      <p>해안선과 오름 자료 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
+      <p data-en="Information checked on <span id='checked'></span>. Compiled from public listings and reviews. Hours, days off and prices can change, so please call before you go.">정보 확인일 <span id="checked"></span>. 공개된 안내와 후기를 모아 정리했습니다. 영업시간, 휴무, 가격은 바뀔 수 있으니 가기 전에 전화로 확인하세요.</p>
+      <p data-en="How quiet a place is comes from the wording of reviews, not from our own visits.">한적한 정도는 후기에 적힌 표현을 바탕으로 나눴으며, 직접 방문해 잰 값이 아닙니다.</p>
+      <p data-en="The drawings are inspired by each teahouse and may differ from the real place.">그림은 찻집의 특징을 떠올리며 그린 것으로, 실제 모습과 다를 수 있습니다.</p>
+      <p><span data-en="Coastline and oreum (volcanic cone) data ©">해안선과 오름 자료 ©</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> <span data-en="contributors">기여자</span></p>
     </footer>
   </section>
 </main>
@@ -84,6 +84,7 @@
 <dialog id="detail" aria-labelledby="dName"></dialog>
 
 <script src="data.js"></script>
+<script src="en.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
 </body>

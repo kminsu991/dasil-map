@@ -15,6 +15,8 @@ button{cursor:pointer}
 .brand{font:700 24px var(--serif)}
 nav{display:flex;gap:4px}
 nav a{padding:10px 12px;min-height:44px}
+#lang{align-self:center;min-height:44px;margin-left:8px;padding:0 14px;border:1px solid #8fa5a8;border-radius:6px;background:none;color:var(--paper);white-space:nowrap}
+#lang:hover{background:var(--sea)}
 nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:9px}
 
 /* 지도 */
@@ -74,6 +76,7 @@ dialog::backdrop{background:#16242ab8}
 .close{position:absolute;right:12px;top:12px;min-width:64px;height:44px;border:1px solid #8d9894;border-radius:6px;background:var(--paper)}
 .body{padding:24px clamp(18px,4vw,34px) 30px}
 .body h2{font-size:30px}
+.body h2 small{display:block;font:400 16px var(--sans);color:var(--soft);margin-top:2px}
 .body .lead{margin:10px 0 18px;font-size:17px}
 dl{margin:0;border-top:1px solid var(--line)}
 dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -127,6 +130,6 @@ dd small{display:block;font-size:14px;color:var(--soft)}
   .card{grid-template-columns:92px minmax(0,1fr);gap:14px}
   .selects{gap:8px}
   dl div{grid-template-columns:78px minmax(0,1fr)}
-  .brand{font-size:21px}nav a{padding:10px 8px;font-size:15px}
+  .brand{font-size:21px}nav{gap:0}nav a{padding:10px 6px;font-size:15px;white-space:nowrap}#lang{margin-left:6px;padding:0 9px;font-size:15px}.top{padding:0 14px}.brand{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

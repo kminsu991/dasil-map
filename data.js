@@ -1,5 +1,6 @@
 /* 제주다실 찻집 정보
    여기만 고치면 목록, 지도, 테스트 결과에 모두 반영됩니다.
+   영어 화면의 글은 en.js에 있으니, 글을 고치면 영어도 함께 고쳐 주세요.
 
    region : city 제주시내 / west 애월·한림·한경 / jocheon 조천 / seogwipo 서귀포·중문
             namwon 남원 / east 표선·성산 / andeok 안덕
