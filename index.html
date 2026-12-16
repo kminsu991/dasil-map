@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>제주다실</title>
+<meta name="description" content="제주 도민을 위한 찻집 안내. 지역과 분위기로 고르고, 지도에서 찾고, 나의 차 유형을 알아보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">제주다실</a>
+  <nav><a href="#" id="navFind">찻집 찾기</a><a href="#quiz" id="navQuiz">나의 차 유형</a></nav>
+</header>
+
+<main id="finder">
+  <section class="sea" aria-label="찻집 지도">
+    <div class="intro">
+      <h1>오늘은 어느 다실에<br>앉아 볼까요</h1>
+      <p>제주 곳곳의 찻집 <span id="total"></span>곳을 모았습니다.</p>
+    </div>
+    <div class="mapbox">
+      <svg id="map" role="group" aria-label="제주 찻집 지도. 표시를 누르면 찻집 정보가 열립니다."></svg>
+      <div class="zoom">
+        <button id="zoomIn" aria-label="지도 확대">+</button>
+        <button id="zoomOut" aria-label="지도 축소">−</button>
+        <button id="zoomAll">전체</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="side" aria-label="찻집 목록">
+    <form class="filters" id="filters">
+      <input id="q" type="search" placeholder="이름, 동네, 차 이름으로 찾기" aria-label="찻집 검색">
+      <div class="selects">
+        <label>지역<select id="fRegion"></select></label>
+        <label>분위기<select id="fMood"></select></label>
+        <label>차 종류<select id="fTea"></select></label>
+      </div>
+      <div class="chips" id="chips"></div>
+    </form>
+    <div class="count"><p id="count" role="status"></p><button id="reset" type="button">조건 지우기</button></div>
+    <ul id="list"></ul>
+    <footer>
+      <p>정보 확인일 <span id="checked"></span>. 공개된 안내와 후기를 모아 정리했습니다. 영업시간, 휴무, 가격은 바뀔 수 있으니 가기 전에 전화로 확인하세요.</p>
+      <p>한적한 정도는 후기에 적힌 표현을 바탕으로 나눴으며, 직접 방문해 잰 값이 아닙니다.</p>
+      <p>그림은 찻집의 특징을 떠올리며 그린 것으로, 실제 모습과 다를 수 있습니다.</p>
+      <p>해안선과 오름 자료 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p>
+    </footer>
+  </section>
+</main>
+
+<main id="quiz" hidden>
+  <div class="cup" aria-hidden="true">
+    <svg viewBox="0 0 400 360">
+      <defs><clipPath id="bowl"><path d="M72 120H328C326 220 272 276 200 276S74 220 72 120Z"/></clipPath></defs>
+      <ellipse cx="200" cy="318" rx="150" ry="16" fill="#0003"/>
+      <g id="steam" fill="none" stroke="#f3f4ef" stroke-width="5" stroke-linecap="round" opacity=".5"><path d="M170 88c-16-20 14-30 0-54"/><path d="M214 92c-16-24 16-36 0-66"/></g>
+      <path d="M60 112H340C338 228 280 288 200 288S62 228 60 112Z" fill="#e9ebe3"/>
+      <path d="M260 112H340C338 228 280 288 200 288C250 262 268 190 260 112Z" fill="#c9cec2"/>
+      <g clip-path="url(#bowl)"><rect id="liquid" x="60" y="276" width="280" height="180" fill="#7f9a4e"/></g>
+      <path d="M152 284h96l8 28H144Z" fill="#d5d9cd"/>
+    </svg>
+  </div>
+  <div class="ask" id="ask" aria-live="polite"></div>
+</main>
+
+<dialog id="detail" aria-labelledby="dName"></dialog>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

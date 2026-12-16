@@ -1,0 +1,295 @@
+{
+const $ = id => document.getElementById(id);
+const REGION = { city:"제주시내", west:"애월·한림·한경", jocheon:"조천", seogwipo:"서귀포·중문", namwon:"남원", east:"표선·성산", andeok:"안덕" };
+const MOOD = { field:"차밭", hanok:"한옥·전통", garden:"정원", view:"전망", exotic:"이국적", neat:"단정한 실내" };
+const TEA = { green:["녹차·말차","#6f8f45"], black:["홍차·밀크티","#c2512b"], dark:["보이차·우롱차","#3c2a24"], herb:["꽃차·블렌딩","#dca52c"], hanbang:["쌍화차·대추차","#8c2f3c"] };
+const QUIET = { quiet:"조용한 편", mid:"보통", busy:"붐비는 편", none:"정보 부족" };
+const PARK = { yes:"주차 가능", near:"주변에 주차", none:"주차 확인 필요" };
+const DAY = "일월화수목금토";
+const colorOf = h => TEA[h.tea[0]]?.[1] || "#66757a";
+
+/* ---------- 영업 상태 (한국 시각) ---------- */
+function now() {
+  const d = new Date(Date.now() + 9 * 3600e3);
+  return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const hoursOn = (h, day) => h.closed.includes(day) ? null : h.except?.[day] || h.hours;
+function status(h) {
+  const { day, min } = now(), t = hoursOn(h, day);
+  if (!t) return ["shut", "오늘 휴무"];
+  if (min < toMin(t[0])) return ["open", `오늘 ${t[0]}에 열어요`];
+  if (min < toMin(t[1])) return ["open", `${t[1]}까지 열어요`];
+  return ["shut", "오늘 영업 끝"];
+}
+const closedText = h => h.closed.length ? "매주 " + h.closed.map(d => DAY[d] + "요일").join(", ") : "정기 휴무 없음";
+
+/* ---------- 먹색 그림 ---------- */
+function picture(h, wide) {
+  if (h.photo) return `<div class="pic"><img src="${h.photo}" alt="${h.name}" loading="lazy"></div>`;
+  const draw = ART[h.id] || ART[ART_BY_SCENE[h.scene]] || ART.houseoon;
+  return `<div class="pic"><svg viewBox="${wide ? "-160 0 520 200" : "0 0 200 200"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${draw(colorOf(h))}</svg></div>`;
+}
+
+/* 찻잔 모양 표시. 가운데가 (0,0), 너비 24 */
+const cupShape = (c, line, w) => `<path d="M-12-7H12C12 3 7 8 0 8S-12 3-12-7Z" fill="${c}" stroke="${line}" stroke-width="${w}" stroke-linejoin="round"/><path d="M-5 8.5H5" stroke="${line}" stroke-width="${w + .8}" stroke-linecap="round"/>`;
+
+/* ---------- 필터 ---------- */
+const CHIPS = [
+  ["open", "오늘 여는 곳", h => status(h)[0] === "open"],
+  ["quiet", "조용한 곳", h => h.quiet === "quiet"],
+  ["solo", "혼자 좋은 곳", h => h.solo],
+  ["park", "주차 가능", h => h.park === "yes"],
+  ["cls", "다도 체험·모임", h => h.cls]
+];
+const on = new Set();
+const fill = (el, obj) => el.innerHTML = `<option value="">전체</option>` + Object.entries(obj).map(([k, v]) => `<option value="${k}">${Array.isArray(v) ? v[0] : v}</option>`).join("");
+fill($("fRegion"), REGION); fill($("fMood"), MOOD); fill($("fTea"), TEA);
+$("chips").innerHTML = CHIPS.map(c => `<button type="button" id="c-${c[0]}" data-k="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("");
+$("total").textContent = HOUSES.length;
+$("checked").textContent = CHECKED;
+const cupIcon = c => `<svg class="ico" viewBox="-15 -13 30 25" aria-hidden="true">${cupShape(c, "#fff", 2.4)}</svg>`;
+$("legend").innerHTML = Object.values(TEA).map(t => `<span>${cupIcon(t[1])}${t[0]}</span>`).join("") + `<span>${cupIcon("#66757a")}차 종류 확인 필요</span>`;
+
+let shown = HOUSES;
+function filter() {
+  const q = $("q").value.trim().toLowerCase().replace(/\s/g, ""), r = $("fRegion").value, m = $("fMood").value, t = $("fTea").value;
+  return HOUSES.filter(h =>
+    (!r || h.region === r) && (!m || h.mood.includes(m)) && (!t || h.tea.includes(t)) &&
+    CHIPS.every(c => !on.has(c[0]) || c[2](h)) &&
+    (!q || [h.name, h.addr, REGION[h.region], h.desc, ...h.menu, ...h.tea.map(x => TEA[x][0])].join("").toLowerCase().replace(/\s/g, "").includes(q)));
+}
+function card(h) {
+  const s = status(h);
+  return `<button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${REGION[h.region]}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${QUIET[h.quiet] === "정보 부족" ? "한적함 정보 부족" : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>예약제</span>" : ""}</p></div></button>`;
+}
+function render(fit) {
+  shown = filter();
+  const any = $("q").value || $("fRegion").value || $("fMood").value || $("fTea").value || on.size;
+  $("count").textContent = any ? `조건에 맞는 찻집 ${shown.length}곳` : `찻집 ${shown.length}곳`;
+  $("reset").hidden = !any;
+  $("list").innerHTML = shown.length ? shown.map(h => `<li>${card(h)}</li>`).join("")
+    : `<li class="empty"><h2>맞는 찻집이 없어요</h2><p>조건을 하나 빼거나 지역을 넓혀 보세요.</p></li>`;
+  if (fit) any && shown.length ? fitTo(shown) : view = { ...FULL };
+  drawPins();
+}
+$("filters").addEventListener("submit", e => e.preventDefault());
+$("filters").addEventListener("input", () => render(true));
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = b.dataset.k; on.has(k) ? on.delete(k) : on.add(k);
+  b.setAttribute("aria-pressed", on.has(k)); render(true);
+});
+function clearAll() {
+  $("filters").reset(); on.clear();
+  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", false));
+}
+$("reset").addEventListener("click", () => { clearAll(); render(true); });
+
+/* ---------- 지도 ---------- */
+const K = .835, px = lng => (lng - 126) * 1e4 * K, py = lat => 6000 - (lat - 33) * 1e4;
+const FULL = { x: 1130, y: 130, w: 7120, h: 4200 };
+let view = { ...FULL }, hot = null;
+const map = $("map");
+const path = s => "M" + s.split(" ").map(p => { const [a, b] = p.split(","); return (a * K).toFixed(0) + " " + (6000 - b); }).join("L") + "Z";
+const land = path(COAST), both = land + path(UDO);
+const hx = px(126.5292), hy = py(33.3617);
+const mound = ([name, lat, lng, size, kind]) => {
+  const x = px(lng), y = py(lat), a = size;
+  if (kind === "crown") return `<path d="M${x - a} ${y + a * .4}L${x - a * .62} ${y - a * .3}L${x - a * .36} ${y - a * .12}L${x - a * .1} ${y - a * .38}L${x + a * .16} ${y - a * .14}L${x + a * .42} ${y - a * .36}L${x + a * .66} ${y - a * .2}L${x + a} ${y + a * .4}Z" fill="#65776f"/>`;
+  if (kind === "dome") return `<path d="M${x - a} ${y + a * .4}C${x - a * .8} ${y - a * .7} ${x - a * .3} ${y - a} ${x} ${y - a}S${x + a * .8} ${y - a * .7} ${x + a} ${y + a * .4}Z" fill="#65776f"/><path d="M${x + a * .2} ${y - a * .96}C${x + a * .75} ${y - a * .7} ${x + a * .85} ${y - a * .3} ${x + a} ${y + a * .4}H${x + a * .3}C${x + a * .6} ${y - a * .1} ${x + a * .4} ${y - a * .6} ${x + a * .2} ${y - a * .96}Z" fill="#4f615a"/>`;
+  return `<path d="M${x - a} ${y + a * .35}C${x - a * .55} ${y + a * .2} ${x - a * .4} ${y - a * .38} ${x - a * .24} ${y - a * .42}Q${x} ${y - a * .2} ${x + a * .24} ${y - a * .42}C${x + a * .4} ${y - a * .38} ${x + a * .55} ${y + a * .2} ${x + a} ${y + a * .35}Z" fill="#8a9b91"/><path d="M${x + a * .24} ${y - a * .42}C${x + a * .4} ${y - a * .38} ${x + a * .55} ${y + a * .2} ${x + a} ${y + a * .35}H${x + a * .2}C${x + a * .42} ${y + a * .05} ${x + a * .2} ${y - a * .15} ${x + a * .24} ${y - a * .42}Z" fill="#6f8278"/>`;
+};
+const wave = (x, y, s) => `<path d="M${x} ${y}q${45 * s}-${38 * s} ${90 * s} 0t${90 * s} 0t${90 * s} 0" fill="none" stroke="#7d9aa0" stroke-width="13" stroke-linecap="round" opacity=".55"/>`;
+map.innerHTML = `<defs><radialGradient id="wash"><stop offset="0" stop-color="#74857d"/><stop offset=".4" stop-color="#a9b7ac"/><stop offset=".75" stop-color="#d3dbd0"/><stop offset="1" stop-color="#e9ece4" stop-opacity="0"/></radialGradient><clipPath id="isl"><path d="${both}"/></clipPath></defs>
+<path d="${both}" fill="none" stroke="#3a5761" stroke-width="420" stroke-linejoin="round" opacity=".5"/><path d="${both}" fill="none" stroke="#45646d" stroke-width="230" stroke-linejoin="round" opacity=".7"/><path d="${both}" fill="none" stroke="#5f8088" stroke-width="80" stroke-linejoin="round" opacity=".8"/>
+${[[1500, 1100, 1.1], [2250, 700, .9], [4300, 430, 1], [6900, 480, .8], [7350, 3000, 1.1], [6300, 3550, 1], [4700, 3950, 1.1], [3300, 3800, .9], [1300, 3700, 1]].map(w => wave(...w)).join("")}
+<path d="${both}" fill="#1c2f37" opacity=".35" transform="translate(22 40)"/><path id="land" d="${both}" fill="#e9ece4"/><g clip-path="url(#isl)"><ellipse cx="${hx}" cy="${hy}" rx="2500" ry="1150" fill="url(#wash)"/>
+<path d="M${hx - 980} ${hy + 250}C${hx - 620} ${hy + 190} ${hx - 440} ${hy + 30} ${hx - 300} ${hy - 20}S${hx + 120} ${hy + 60} ${hx + 420} ${hy - 10}S${hx + 700} ${hy + 200} ${hx + 980} ${hy + 250}Z" fill="#82938a" opacity=".75"/>
+<path d="M${hx - 640} ${hy + 190}C${hx - 330} ${hy + 130} ${hx - 210} ${hy - 170} ${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}Z" fill="#4f5f5d"/><path d="M${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}H${hx + 60}C${hx + 190} ${hy + 60} ${hx + 60} ${hy - 80} ${hx + 90} ${hy - 215}Z" fill="#384644"/><path d="M${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}L${hx + 130} ${hy - 150}L${hx + 70} ${hy - 120}L${hx + 20} ${hy - 145}L${hx - 50} ${hy - 105}L${hx - 130} ${hy - 150}Z" fill="#f3f4ef"/></g>
+${OREUM.map(mound).join("")}<g id="names"></g><g id="pins"></g>`;
+
+function scale() { // 화면 1px이 지도 좌표로 얼마인지
+  const b = map.getBoundingClientRect();
+  return b.width ? Math.max(view.w / b.width, view.h / b.height) : 8;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const landPath = $("land"), isLand = (x, y) => landPath.isPointInFill(new DOMPoint(x, y)); // 지명이 바다로 나가지 않게
+
+function drawPins() {
+  map.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+  const u = scale(), groups = [], close = view.w < 4200;
+  for (const h of shown) {
+    const x = px(h.lng), y = py(h.lat);
+    const g = groups.find(g => Math.hypot(g.x - x, g.y - y) < 29 * u);
+    if (g && view.w > 260) { g.list.push(h); g.x = g.list.reduce((a, i) => a + px(i.lng), 0) / g.list.length; g.y = g.list.reduce((a, i) => a + py(i.lat), 0) / g.list.length; }
+    else groups.push({ x, y, list: [h] });
+  }
+
+  /* 글자 자리 잡기: 이미 놓인 찻잔이나 글자와 겹치지 않는 곳만 사용 */
+  const taken = groups.map(g => { const r = (g.list.length > 1 ? 20 : 14) * u; return [g.x - r, g.y - r * 1.2, g.x + r, g.y + r]; });
+  const hit = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+
+  const labels = groups.map(g => { // 찻집 이름은 오른쪽, 왼쪽, 아래, 위 순서로
+    const h = g.list[0], isHot = h.id === hot;
+    if (g.list.length > 1 || !(close || isHot)) return "";
+    const w = h.name.length * 15 * u;
+    const box = s => [s[0] + s[3], s[1] - 13 * u, s[0] + s[3] + w, s[1] + 4 * u];
+    const spots = [[g.x + 18 * u, g.y + 5 * u, "start", 0], [g.x - 18 * u, g.y + 5 * u, "end", -w], [g.x, g.y + 30 * u, "middle", -w / 2], [g.x, g.y - 23 * u, "middle", -w / 2]];
+    const inside = s => box(s)[0] > view.x && box(s)[2] < view.x + view.w;
+    const s = spots.find(s => inside(s) && !hit(box(s))) || (isHot && (spots.find(inside) || spots[0]));
+    if (!s) return "";
+    taken.push(box(s));
+    return `<text x="${s[0]}" y="${s[1]}" text-anchor="${s[2]}" font-size="${15 * u}" font-weight="600" fill="#1c2527" stroke="#f3f4ef" stroke-width="${4 * u}" paint-order="stroke" stroke-linejoin="round" pointer-events="none">${esc(h.name)}</text>`;
+  }).join("");
+
+  const place = (text, x, y0, size, color, shifts = [0], onLand = false) => {
+    const w = text.length * size * .52 * u, box = y => [x - w, y - size * .9 * u, x + w, y + size * .3 * u];
+    const d = shifts.find(d => { const b = box(y0 + d * u); return !hit(b) && (!onLand || (isLand(b[0], b[1]) && isLand(b[2], b[1]) && isLand(b[0], b[3]) && isLand(b[2], b[3]))); });
+    if (d === undefined) return "";
+    taken.push(box(y0 + d * u));
+    return `<text x="${x}" y="${y0 + d * u}" text-anchor="middle" font-size="${size * u}" fill="${color}" font-family="Gowun Batang,Batang,serif">${text}</text>`;
+  };
+  $("names").innerHTML = place("한라산", hx, hy + 250 + 13 * u, 15, "#26312f")
+    + TOWNS.map(t => place(t[0], px(t[2]), py(t[1]), 14, "#43514e", [0, 32, -26], true)).join("")
+    + (view.w < 5200 ? OREUM.map(o => place(o[0], px(o[2]), py(o[1]) + o[3] * .4 + 14 * u, 13, o[0] === "성산일출봉" ? "#dfe8e4" : "#566860")).join("") : "");
+
+  $("pins").innerHTML = groups.map((g, i) => {
+    const many = g.list.length > 1, h = g.list[0], isHot = g.list.some(a => a.id === hot);
+    const z = (many ? 1.45 : 1) * (isHot ? 1.25 : 1) * u, line = isHot ? "#e0ab35" : "#fff";
+    const name = g.list.map(a => a.name).join(", ");
+    return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${esc(name)}${many ? ` ${g.list.length}곳, 확대` : ""}"><title>${esc(name)}</title>
+      <circle cx="${g.x}" cy="${g.y}" r="${22 * u}" fill="transparent"/>
+      <ellipse cx="${g.x}" cy="${g.y + 11 * z}" rx="${11 * z}" ry="${3 * z}" fill="#16242a" opacity=".3"/>
+      <g class="ring" transform="translate(${g.x} ${g.y}) scale(${z})">${cupShape(many ? "#22363e" : colorOf(h), line, 2.6)}${many ? "" : `<path d="M-3-12q-3-3 0-6M3-12q-3-3 0-6" fill="none" stroke="#53645f" stroke-width="1.5" stroke-linecap="round"/>`}</g>
+      ${many ? `<text x="${g.x}" y="${g.y + 5 * u}" text-anchor="middle" font-size="${14 * u}" font-weight="600" fill="#fff">${g.list.length}</text>` : ""}</g>`;
+  }).join("") + labels;
+  pins = groups;
+}
+let pins = [];
+function setView(cx, cy, w) {
+  w = Math.min(FULL.w, Math.max(220, w));
+  const h = w * FULL.h / FULL.w;
+  view = { w, h, x: Math.min(FULL.x + FULL.w - w, Math.max(FULL.x, cx - w / 2)), y: Math.min(FULL.y + FULL.h - h, Math.max(FULL.y, cy - h / 2)) };
+}
+function fitTo(list) {
+  const xs = list.map(h => px(h.lng)), ys = list.map(h => py(h.lat));
+  const a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+  setView((a + b) / 2, (c + d) / 2, Math.max((b - a) * 1.5, (d - c) * 1.5 * FULL.w / FULL.h, 1300));
+}
+function zoom(f, cx = view.x + view.w / 2, cy = view.y + view.h / 2) { setView(cx, cy, view.w * f); drawPins(); }
+$("zoomIn").onclick = () => zoom(.6);
+$("zoomOut").onclick = () => zoom(1 / .6);
+$("zoomAll").onclick = () => { view = { ...FULL }; drawPins(); };
+
+function tapPin(g) {
+  if (g.list.length === 1) return openDetail(g.list[0].id);
+  const xs = g.list.map(h => px(h.lng)), ys = g.list.map(h => py(h.lat));
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...ys) - Math.min(...ys)) * FULL.w / FULL.h);
+  setView((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, Math.min(view.w * .6, span * 1.8));
+  drawPins();
+}
+let drag = null, moved = false;
+map.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; moved = false; });
+addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!moved && Math.hypot(dx, dy) < 6) return;
+  moved = true; map.classList.add("drag");
+  const u = scale();
+  setView(drag.vx - dx * u + view.w / 2, drag.vy - dy * u + view.h / 2, view.w); drawPins();
+});
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { drag = null; map.classList.remove("drag"); });
+map.addEventListener("click", e => { const p = e.target.closest(".pin"); if (p && !moved) tapPin(pins[p.dataset.i]); });
+map.addEventListener("keydown", e => { const p = e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tapPin(pins[p.dataset.i]); } });
+map.addEventListener("dblclick", e => { if (!e.target.closest(".pin")) zoom(.6); });
+const sizeWatch = new ResizeObserver(drawPins); sizeWatch.observe(map);
+
+/* 목록에 올리면 지도에 표시 */
+function setHot(id) { if (hot !== id) { hot = id; drawPins(); } }
+$("list").addEventListener("pointerover", e => setHot(e.target.closest(".card")?.dataset.id || null));
+$("list").addEventListener("pointerleave", () => setHot(null));
+$("list").addEventListener("focusin", e => setHot(e.target.closest(".card")?.dataset.id || null));
+
+/* ---------- 상세 ---------- */
+const dlg = $("detail");
+function openDetail(id) {
+  const h = HOUSES.find(x => x.id === id), s = status(h), q = encodeURIComponent("제주 " + h.name);
+  const row = (a, b, c) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ""}</dd></div>`;
+  const ex = h.except ? Object.entries(h.except).map(([d, t]) => `${DAY[d]}요일은 ${t[0]}~${t[1]}`).join(", ") + ". " : "";
+  dlg.innerHTML = `<div class="hero">${picture(h, true)}<button class="close" id="dClose">닫기</button></div><div class="body">
+    <h2 id="dName">${h.name}</h2><p class="where">${REGION[h.region]} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
+    <dl>${row("오늘", `<span class="${s[0]}">${s[1]}</span>`, "등록된 영업시간 기준")}
+    ${row("영업시간", `${h.hours[0]}~${h.hours[1]}`, ex + (h.hoursNote || ""))}
+    ${row("쉬는 날", closedText(h))}
+    ${row("주차", PARK[h.park], h.parkNote)}
+    ${row("한적한 정도", QUIET[h.quiet], h.quietNote)}
+    ${h.solo ? row("혼자 가기", "좋아요", h.solo) : ""}
+    ${h.cls ? row("체험·모임", "있어요", h.cls) : ""}
+    ${row("차와 다식", h.menu.join("<br>"))}
+    ${h.book ? row("예약", "미리 예약하세요") : ""}
+    ${row("주소", h.addr, h.approx ? "지도 표시는 길 이름 기준의 대략적인 위치예요." : "")}
+    ${h.tel ? row("전화", `<a href="tel:${h.tel}">${h.tel}</a>`) : ""}</dl>
+    <div class="go"><a class="btn main" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도에서 보기</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">카카오맵에서 보기</a></div>
+    <p class="srcs">정보 출처: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${x[0]}</a>`).join(", ")} (${CHECKED} 확인)</p></div>`;
+  dlg.showModal(); dlg.scrollTop = 0;
+  $("dClose").onclick = () => dlg.close();
+}
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
+
+/* ---------- 나의 차 유형 ---------- */
+const TYPES = {
+  green: ["고요한 녹차형", "혼자만의 시간에서 힘을 얻는 사람이에요. 화려한 것보다 맑고 담백한 것을 오래 좋아합니다.", "세작이나 말차처럼 쌉싸름하고 맑은 차가 어울려요."],
+  black: ["다정한 홍차형", "좋은 자리에 사람을 부르고 싶어 하는 사람이에요. 작은 달콤함으로 하루를 밝게 바꿉니다.", "실론 홍차나 밀크티에 스콘을 곁들여 보세요."],
+  dark: ["깊은 보이차형", "천천히 알아 갈수록 매력이 드러나는 사람이에요. 오래된 것과 긴 이야기를 좋아합니다.", "여러 번 우릴수록 맛이 달라지는 보이차나 우롱차가 어울려요."],
+  herb: ["산뜻한 꽃차형", "계절의 변화를 먼저 알아채는 사람이에요. 새로운 향과 이야기에 마음이 잘 열립니다.", "꽃차나 제주 재료를 섞은 블렌딩 티를 골라 보세요."],
+  hanbang: ["든든한 쌍화차형", "곁에 있으면 마음이 놓이는 사람이에요. 말보다 따뜻한 한 그릇으로 마음을 전합니다.", "진하게 달인 쌍화차나 대추차로 몸을 데워 보세요."]
+};
+const ASK = [
+  ["찻집 문을 열면 가장 먼저 눈이 가는 것은?", [["창밖의 초록", "green", "herb"], ["선반 위의 예쁜 찻잔", "black", "herb"], ["손때 묻은 다구", "dark", "hanbang"], ["마당에 핀 꽃", "herb", "green"]]],
+  ["가장 좋아하는 제주의 계절은?", [["유채가 피는 봄", "herb", "black"], ["비 갠 뒤의 여름 숲", "green", "dark"], ["억새가 흔들리는 가을", "dark", "black"], ["눈 덮인 한라산의 겨울", "hanbang", "dark"]]],
+  ["지금 입에 맞는 맛은?", [["맑고 쌉싸름한 맛", "green", "dark"], ["부드럽고 달콤한 맛", "black", "herb"], ["흙 내음처럼 깊은 맛", "dark", "hanbang"], ["대추와 계피의 진한 맛", "hanbang", "black"]]],
+  ["오늘 찻자리에 함께하고 싶은 사람은?", [["혼자, 책 한 권과", "green", "dark", "solo"], ["수다가 잘 통하는 친구", "black", "herb"], ["부모님", "hanbang", "green", "park"], ["차를 좋아하는 새로운 사람들", "herb", "dark", "cls"]]],
+  ["쉬는 날 아침, 먼저 하는 일은?", [["동네 한 바퀴 걷기", "herb", "green"], ["느긋한 늦은 아침 먹기", "black", "hanbang"], ["따끈한 국물로 속 풀기", "hanbang", "black"], ["가만히 앉아 있기", "dark", "green", "quiet"]]],
+  ["오늘 나에게 가장 필요한 것은?", [["맑은 머리", "green", "dark"], ["작은 기분 전환", "herb", "black"], ["달콤한 위로", "black", "hanbang"], ["따뜻한 몸", "hanbang", "dark"]]]
+];
+let picks = [];
+const setCup = (part, color) => { $("liquid").setAttribute("y", 276 - 136 * part); $("liquid").style.y = 276 - 136 * part + "px"; $("liquid").setAttribute("fill", color); };
+function tally() {
+  const p = Object.fromEntries(Object.keys(TYPES).map(k => [k, 0])), want = new Set();
+  picks.forEach((a, i) => { const o = ASK[i][1][a]; p[o[1]] += 2; p[o[2]] += 1; if (o[3]) want.add(o[3]); });
+  const last = picks.length ? ASK[picks.length - 1][1][picks.at(-1)][1] : "green"; // 동점이면 마지막 답을 따름
+  const best = Object.keys(p).sort((a, b) => p[b] - p[a] || (b === last) - (a === last))[0];
+  return { best, want };
+}
+function showQuiz(focus) {
+  const i = picks.length, { best, want } = tally();
+  setCup(i / ASK.length, TEA[best][1]);
+  if (i < ASK.length) {
+    $("ask").innerHTML = `<p class="step">나의 차 유형 찾기, ${ASK.length}개 중 ${i + 1}번째 질문</p><h1 tabindex="-1">${ASK[i][0]}</h1><div class="opts">${ASK[i][1].map((o, n) => `<button data-n="${n}">${o[0]}</button>`).join("")}</div>${i ? `<button class="back" id="qBack">이전 질문</button>` : ""}`;
+  } else {
+    const t = TYPES[best], rank = h => CHIPS.reduce((a, c) => a + (want.has(c[0]) && c[2](h) ? 2 : 0), 0) + (h.tea[0] === best ? 1 : 0) + (h.quiet === "busy" ? -2 : 0);
+    const three = HOUSES.filter(h => h.tea.includes(best)).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
+    $("ask").innerHTML = `<p class="step">당신은</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><h2>이런 찻집은 어때요</h2><div class="picks">${three.map(card).join("")}</div><div class="go"><button class="btn main" id="qAll">${TEA[best][0]} 찻집 모두 보기</button><button class="btn" id="qAgain">다시 해 보기</button></div>`;
+    $("qAll").onclick = () => { clearAll(); $("fTea").value = best; location.hash = ""; render(true); };
+    $("qAgain").onclick = () => { picks = []; showQuiz(true); };
+  }
+  if ($("qBack")) $("qBack").onclick = () => { picks.pop(); showQuiz(true); };
+  if (focus) { $("ask").querySelector("h1").focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+$("ask").addEventListener("click", e => { const b = e.target.closest(".opts button"); if (b) { picks.push(+b.dataset.n); showQuiz(true); } });
+
+/* ---------- 화면 전환 ---------- */
+function route() {
+  const quiz = location.hash === "#quiz";
+  $("finder").hidden = quiz; $("quiz").hidden = !quiz;
+  $(quiz ? "navQuiz" : "navFind").setAttribute("aria-current", "page");
+  $(quiz ? "navFind" : "navQuiz").removeAttribute("aria-current");
+  scrollTo(0, 0);
+  if (quiz) showQuiz(); else drawPins();
+}
+addEventListener("hashchange", route);
+render(false);
+route();
+}

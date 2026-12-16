@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>제주다실 발표자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f3f4ef;--ink:#22282a;--soft:#56605f;--line:#ccd3ca;--sea:#2c4650;--deep:#213740;--gold:#e0ab35;
+--serif:"Gowun Batang",Batang,serif;--sans:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#17262c;color:var(--ink);font:24px/1.5 var(--sans);word-break:keep-all;overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.25}
+a{color:inherit}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+section{position:absolute;inset:0;background:var(--paper);padding:56px 72px 60px;display:flex;flex-direction:column;visibility:hidden;overflow:hidden}
+section.on{visibility:visible}
+section.dark{background:var(--sea);color:var(--paper)}
+h2{font-size:42px;margin-bottom:12px}
+.sub{color:var(--soft);font-size:24px}
+.dark .sub{color:#cfdbd8}
+.fill{flex:1;margin-top:26px;min-height:0}
+.pic svg{display:block;width:100%;height:100%}
+
+.cover{padding:0;flex-direction:row}
+.cover .txt{width:560px;padding:0 24px 0 72px;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:92px}
+.cover p{font-size:28px;margin-top:20px;color:#dbe5e2}
+.cover .pic{flex:1}
+
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+blockquote{margin:0;padding:34px 38px;background:var(--sea);color:var(--paper);border-radius:10px;font:32px/1.55 var(--serif)}
+.rounds{list-style:none}
+.rounds li{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.rounds li:last-child{border-bottom:1px solid var(--line)}
+.rounds b{font:700 27px var(--serif)}
+
+table{width:100%;border-collapse:collapse;font-size:24px}
+th{text-align:left;font-weight:500;font-size:21px;color:var(--soft);padding:8px 12px 8px 0}
+td{padding:15px 12px 15px 0;border-top:1px solid var(--line)}
+td:last-child{font-weight:600}
+mark{background:linear-gradient(transparent 62%,#e0ab3580 62%);color:inherit}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.big{font:700 120px/1 var(--serif);color:var(--sea)}
+.dark .big{color:var(--gold)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;align-items:start}
+.trio p{margin-top:14px}
+h3{font-size:29px;margin-bottom:8px}
+
+.bars{display:grid;gap:12px;align-content:center}
+.bar{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center}
+.bar div{display:flex;align-items:center;gap:14px}
+.bar i{display:block;height:38px;background:var(--sea);border-radius:0 4px 4px 0}
+.bar b{font-size:26px}
+
+iframe{border:0;background:#fff;width:100%;height:100%;border-radius:8px;display:block}
+.live{display:flex;flex-direction:column;padding-top:34px;padding-bottom:56px}
+.live h2{font-size:34px;margin:0}
+.live .fill{margin-top:16px}
+
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;align-items:center}
+.types svg{width:100%;max-width:170px}
+.types h3{font-size:25px;margin:16px 0 8px}
+.types p{font-size:21px;line-height:1.5;color:#dbe5e2}
+
+.sw{display:grid;grid-template-columns:repeat(5,1fr);height:190px}
+.sw div{padding:16px;display:flex;align-items:flex-end;font-size:21px}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.fonts .a{font:700 46px/1.3 var(--serif)}.fonts .b{font-size:28px}
+
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.ba img{width:100%;display:block;border-radius:6px;border:1px solid var(--line)}
+.ba figcaption{margin-top:12px;font-size:23px}
+.ba b{font-family:var(--serif)}
+
+.gal{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;align-content:center}
+.gal figure{font-size:16px;line-height:1.3;text-align:center}
+.gal .pic{aspect-ratio:1;border-radius:4px;overflow:hidden;margin-bottom:5px}
+
+.phone{display:grid;grid-template-columns:350px 1fr;gap:72px;align-items:center;padding-top:30px;padding-bottom:30px}
+.frame{height:640px;padding:12px;background:#12191b;border-radius:34px}
+.frame iframe{border-radius:24px}
+.plain{list-style:none;margin-top:24px}
+.plain li{padding:15px 0;border-top:1px solid var(--line)}
+
+code{font:500 .92em Consolas,monospace;background:#e3e7df;padding:2px 7px;border-radius:4px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.end{align-items:flex-start;justify-content:center}
+.end h2{font-size:60px}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+.links a{padding:16px 28px;background:var(--gold);color:#22282a;border-radius:8px;text-decoration:none;font-weight:600}
+.links a+a{background:none;color:var(--paper);border:1px solid #9fb3b4}
+
+#bar{position:fixed;right:14px;bottom:12px;display:flex;align-items:center;background:#f3f4eff2;border-radius:8px;font-size:16px;z-index:5;color:var(--ink)}
+#bar button{height:44px;min-width:44px;padding:0 12px;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#bar span{padding:0 6px;min-width:62px;text-align:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#note{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;padding:20px 24px 70px;background:#fffdf3;font-size:20px;border-top:3px solid var(--gold);z-index:4}
+
+/* 휴대폰: 아래로 읽는 방식 */
+@media screen and (max-width:800px){
+  body{overflow:auto;font-size:17px;background:var(--paper)}html,body{height:auto}
+  #stage{position:static;width:auto;height:auto;transform:none!important}
+  section{position:static;visibility:visible;padding:36px 20px;border-bottom:1px solid var(--line)}
+  h2,.live h2{font-size:27px}.sub,th,.types p,.ba figcaption,.sw div{font-size:16px}h3,.types h3{font-size:21px}
+  .cover{flex-direction:column;padding:0}.cover .txt{width:auto;padding:44px 20px 24px}.cover h1{font-size:54px}.cover p{font-size:19px}.cover .pic{height:240px;flex:none}
+  .talk,.two,.trio,.next,.fonts,.ba,.phone{grid-template-columns:minmax(0,1fr);gap:26px}
+  blockquote{font-size:22px;padding:22px}.rounds li{grid-template-columns:76px 1fr}.rounds b{font-size:20px}
+  table{font-size:15px}td,th{padding-right:8px}.big{font-size:72px}
+  .bar{grid-template-columns:118px 1fr;gap:10px}.bar b{font-size:18px}.bar i{height:26px}
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}.types svg{max-width:110px}
+  .sw{height:auto;grid-template-columns:1fr}.sw div{min-height:62px}.fonts .a{font-size:30px}.fonts .b{font-size:18px}
+  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}.gal figure{font-size:14px}
+  .live .fill{height:560px;flex:none}.frame{max-width:350px}
+  .end h2{font-size:36px}#bar,#note{display:none}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;overflow:visible}#bar,#note{display:none}
+  #stage{position:static;transform:none!important;height:auto}
+  section{position:relative;visibility:visible;height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="dark cover" data-note="안녕하세요. 제주 도민을 위한 찻집 안내 웹, 제주다실을 소개합니다. 한 줄 아이디어에서 시작해 실제로 움직이는 웹이 되기까지의 과정을 차례로 보여 드리겠습니다.">
+  <div class="txt"><h1>제주다실</h1><p>제주 도민을 위한 찻집 안내 웹,<br>아이디어부터 완성까지</p></div>
+  <div class="pic" data-art="yawon" data-box="10 0 180 180"></div>
+</section>
+
+<section data-note="시작은 한 줄이었습니다. 바로 만들지 않고, 선택지가 있는 질문을 세 번에 나눠 열두 개 주고받으며 구체화했습니다. 각 질문에는 추천 답도 표시했습니다.">
+  <h2>한 줄 아이디어를 질문 열두 개로 구체화했습니다</h2>
+  <div class="fill talk">
+    <blockquote>제주도에서 사용할 수 있는 찻집 소개 웹을 만들고 싶어. 같이 생각해서 만들어 보자.</blockquote>
+    <ol class="rounds">
+      <li><b>첫 번째</b><span>웹 종류, 사용자, 핵심 기능, 분위기</span></li>
+      <li><b>두 번째</b><span>정보 채우는 법, 찻집 수, 테스트 방식, 도민에게 필요한 정보</span></li>
+      <li><b>세 번째</b><span>이름, 첫 화면, 사진, 공개 방식</span></li>
+    </ol>
+  </div>
+</section>
+
+<section data-note="추천을 그대로 따른 것도 많지만, 추천과 다르게 고른 네 가지가 이 웹의 성격을 만들었습니다. 여행객이 아니라 도민을 위한 웹이 되면서 한적함, 주차, 휴무일이 중요해졌습니다.">
+  <h2>추천과 다르게 고른 네 가지가 웹의 성격이 됐습니다</h2>
+  <div class="fill"><table>
+    <thead><tr><th>질문</th><th>추천한 답</th><th>실제로 고른 답</th></tr></thead>
+    <tbody>
+      <tr><td>누가 쓰나요</td><td>제주 여행객</td><td><mark>제주 도민</mark></td></tr>
+      <tr><td>어떤 분위기인가요</td><td>제주 자연 감성</td><td><mark>차분한 전통 다실</mark></td></tr>
+      <tr><td>몇 곳을 소개하나요</td><td>약 12곳</td><td><mark>20곳 이상</mark></td></tr>
+      <tr><td>테스트는 어떤 방식인가요</td><td>오늘의 기분 5문항</td><td><mark>나의 차 유형 찾기</mark></td></tr>
+    </tbody></table>
+    <p class="sub" style="margin-top:24px">이름 '제주다실', 목록과 지도가 먼저 나오는 첫 화면, 그림으로 시작하기는 추천을 따랐습니다.</p>
+  </div>
+</section>
+
+<section class="dark" data-note="찻집은 모두 실제로 있는 곳입니다. 공개된 안내와 후기에서 주소, 영업시간, 휴무일, 주차, 메뉴를 모았습니다. 찻집마다 출처를 달아 누구나 다시 확인할 수 있습니다.">
+  <h2>공개 자료를 조사해 실제 찻집을 모았습니다</h2>
+  <p class="sub">커피나 디저트가 중심인 곳은 빼고, 차를 마시러 갈 만한 곳을 골랐습니다.</p>
+  <div class="fill trio" style="padding-top:110px">
+    <div><p class="big" data-n="houses"></p><p>실제 제주 찻집</p></div>
+    <div><p class="big" data-n="regions"></p><p>지역. 제주시내부터 표선·성산까지</p></div>
+    <div><p class="big" data-n="sources"></p><p>종류의 출처. 다이닝코드, 비짓제주, 대한민국 구석구석 등</p></div>
+  </div>
+</section>
+
+<section data-note="자료를 모으다 보니 서로 다른 내용이 많았습니다. 그럴듯하게 채우는 대신, 다르면 다르다고 적고 모르면 모른다고 적는 원칙을 세웠습니다.">
+  <h2>모르는 것은 모른다고 적었습니다</h2>
+  <div class="fill two" style="align-items:center">
+    <div>
+      <h3>자료가 서로 다르면 함께 적기</h3>
+      <p>규래차 휴무일은 수요일과 화요일로 갈렸습니다. 회수다옥은 문 닫는 시간이 18시와 21시로 달랐습니다.</p>
+      <h3 style="margin-top:34px">한적함은 후기 표현으로만 나누기</h3>
+      <p>직접 재어 본 값이 아니라는 점을 화면에도 밝혔습니다.</p>
+    </div>
+    <div class="bars" id="unknown"></div>
+  </div>
+</section>
+
+<section data-note="지역별 분포입니다. 제주시내와 서쪽, 조천에 많이 모여 있고 안덕이 가장 적습니다. 앞으로 찻집을 더 찾는다면 적은 지역부터 채우면 됩니다.">
+  <h2>제주시내에 가장 많고 안덕이 가장 적습니다</h2>
+  <p class="sub">지역별 찻집 수</p>
+  <div class="fill bars" id="regions"></div>
+</section>
+
+<section class="live dark" data-note="실제 웹입니다. 지역을 골라 지도가 확대되는 모습, 조용한 곳 단추, 찻집을 눌렀을 때 나오는 상세 화면을 보여 주세요.">
+  <h2>찻집 찾기: 지역, 분위기, 차 종류로 고릅니다</h2>
+  <div class="fill"><iframe data-src="index.html" title="제주다실 찻집 찾기 실제 화면"></iframe></div>
+</section>
+
+<section data-note="도민에게 필요한 조건을 단추로 만들었습니다. 오늘 여는 곳은 휴무일과 시간에 따라 매일 달라지기 때문에 여기 숫자에는 넣지 않았습니다.">
+  <h2>도민에게 중요한 조건은 단추 하나로 고릅니다</h2>
+  <p class="sub"><span data-n="houses"></span>곳 가운데 조건에 맞는 찻집 수. '오늘 여는 곳'은 요일과 시간에 따라 달라집니다.</p>
+  <div class="fill bars" id="conds"></div>
+</section>
+
+<section data-note="지도는 그림처럼 보이지만 해안선은 오픈스트리트맵의 실제 좌표입니다. 가까운 찻집은 숫자가 적힌 큰 찻잔으로 묶이고, 누르면 확대됩니다.">
+  <h2>지도는 그림 같지만 위치는 실제입니다</h2>
+  <div class="fill two" style="grid-template-columns:1.1fr 1fr;align-items:center">
+    <div style="height:440px;overflow:hidden;border-radius:8px;background:url(slides/after.png) 0 62%/183% auto" role="img" aria-label="찻잔 표시가 놓인 제주 지도"></div>
+    <div>
+      <h3>실제 해안선</h3><p>OpenStreetMap 좌표로 제주 본섬과 우도를 그렸습니다.</p>
+      <h3 style="margin-top:26px">찻물 색으로 아는 차 종류</h3><p>녹차는 초록, 홍차는 주홍, 쌍화차는 대추색입니다.</p>
+      <h3 style="margin-top:26px">가까운 곳은 묶어서</h3><p>숫자 찻잔을 누르면 그 동네가 확대됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" data-note="질문 여섯 개에 답하면 다섯 가지 차 유형 가운데 하나가 나옵니다. 무작위로 고른 답 이백 가지를 넣어 보니 다섯 유형이 모두 나왔고, 찻집도 항상 세 곳씩 추천됐습니다.">
+  <h2>질문 여섯 개로 나의 차 유형을 찾습니다</h2>
+  <p class="sub">결과마다 어울리는 찻집 세 곳을 추천합니다.</p>
+  <div class="fill types" id="types"></div>
+</section>
+
+<section class="live dark" data-note="직접 해 보는 순서입니다. 청중 한 분께 답을 골라 달라고 부탁해 보세요. 답할 때마다 찻잔이 차오릅니다.">
+  <h2>함께 해 보기: 오늘 나는 어떤 차일까요</h2>
+  <div class="fill"><iframe data-src="index.html#quiz" title="나의 차 유형 테스트 실제 화면"></iframe></div>
+</section>
+
+<section data-note="색은 제주 바다와 한지, 먹, 치자, 녹차에서 가져왔습니다. 제목은 부드러운 바탕체, 본문은 읽기 쉬운 고딕체로 나눴습니다.">
+  <h2>바다, 한지, 먹에서 색을 가져왔습니다</h2>
+  <div class="fill">
+    <div class="sw">
+      <div style="background:#2c4650;color:#fff">깊은 바다</div><div style="background:#fff">한지</div><div style="background:#22282a;color:#fff">먹</div><div style="background:#e0ab35">치자</div><div style="background:#6f8f45;color:#fff">녹차</div>
+    </div>
+    <div class="fonts">
+      <div><p class="a">오늘은 어느 다실에 앉아 볼까요</p><p class="sub">제목: 고운바탕</p></div>
+      <div><p class="b">주택을 고쳐 만든 골목 안 찻집. 제주 유기농 말차를 앞에서 바로 풀어 줍니다.</p><p class="sub" style="margin-top:8px">본문: IBM Plex Sans KR</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-note="첫 완성 뒤에 디자인을 한 번 더 다듬었습니다. 색과 글꼴은 유지하고 그림과 지도만 바꾸기로 정했습니다. 동그라미 표시가 찻잔이 되고, 반복되던 그림이 찻집마다 달라졌습니다.">
+  <h2>한 번 더 다듬어 찻집다운 화면이 됐습니다</h2>
+  <div class="fill ba" style="align-content:center">
+    <figure><img src="slides/before.jpg" alt="동그라미 표시와 반복되는 그림이 있는 첫 화면"><figcaption><b>처음</b> 동그라미 표시, 여섯 가지 그림을 반복</figcaption></figure>
+    <figure><img src="slides/after.png" alt="찻잔 표시와 찻집마다 다른 그림이 있는 화면"><figcaption><b>다듬은 뒤</b> 찻잔 표시와 오름, 찻집마다 다른 그림</figcaption></figure>
+  </div>
+</section>
+
+<section data-note="찻집마다 특징을 하나씩 골라 그렸습니다. 야원은 비 오는 한옥, 이립은 고양이와 편지, 무량제주는 가마솥입니다. 사진이 아니라 코드로 그린 그림이라 확대해도 선명합니다.">
+  <h2>찻집마다 특징 하나씩, 그림을 새로 그렸습니다</h2>
+  <div class="fill gal" id="gal" style="margin-top:14px"></div>
+</section>
+
+<section class="phone" data-note="휴대폰 화면입니다. 지도가 위에, 목록이 아래에 놓입니다. 손가락으로 누르기 쉽도록 단추를 충분히 크게 만들었습니다.">
+  <div class="frame"><iframe data-src="index.html" title="휴대폰 크기의 제주다실 실제 화면"></iframe></div>
+  <div>
+    <h2>휴대폰에서도 같은 기능을 그대로 씁니다</h2>
+    <ul class="plain">
+      <li>지도가 위, 목록이 아래로 자연스럽게 바뀝니다.</li>
+      <li>단추는 손가락으로 누르기 쉬운 크기입니다.</li>
+      <li>전화번호를 누르면 바로 전화할 수 있습니다.</li>
+      <li>네이버 지도와 카카오맵으로 이어집니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-note="만들면서 생긴 문제들입니다. 화면을 직접 보고 확인하면서 하나씩 고쳤습니다.">
+  <h2>화면을 직접 보며 네 가지 문제를 고쳤습니다</h2>
+  <div class="fill"><table>
+    <thead><tr><th style="width:50%">발견한 문제</th><th>고친 방법</th></tr></thead>
+    <tbody>
+      <tr><td>시내 찻집 표시가 한곳에 겹침</td><td>숫자 찻잔으로 묶고, 누르면 확대</td></tr>
+      <tr><td>확대하면 찻집 이름끼리 겹침</td><td>이름이 빈자리를 찾아가도록 변경</td></tr>
+      <tr><td>휴대폰에서 마을 이름이 바다로 밀려 안 보임</td><td>땅 위에 놓일 때만 이름 표시</td></tr>
+      <tr><td>둥근 보이차 그림이 도넛처럼 보임</td><td>종이 상표를 붙인 모양으로 다시 그림</td></tr>
+    </tbody></table></div>
+</section>
+
+<section data-note="서버나 설치 없이 파일만으로 움직입니다. 찻집 정보는 data.js 한 파일에 모여 있어서, 이 파일만 고치면 목록과 지도, 테스트 결과가 함께 바뀝니다.">
+  <h2>파일 하나만 고치면 찻집 정보가 모두 바뀝니다</h2>
+  <div class="fill two" style="align-items:center">
+    <table><tbody>
+      <tr><td><code>data.js</code></td><td>찻집 정보와 지도 좌표</td></tr>
+      <tr><td><code>art.js</code></td><td>찻집 그림</td></tr>
+      <tr><td><code>app.js</code></td><td>검색, 지도, 테스트 기능</td></tr>
+      <tr><td><code>style.css</code></td><td>색과 배치</td></tr>
+      <tr><td><code>index.html</code></td><td>화면의 뼈대</td></tr>
+    </tbody></table>
+    <div>
+      <h3>설치할 것이 없습니다</h3><p><code>index.html</code>을 브라우저로 열면 바로 움직입니다.</p>
+      <h3 style="margin-top:34px">사진으로 바꾸기도 쉽습니다</h3><p>직접 찍은 사진의 위치를 <code>data.js</code>에 적으면 그림 대신 사진이 나옵니다.</p>
+    </div>
+  </div>
+</section>
+
+<section data-note="아직 남은 일도 있습니다. 가장 먼저 할 일은 찻집에 전화해 영업시간과 휴무일을 확인하는 것입니다. 그 뒤에 사진과 새 기능을 더하면 좋겠습니다.">
+  <h2>다음은 찻집에 직접 확인하는 일입니다</h2>
+  <div class="fill next" style="align-content:center">
+    <div>
+      <h3>지금의 한계</h3>
+      <ul class="plain" style="margin-top:8px">
+        <li>영업시간, 휴무, 가격을 찻집에 직접 확인하지 않았습니다.</li>
+        <li>그림은 상상해 그린 것이라 실제 모습과 다를 수 있습니다.</li>
+        <li>취다선 티하우스 위치는 대략적으로 표시했습니다.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>이어서 할 일</h3>
+      <ul class="plain" style="margin-top:8px">
+        <li>찻집에 전화해 정보 확인하기</li>
+        <li>직접 찍은 사진 넣기</li>
+        <li>마음에 드는 찻집 찜하기</li>
+        <li>테스트 결과를 저장하고 나누는 카드</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dark end" data-note="들어 주셔서 감사합니다. 링크로 들어가 오늘 어울리는 찻집을 찾아보세요.">
+  <h2>오늘, 어느 다실에<br>앉아 볼까요</h2>
+  <p class="sub" style="margin-top:18px">들어 주셔서 감사합니다.</p>
+  <div class="links"><a href="index.html" target="_blank" rel="noopener">제주다실 열기</a><a href="index.html#quiz" target="_blank" rel="noopener">나의 차 유형 찾기</a></div>
+  <p class="sub" style="margin-top:40px;font-size:20px">지도 자료 © OpenStreetMap 기여자</p>
+</section>
+</div>
+
+<div id="note" hidden></div>
+<div id="bar"><button id="prev" aria-label="이전 장">이전</button><span id="num"></span><button id="next" aria-label="다음 장">다음</button><button id="bNote" aria-expanded="false">대본</button><button id="bFull">전체 화면</button></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), S = [...document.querySelectorAll("section")], stage = $("stage");
+const REGION = { city:"제주시내", west:"애월·한림·한경", jocheon:"조천", seogwipo:"서귀포·중문", namwon:"남원", east:"표선·성산", andeok:"안덕" };
+const TEA = { green:"#6f8f45", black:"#c2512b", dark:"#3c2a24", herb:"#dca52c", hanbang:"#8c2f3c" };
+const art = (h, box = "0 0 200 200") => `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[h.id](TEA[h.tea[0]] || "#66757a")}</svg>`;
+
+/* 숫자는 모두 data.js에서 계산 */
+const N = { houses: HOUSES.length, regions: new Set(HOUSES.map(h => h.region)).size, sources: new Set(HOUSES.flatMap(h => h.src.map(s => s[0]))).size };
+document.querySelectorAll("[data-n]").forEach(e => e.textContent = N[e.dataset.n]);
+document.querySelectorAll("[data-art]").forEach(e => e.innerHTML = art(HOUSES.find(h => h.id === e.dataset.art), e.dataset.box));
+const bars = (id, rows) => { const max = Math.max(...rows.map(r => r[1])); $(id).innerHTML = rows.map(r => `<div class="bar"><span>${r[0]}</span><div><i style="width:${r[1] / max * 84}%"></i><b>${r[1]}곳</b></div></div>`).join(""); };
+const count = f => HOUSES.filter(f).length;
+bars("regions", Object.entries(REGION).map(([k, v]) => [v, count(h => h.region === k)]).sort((a, b) => b[1] - a[1]));
+bars("conds", [["조용한 곳", count(h => h.quiet === "quiet")], ["주차 가능", count(h => h.park === "yes")], ["혼자 좋은 곳", count(h => h.solo)], ["다도 체험·모임", count(h => h.cls)]]);
+bars("unknown", [["한적함 정보 부족", count(h => h.quiet === "none")], ["주차 확인 필요", count(h => h.park === "none")]]);
+$("gal").innerHTML = HOUSES.map(h => `<figure><div class="pic">${art(h)}</div>${h.name}</figure>`).join("");
+$("types").innerHTML = [["green","고요한 녹차형","맑고 담백한 것을 오래 좋아하는 사람"],["black","다정한 홍차형","좋은 자리에 사람을 부르고 싶은 사람"],["dark","깊은 보이차형","알아 갈수록 매력이 드러나는 사람"],["herb","산뜻한 꽃차형","계절의 변화를 먼저 알아채는 사람"],["hanbang","든든한 쌍화차형","곁에 있으면 마음이 놓이는 사람"]]
+  .map(t => `<div><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M48 24q-8-8 0-18M68 24q-8-8 0-18" fill="none" stroke="#f3f4ef" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M8 34H112C112 70 88 88 60 88S8 70 8 34Z" fill="#e9ebe3"/><path d="M16 42H104C102 68 84 81 60 81S18 68 16 42Z" fill="${TEA[t[0]]}"/><path d="M42 87H78L81 97H39Z" fill="#c9cec2"/></svg><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join("");
+
+/* 넘기기 */
+const flow = matchMedia("(max-width:800px)");
+let at = 0;
+const load = s => s.querySelectorAll("iframe[data-src]").forEach(f => { f.src = f.dataset.src; f.removeAttribute("data-src"); });
+function go(i, keep) {
+  at = Math.max(0, Math.min(S.length - 1, i));
+  S.forEach((s, n) => { s.classList.toggle("on", n === at); s.inert = !flow.matches && n !== at; });
+  load(S[at]);
+  $("num").textContent = `${at + 1} / ${S.length}`;
+  $("note").textContent = S[at].dataset.note;
+  $("prev").disabled = at === 0; $("next").disabled = at === S.length - 1;
+  if (!keep) history.replaceState(null, "", "#" + (at + 1));
+}
+function fit() {
+  const k = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.transform = flow.matches ? "" : `scale(${k}) translate(-50%,-50%)`;
+}
+const seen = new IntersectionObserver(es => es.forEach(e => { if (flow.matches && e.isIntersecting) load(e.target); }), { rootMargin: "300px" });
+S.forEach(s => seen.observe(s));
+const note = () => { const n = $("note"); n.hidden = !n.hidden; $("bNote").setAttribute("aria-expanded", !n.hidden); };
+const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+$("prev").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1); $("bNote").onclick = note; $("bFull").onclick = full;
+addEventListener("keydown", e => {
+  if (flow.matches || e.ctrlKey || e.metaKey || e.altKey) return;
+  const onBtn = e.target.closest?.("button,a");
+  if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !onBtn)) { e.preventDefault(); go(at + 1); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(at - 1); }
+  else if (e.key === "Home") go(0); else if (e.key === "End") go(S.length - 1);
+  else if (e.key === "n" || e.key === "N" || e.key === "ㅜ") note();
+  else if (e.key === "f" || e.key === "F" || e.key === "ㄹ") full();
+});
+let tx = null;
+addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+addEventListener("touchend", e => { if (tx === null || flow.matches) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); tx = null; });
+addEventListener("resize", fit);
+flow.addEventListener("change", () => { fit(); go(at, true); });
+addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1, true));
+fit(); go((parseInt(location.hash.slice(1)) || 1) - 1, true);
+}
+</script>
+</body>
+</html>
