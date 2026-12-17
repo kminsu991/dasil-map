@@ -34,7 +34,11 @@ const PROVS = [
     starts:[["동대구역", "Dongdaegu Station", 35.8794, 128.6286], ["대구역·동성로", "Daegu Station, Dongseong-ro", 35.8757, 128.5962], ["반월당", "Banwoldang", 35.8579, 128.5933], ["수성못", "Suseongmot", 35.8285, 128.6175], ["달서구 (월배)", "Dalseo-gu (Wolbae)", 35.8170, 128.5300]] },
   { id:"incheon", code:"23", ko:"인천", en:"Incheon", at:[37.46, 126.66] },
   { id:"daejeon", code:"25", ko:"대전", en:"Daejeon", at:[36.35, 127.39] },
-  { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25] },
+  { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25], K:.814, checked:"2026년 12월 17일",
+    areas:{ taehwa:["태화강 국가정원", "Taehwagang National Garden"], city:["중구·남구 시내", "Jung-gu · Nam-gu"], north:["북구", "Buk-gu"], ulju:["울주·언양", "Ulju · Eonyang"] },
+    today:[["태화강 국가정원", "Taehwagang National Garden", "taehwa"], ["시내 (중구·남구·북구)", "City (Jung-gu, Nam-gu, Buk-gu)", "city", "north"], ["서쪽 (울주·언양)", "West (Ulju, Eonyang)", "ulju"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["울산역 (KTX)", "Ulsan Station (KTX)", 35.5513, 129.1387], ["태화강역", "Taehwagang Station", 35.5389, 129.3536], ["삼산동", "Samsan-dong", 35.5394, 129.3378], ["성남동", "Seongnam-dong", 35.5547, 129.3217], ["언양", "Eonyang", 35.5640, 129.1190]] },
   { id:"sejong", code:"29", ko:"세종", en:"Sejong", at:[36.56, 127.26] },
   { id:"gyeonggi", code:"31", ko:"경기", en:"Gyeonggi", at:[37.25, 127.3] },
   { id:"gangwon", code:"32", ko:"강원", en:"Gangwon", at:[37.75, 128.25] },
