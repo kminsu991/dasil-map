@@ -2,13 +2,23 @@
 const $ = id => document.getElementById(id);
 let lang = "ko";
 const L = (ko, en) => lang === "en" ? en : ko; // 지금 언어에 맞는 글 고르기
-const REGION = { city:"제주시내", west:"애월·한림·한경", jocheon:"조천", seogwipo:"서귀포·중문", namwon:"남원", east:"표선·성산", andeok:"안덕" };
 const MOOD = { field:"차밭", hanok:"한옥·전통", garden:"정원", view:"전망", exotic:"이국적", neat:"단정한 실내" };
 const TEA = { green:["녹차·말차","#6f8f45"], black:["홍차·밀크티","#c2512b"], dark:["보이차·우롱차","#3c2a24"], herb:["꽃차·블렌딩","#dca52c"], hanbang:["쌍화차·대추차","#8c2f3c"] };
 const QUIET = { quiet:"조용한 편", mid:"보통", busy:"붐비는 편", none:"정보 부족" };
 const PARK = { yes:"주차 가능", near:"주변에 주차", none:"주차 확인 필요" };
 const DAY = "일월화수목금토";
 const colorOf = h => TEA[h.tea[0]]?.[1] || "#66757a";
+
+/* ---------- 시·도 ---------- */
+const PROV = Object.fromEntries(PROVS.map(p => [p.id, p]));
+const LIVE = PROVS.filter(p => HOUSES.some(h => h.prov === p.id)); // 찻집이 있는 시·도
+const provName = id => L(PROV[id].ko, PROV[id].en);
+const areaPair = h => PROV[h.prov].areas?.[h.region] || [h.region, h.region];
+const areaName = h => L(...areaPair(h));
+let cur = null; // 지금 보는 시·도. null이면 전국
+const whereText = h => (cur ? "" : provName(h.prov) + " · ") + areaName(h);
+const enDate = s => { const [y, m, d] = s.match(/\d+/g).map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+const checkedOf = id => L(PROV[id].checked, enDate(PROV[id].checked));
 
 /* ---------- 영업 상태 (한국 시각) ---------- */
 function now() {
@@ -51,18 +61,20 @@ const CHIPS = [
 const on = new Set();
 const fill = (el, obj) => { const v = el.value; el.innerHTML = `<option value="">${L("전체", "All")}</option>` + Object.entries(obj).map(([k, v]) => `<option value="${k}">${Array.isArray(v) ? v[0] : v}</option>`).join(""); el.value = v; };
 const cupIcon = c => `<svg class="ico" viewBox="-15 -13 30 25" aria-hidden="true">${cupShape(c, "#fff", 2.4)}</svg>`;
-
+/* 전국에서는 시·도를, 시·도 안에서는 그 안의 지역을 고름 */
+const fillAreas = () => fill($("fRegion"), cur ? Object.fromEntries(Object.entries(PROV[cur].areas).map(([k, v]) => [k, L(...v)])) : Object.fromEntries(LIVE.map(p => [p.id, provName(p.id)])));
+const inView = h => !cur || h.prov === cur;
 
 let shown = HOUSES;
 function filter() {
   const q = $("q").value.trim().toLowerCase().replace(/\s/g, ""), r = $("fRegion").value, m = $("fMood").value, t = $("fTea").value;
-  return HOUSES.filter(h =>
-    (!r || h.region === r) && (!m || h.mood.includes(m)) && (!t || h.tea.includes(t)) &&
+  return HOUSES.filter(h => inView(h) &&
+    (!r || (cur ? h.region : h.prov) === r) && (!m || h.mood.includes(m)) && (!t || h.tea.includes(t)) &&
     CHIPS.every(c => !on.has(c[0]) || c[2](h)) &&
     (!q || words[h.id].toLowerCase().replace(/\s/g, "").includes(q)));
 }
 function card(h, s = status(h), why = "", wide = false, num = 0) {
-  return `<button class="card${wide ? " wide" : ""}" data-id="${h.id}">${picture(h, wide)}<div><h2>${num ? `<span class="num">${num}</span>` : ""}${h.name}</h2><p class="where">${REGION[h.region]}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}</p>${why ? `<p class="why">${why}</p>` : ""}</div></button>`;
+  return `<button class="card${wide ? " wide" : ""}" data-id="${h.id}">${picture(h, wide)}<div><h2>${num ? `<span class="num">${num}</span>` : ""}${h.name}</h2><p class="where">${whereText(h)}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}</p>${why ? `<p class="why">${why}</p>` : ""}</div></button>`;
 }
 function render(fit) {
   shown = filter().sort(openFirst); // 오늘 여는 곳부터
@@ -71,7 +83,7 @@ function render(fit) {
   $("reset").hidden = !any;
   $("list").innerHTML = shown.length ? shown.map(h => `<li>${card(h)}</li>`).join("")
     : `<li class="empty"><h2>${L("맞는 찻집이 없어요", "No teahouses match")}</h2><p>${L("조건을 하나 빼거나 지역을 넓혀 보세요.", "Try removing a filter or choosing a wider area.")}</p></li>`;
-  if (fit) any && shown.length ? fitTo(shown) : view = { ...FULL };
+  if (fit) cur && any && shown.length ? fitTo(shown) : view = { ...FULL };
   drawPins();
 }
 $("filters").addEventListener("submit", e => e.preventDefault());
@@ -87,14 +99,31 @@ function clearAll() {
 }
 $("reset").addEventListener("click", () => { clearAll(); render(true); });
 
-/* ---------- 지도 ---------- */
-const K = .835, px = lng => (lng - 126) * 1e4 * K, py = lat => 6000 - (lat - 33) * 1e4;
-const FULL = { x: 1130, y: 130, w: 7120, h: 4200 };
+/* ---------- 지도 ----------
+   좌표는 (경도-126)×10000×K, 6000-(위도-33)×10000. K는 시·도마다 다르고 전국 지도는 .81 */
+let K = .81;
+const px = (lng, k = K) => (lng - 126) * 1e4 * k, py = lat => 6000 - (lat - 33) * 1e4;
+const path = (s, k = K) => "M" + s.split(" ").map(p => { const [a, b] = p.split(","); return (a * k).toFixed(0) + " " + (6000 - b); }).join("L") + "Z";
+const shapeOf = (code, k = K) => SHAPE[code].split("|").map(r => path(r, k)).join("");
+const jejuLand = path(COAST, .835) + path(UDO, .835);
+const JEJU = { x: 1130, y: 130, w: 7120, h: 4200 };
+const hx = px(126.5292, .835), hy = py(33.3617);
+/* 시·도 전체가 보이는 범위. 전국은 모든 시·도 */
+function frameOf(id, k) {
+  if (id === "jeju") return { ...JEJU };
+  const pts = (id ? SHAPE[PROV[id].code] : Object.values(SHAPE).join("|")).split(/[ |]/).map(p => p.split(",").map(Number));
+  const xs = pts.map(p => p[0] * k), ys = pts.map(p => 6000 - p[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = id ? .08 : .03, w0 = (x1 - x0) * (1 + pad * 2), h0 = (y1 - y0) * (1 + pad * 2), ratio = id ? 1.45 : .9;
+  const w = Math.max(w0, h0 * ratio), h = w / ratio;
+  return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
+}
+let FULL = frameOf(null, K);
 let view = { ...FULL }, hot = null;
 const map = $("map");
-const path = s => "M" + s.split(" ").map(p => { const [a, b] = p.split(","); return (a * K).toFixed(0) + " " + (6000 - b); }).join("L") + "Z";
-const land = path(COAST), both = land + path(UDO);
-const hx = px(126.5292), hy = py(33.3617);
+let landPath = null;
+const isLand = (x, y) => landPath.isPointInFill(new DOMPoint(x, y)); // 지명이 바다로 나가지 않게
+
 const mound = ([name, lat, lng, size, kind]) => {
   const x = px(lng), y = py(lat), a = size;
   if (kind === "crown") return `<path d="M${x - a} ${y + a * .4}L${x - a * .62} ${y - a * .3}L${x - a * .36} ${y - a * .12}L${x - a * .1} ${y - a * .38}L${x + a * .16} ${y - a * .14}L${x + a * .42} ${y - a * .36}L${x + a * .66} ${y - a * .2}L${x + a} ${y + a * .4}Z" fill="#65776f"/>`;
@@ -102,26 +131,72 @@ const mound = ([name, lat, lng, size, kind]) => {
   return `<path d="M${x - a} ${y + a * .35}C${x - a * .55} ${y + a * .2} ${x - a * .4} ${y - a * .38} ${x - a * .24} ${y - a * .42}Q${x} ${y - a * .2} ${x + a * .24} ${y - a * .42}C${x + a * .4} ${y - a * .38} ${x + a * .55} ${y + a * .2} ${x + a} ${y + a * .35}Z" fill="#8a9b91"/><path d="M${x + a * .24} ${y - a * .42}C${x + a * .4} ${y - a * .38} ${x + a * .55} ${y + a * .2} ${x + a} ${y + a * .35}H${x + a * .2}C${x + a * .42} ${y + a * .05} ${x + a * .2} ${y - a * .15} ${x + a * .24} ${y - a * .42}Z" fill="#6f8278"/>`;
 };
 const wave = (x, y, s) => `<path d="M${x} ${y}q${45 * s}-${38 * s} ${90 * s} 0t${90 * s} 0t${90 * s} 0" fill="none" stroke="#7d9aa0" stroke-width="13" stroke-linecap="round" opacity=".55"/>`;
-map.innerHTML = `<defs><radialGradient id="wash"><stop offset="0" stop-color="#74857d"/><stop offset=".4" stop-color="#a9b7ac"/><stop offset=".75" stop-color="#d3dbd0"/><stop offset="1" stop-color="#e9ece4" stop-opacity="0"/></radialGradient><clipPath id="isl"><path d="${both}"/></clipPath></defs>
-<path d="${both}" fill="none" stroke="#3a5761" stroke-width="420" stroke-linejoin="round" opacity=".5"/><path d="${both}" fill="none" stroke="#45646d" stroke-width="230" stroke-linejoin="round" opacity=".7"/><path d="${both}" fill="none" stroke="#5f8088" stroke-width="80" stroke-linejoin="round" opacity=".8"/>
+const halla = fill => `<path d="M${hx - 640} ${hy + 190}C${hx - 330} ${hy + 130} ${hx - 210} ${hy - 170} ${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}Z" fill="${fill}"/>`;
+/* 제주 그림 지도 (해안선, 파도, 한라산, 오름) */
+const jejuArt = () => `<defs><radialGradient id="wash"><stop offset="0" stop-color="#74857d"/><stop offset=".4" stop-color="#a9b7ac"/><stop offset=".75" stop-color="#d3dbd0"/><stop offset="1" stop-color="#e9ece4" stop-opacity="0"/></radialGradient><clipPath id="isl"><path d="${jejuLand}"/></clipPath></defs>
+<path d="${jejuLand}" fill="none" stroke="#3a5761" stroke-width="420" stroke-linejoin="round" opacity=".5"/><path d="${jejuLand}" fill="none" stroke="#45646d" stroke-width="230" stroke-linejoin="round" opacity=".7"/><path d="${jejuLand}" fill="none" stroke="#5f8088" stroke-width="80" stroke-linejoin="round" opacity=".8"/>
 ${[[1500, 1100, 1.1], [2250, 700, .9], [4300, 430, 1], [6900, 480, .8], [7350, 3000, 1.1], [6300, 3550, 1], [4700, 3950, 1.1], [3300, 3800, .9], [1300, 3700, 1]].map(w => wave(...w)).join("")}
-<path d="${both}" fill="#1c2f37" opacity=".35" transform="translate(22 40)"/><path id="land" d="${both}" fill="#e9ece4"/><g clip-path="url(#isl)"><ellipse cx="${hx}" cy="${hy}" rx="2500" ry="1150" fill="url(#wash)"/>
+<path d="${jejuLand}" fill="#1c2f37" opacity=".35" transform="translate(22 40)"/><path id="land" d="${jejuLand}" fill="#e9ece4"/><g clip-path="url(#isl)"><ellipse cx="${hx}" cy="${hy}" rx="2500" ry="1150" fill="url(#wash)"/>
 <path d="M${hx - 980} ${hy + 250}C${hx - 620} ${hy + 190} ${hx - 440} ${hy + 30} ${hx - 300} ${hy - 20}S${hx + 120} ${hy + 60} ${hx + 420} ${hy - 10}S${hx + 700} ${hy + 200} ${hx + 980} ${hy + 250}Z" fill="#82938a" opacity=".75"/>
-<path d="M${hx - 640} ${hy + 190}C${hx - 330} ${hy + 130} ${hx - 210} ${hy - 170} ${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}Z" fill="#4f5f5d"/><path d="M${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}H${hx + 60}C${hx + 190} ${hy + 60} ${hx + 60} ${hy - 80} ${hx + 90} ${hy - 215}Z" fill="#384644"/><path d="M${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}L${hx + 130} ${hy - 150}L${hx + 70} ${hy - 120}L${hx + 20} ${hy - 145}L${hx - 50} ${hy - 105}L${hx - 130} ${hy - 150}Z" fill="#f3f4ef"/></g>
+${halla("#4f5f5d")}<path d="M${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}H${hx + 60}C${hx + 190} ${hy + 60} ${hx + 60} ${hy - 80} ${hx + 90} ${hy - 215}Z" fill="#384644"/><path d="M${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}L${hx + 130} ${hy - 150}L${hx + 70} ${hy - 120}L${hx + 20} ${hy - 145}L${hx - 50} ${hy - 105}L${hx - 130} ${hy - 150}Z" fill="#f3f4ef"/></g>
 ${OREUM.map(mound).join("")}<g id="names"></g><g id="pins"></g>`;
+/* 큰 도를 먼저 그리고 그 안의 시를 위에 그림 (경기 안의 서울, 전남 안의 광주) */
+const drawOrder = [...PROVS].sort((a, b) => b.code - a.code);
+/* 시·도 지도: 이웃 시·도는 어둡게, 고른 곳은 밝게, 구 경계는 가는 선 */
+function provArt(p) {
+  const land = shapeOf(p.code), s = FULL.w / 7120;
+  const others = drawOrder.filter(o => o !== p).map(o => `<path d="${shapeOf(o.code)}"/>`).join("");
+  const lines = (DISTRICTS[p.code] || []).map(d => d[3].split("|").map(r => path(r)).join("")).join("");
+  return `<g fill="#304c56" stroke="#4f6e77" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">${others}</g>
+<path d="${land}" fill="#1c2f37" opacity=".35" transform="translate(${22 * s} ${40 * s})"/><path id="land" d="${land}" fill="#e9ece4" stroke="#9fb0ab" stroke-width="2" vector-effect="non-scaling-stroke"/><clipPath id="isl"><path d="${land}"/></clipPath>
+<path clip-path="url(#isl)" d="${(RIVERS[p.code] || []).map(r => path(r).slice(0, -1)).join("")}" fill="none" stroke="#a7bec1" stroke-width="${85 * K / .8}" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${lines}" fill="none" stroke="#c3ccc4" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g id="names"></g><g id="pins"></g>`;
+}
+/* 전국 지도: 찻집이 있는 시·도만 밝게, 누르면 그 시·도로 */
+const nationArt = () => drawOrder.map(p => { const live = LIVE.includes(p);
+  return `<g class="prov${live ? " live" : ""}" data-p="${p.id}"${live ? ` tabindex="0" role="button"` : ""}><path d="${shapeOf(p.code)}" fill="${live ? "#e9ece4" : "#4a6871"}" stroke="${live ? "#9fb0ab" : "#6b8890"}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></g>`; }).join("") + `<g id="names"></g><g id="pins"></g>`;
+function drawBase() {
+  K = cur ? PROV[cur].K : .81; FULL = frameOf(cur, K); view = { ...FULL };
+  map.innerHTML = cur === "jeju" ? jejuArt() : cur ? provArt(PROV[cur]) : nationArt();
+  landPath = $("land");
+  map.classList.toggle("nation", !cur); $("finder").classList.toggle("all", !cur);
+  $("zoomBox").hidden = !cur; $("legend").hidden = !cur; $("soon").textContent = "";
+  map.setAttribute("aria-label", cur ? L(`${provName(cur)} 찻집 지도. 표시를 누르면 찻집 정보가 열립니다.`, `Map of ${provName(cur)} teahouses. Select a marker to open its details.`)
+    : L("전국 지도. 찻집이 있는 시·도를 누르면 그 지역 지도가 열립니다.", "Map of Korea. Select a highlighted region to open its map."));
+}
 
 function scale() { // 화면 1px이 지도 좌표로 얼마인지
   const b = map.getBoundingClientRect();
   return b.width ? Math.max(view.w / b.width, view.h / b.height) : 8;
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const landPath = $("land"), isLand = (x, y) => landPath.isPointInFill(new DOMPoint(x, y)); // 지명이 바다로 나가지 않게
 
 const wide = s => L(1, .56) * s.length; // 한글 한 글자 너비를 1로 본 글 길이
 const placeName = s => L(s, EN.PLACES[s] || s);
-function drawPins() {
+/* 전국 지도의 시·도 이름과 찻집 수 */
+function drawNation() {
   map.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
-  const u = scale(), groups = [], close = view.w < 4200;
+  const u = scale(), taken = [];
+  const hit = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+  const tags = [...LIVE, ...PROVS.filter(p => !LIVE.includes(p))].map(p => {
+    const x = px(p.at[1]), y = py(p.at[0]), live = LIVE.includes(p), n = HOUSES.filter(h => h.prov === p.id).length;
+    if (live) {
+      const text = `${provName(p.id)} ${n}`, w = (wide(text) * 15 + 34) * u, h = 30 * u, b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+      taken.push(b);
+      return `<g class="tag" data-p="${p.id}" aria-hidden="true"><rect x="${b[0]}" y="${b[1]}" width="${w}" height="${h}" rx="${h / 2}" fill="#213740"/><g transform="translate(${b[0] + 16 * u} ${y}) scale(${u * .8})">${cupShape("#e0ab35", "#fff", 2.4)}</g><text x="${b[0] + 30 * u}" y="${y + 5 * u}" font-size="${15 * u}" font-weight="600" fill="#fff">${text}</text></g>`;
+    }
+    const w = wide(provName(p.id)) * 13 * u, b = [x - w / 2, y - 12 * u, x + w / 2, y + 4 * u];
+    if (hit(b)) return "";
+    taken.push(b);
+    return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${13 * u}" fill="#c9d6d3" pointer-events="none">${provName(p.id)}</text>`;
+  }).join("");
+  $("names").innerHTML = ""; $("pins").innerHTML = tags; pins = [];
+  map.querySelectorAll(".prov.live").forEach(g => g.setAttribute("aria-label", L(`${provName(g.dataset.p)} 찻집 ${HOUSES.filter(h => h.prov === g.dataset.p).length}곳 보기`, `See ${provName(g.dataset.p)} teahouses`)));
+}
+function drawPins() {
+  if (!cur) return drawNation();
+  map.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+  const u = scale(), groups = [], close = view.w < FULL.w * .59;
   for (const h of shown) {
     const x = px(h.lng), y = py(h.lat);
     const g = groups.find(g => Math.hypot(g.x - x, g.y - y) < 29 * u);
@@ -153,9 +228,10 @@ function drawPins() {
     taken.push(box(y0 + d * u));
     return `<text x="${x}" y="${y0 + d * u}" text-anchor="middle" font-size="${size * u}" fill="${color}" font-family="Gowun Batang,Batang,serif"${color === "#566860" ? ` stroke="#e9ece4" stroke-width="${4 * u}" stroke-linejoin="round" paint-order="stroke"` : ""}>${text}</text>`;
   };
-  $("names").innerHTML = place(placeName("한라산"), hx, hy + 250 + 13 * u, 15, "#26312f")
+  $("names").innerHTML = cur === "jeju" ? place(placeName("한라산"), hx, hy + 250 + 13 * u, 15, "#26312f")
     + TOWNS.map(t => place(placeName(t[0]), px(t[2]), py(t[1]), 14, "#43514e", [0, 32, -26], true)).join("")
-    + (view.w < 5200 ? OREUM.map(o => place(placeName(o[0]), px(o[2]), py(o[1]) + o[3] * .4 + 14 * u, 13, o[0] === "성산일출봉" ? "#dfe8e4" : "#566860")).join("") : "");
+    + (view.w < FULL.w * .73 ? OREUM.map(o => place(placeName(o[0]), px(o[2]), py(o[1]) + o[3] * .4 + 14 * u, 13, o[0] === "성산일출봉" ? "#dfe8e4" : "#566860")).join("") : "")
+    : (DISTRICTS[PROV[cur].code] || []).map(d => place(L(d[0], d[1].replace(/-gu$/, "")), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true)).join("");
 
   $("pins").innerHTML = groups.map((g, i) => {
     const many = g.list.length > 1, h = g.list[0], isHot = g.list.some(a => a.id === hot);
@@ -192,8 +268,13 @@ function tapPin(g) {
   setView((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, Math.min(view.w * .6, span * 1.8));
   drawPins();
 }
+/* 전국 지도에서 시·도 누르기 */
+function tapProv(id) {
+  if (LIVE.includes(PROV[id])) { location.hash = "#" + id; return; }
+  $("soon").textContent = L(`${provName(id)}은(는) 아직 준비 중이에요. 지금은 ${LIVE.map(p => provName(p.id)).join(", ")}의 찻집을 볼 수 있어요.`, `${provName(id)} is coming soon. For now you can see teahouses in ${LIVE.map(p => provName(p.id)).join(" and ")}.`);
+}
 let drag = null, moved = false;
-map.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; moved = false; });
+map.addEventListener("pointerdown", e => { if (cur) drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; moved = false; });
 addEventListener("pointermove", e => {
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -203,13 +284,20 @@ addEventListener("pointermove", e => {
   setView(drag.vx - dx * u + view.w / 2, drag.vy - dy * u + view.h / 2, view.w); drawPins();
 });
 for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { drag = null; map.classList.remove("drag"); });
-map.addEventListener("click", e => { const p = e.target.closest(".pin"); if (p && !moved) tapPin(pins[p.dataset.i]); });
-map.addEventListener("keydown", e => { const p = e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tapPin(pins[p.dataset.i]); } });
-map.addEventListener("dblclick", e => { if (!e.target.closest(".pin")) zoom(.6); });
-const sizeWatch = new ResizeObserver(drawPins); sizeWatch.observe(map);
+map.addEventListener("click", e => {
+  if (!cur) { const p = e.target.closest("[data-p]"); if (p) tapProv(p.dataset.p); return; }
+  const p = e.target.closest(".pin"); if (p && !moved) tapPin(pins[p.dataset.i]);
+});
+map.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const p = e.target.closest(".pin"), v = e.target.closest(".prov.live");
+  if (p) { e.preventDefault(); tapPin(pins[p.dataset.i]); } else if (v) { e.preventDefault(); tapProv(v.dataset.p); }
+});
+map.addEventListener("dblclick", e => { if (cur && !e.target.closest(".pin")) zoom(.6); });
+const sizeWatch = new ResizeObserver(() => drawPins()); sizeWatch.observe(map);
 
 /* 목록에 올리면 지도에 표시 */
-function setHot(id) { if (hot !== id) { hot = id; drawPins(); } }
+function setHot(id) { if (hot !== id) { hot = id; if (cur) drawPins(); } }
 $("list").addEventListener("pointerover", e => setHot(e.target.closest(".card")?.dataset.id || null));
 $("list").addEventListener("pointerleave", () => setHot(null));
 $("list").addEventListener("focusin", e => setHot(e.target.closest(".card")?.dataset.id || null));
@@ -217,11 +305,11 @@ $("list").addEventListener("focusin", e => setHot(e.target.closest(".card")?.dat
 /* ---------- 상세 ---------- */
 const dlg = $("detail");
 function openDetail(id) {
-  const h = HOUSES.find(x => x.id === id), s = status(h), q = encodeURIComponent("제주 " + h.ko.name);
+  const h = HOUSES.find(x => x.id === id), s = status(h), q = encodeURIComponent(PROV[h.prov].ko + " " + h.ko.name);
   const row = (a, b, c) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ""}</dd></div>`;
   const ex = h.except ? Object.entries(h.except).map(([d, t]) => L(`${DAY[d]}요일은 ${t[0]}~${t[1]}`, `${EN.DAY[d]}s ${t[0]}–${t[1]}`)).join(", ") + ". " : "";
   dlg.innerHTML = `<div class="shutbar"><button class="close" id="dClose">${L("닫기", "Close")}</button></div><div class="hero">${picture(h, true)}</div><div class="body">
-    <h2 id="dName">${h.name}${L("", `<small lang="ko">${h.ko.name}</small>`)}</h2><p class="where">${REGION[h.region]} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
+    <h2 id="dName">${h.name}${L("", `<small lang="ko">${h.ko.name}</small>`)}</h2><p class="where">${provName(h.prov)} · ${areaName(h)} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
     <dl>${row(L("오늘", "Today"), `<span class="${s[0]}">${s[1]}</span>`, s[0] === "ask" ? L("오늘 여는지 자료마다 달라요. 전화로 확인하고 가세요.", "Sources disagree about today. Please call before you go.") : L("등록된 영업시간 기준", "Based on listed hours"))}
     ${row(L("영업시간", "Hours"), h.hours.join(L("~", "–")), ex + (h.hoursNote || ""))}
     ${row(L("쉬는 날", "Days off"), closedText(h))}
@@ -233,7 +321,7 @@ function openDetail(id) {
     ${h.book ? row(L("예약", "Booking"), L("미리 예약하세요", "Please book ahead")) : ""}
     ${row(L("주소", "Address"), h.addr, L("", `<span lang="ko">${h.ko.addr}</span>`) + (h.approx ? L("", "<br>") + L("지도 표시는 길 이름 기준의 대략적인 위치예요.", "The map marker is approximate, based on the street name.") : ""))}
     ${h.tel ? row(L("전화", "Phone"), `<a href="tel:${h.tel}">${h.tel}</a>`) : ""}</dl>
-    <p class="srcs">${L("정보 출처", "Sources")}: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${L(x[0], EN.SOURCES[x[0]] || x[0])}</a>`).join(", ")} (${L(CHECKED + " 확인", "checked " + checkedEn)})</p></div>
+    <p class="srcs">${L("정보 출처", "Sources")}: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${L(x[0], EN.SOURCES[x[0]] || x[0])}</a>`).join(", ")} (${L(PROV[h.prov].checked + " 확인", "checked " + checkedOf(h.prov))})</p></div>
     <div class="go dock">${h.tel ? `<a class="btn main" href="tel:${h.tel}">${L("전화하기", "Call")}</a>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${L("네이버 지도", "Naver Map")}</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">${L("카카오맵", "KakaoMap")}</a></div>`;
   dlg.showModal(); dlg.scrollTop = 0;
   $("dClose").onclick = () => dlg.close();
@@ -246,19 +334,21 @@ const TYPES = {
   green: ["고요한 녹차형", "혼자만의 시간에서 힘을 얻는 사람이에요. 화려한 것보다 맑고 담백한 것을 오래 좋아합니다.", "세작이나 말차처럼 쌉싸름하고 맑은 차가 어울려요."],
   black: ["다정한 홍차형", "좋은 자리에 사람을 부르고 싶어 하는 사람이에요. 작은 달콤함으로 하루를 밝게 바꿉니다.", "실론 홍차나 밀크티에 스콘을 곁들여 보세요."],
   dark: ["깊은 보이차형", "천천히 알아 갈수록 매력이 드러나는 사람이에요. 오래된 것과 긴 이야기를 좋아합니다.", "여러 번 우릴수록 맛이 달라지는 보이차나 우롱차가 어울려요."],
-  herb: ["산뜻한 꽃차형", "계절의 변화를 먼저 알아채는 사람이에요. 새로운 향과 이야기에 마음이 잘 열립니다.", "꽃차나 제주 재료를 섞은 블렌딩 티를 골라 보세요."],
+  herb: ["산뜻한 꽃차형", "계절의 변화를 먼저 알아채는 사람이에요. 새로운 향과 이야기에 마음이 잘 열립니다.", "꽃차나 제철 재료를 섞은 블렌딩 티를 골라 보세요."],
   hanbang: ["든든한 쌍화차형", "곁에 있으면 마음이 놓이는 사람이에요. 말보다 따뜻한 한 그릇으로 마음을 전합니다.", "진하게 달인 쌍화차나 대추차로 몸을 데워 보세요."]
 };
 const ASK = [
   ["찻집 문을 열면 가장 먼저 눈이 가는 것은?", [["창밖의 초록", "green", "herb"], ["선반 위의 예쁜 찻잔", "black", "herb"], ["손때 묻은 다구", "dark", "hanbang"], ["마당에 핀 꽃", "herb", "green"]]],
-  ["가장 좋아하는 제주의 계절은?", [["유채가 피는 봄", "herb", "black"], ["비 갠 뒤의 여름 숲", "green", "dark"], ["억새가 흔들리는 가을", "dark", "black"], ["눈 덮인 한라산의 겨울", "hanbang", "dark"]]],
+  ["가장 좋아하는 계절은?", [["꽃이 피는 봄", "herb", "black"], ["비 갠 뒤의 여름 숲", "green", "dark"], ["억새가 흔들리는 가을", "dark", "black"], ["눈 덮인 산의 겨울", "hanbang", "dark"]]],
   ["지금 입에 맞는 맛은?", [["맑고 쌉싸름한 맛", "green", "dark"], ["부드럽고 달콤한 맛", "black", "herb"], ["흙 내음처럼 깊은 맛", "dark", "hanbang"], ["대추와 계피의 진한 맛", "hanbang", "black"]]],
   ["오늘 찻자리에 함께하고 싶은 사람은?", [["혼자, 책 한 권과", "green", "dark", "solo"], ["수다가 잘 통하는 친구", "black", "herb"], ["부모님", "hanbang", "green", "park"], ["차를 좋아하는 새로운 사람들", "herb", "dark", "cls"]]],
   ["쉬는 날 아침, 먼저 하는 일은?", [["동네 한 바퀴 걷기", "herb", "green"], ["느긋한 늦은 아침 먹기", "black", "hanbang"], ["따끈한 국물로 속 풀기", "hanbang", "black"], ["가만히 앉아 있기", "dark", "green", "quiet"]]],
   ["오늘 나에게 가장 필요한 것은?", [["맑은 머리", "green", "dark"], ["작은 기분 전환", "herb", "black"], ["달콤한 위로", "black", "hanbang"], ["따뜻한 몸", "hanbang", "dark"]]]
 ];
-/* 결과 보내기와 그림으로 저장 */
-const SITE = "https://kminsu991.github.io/jeju-dasil/";
+/* 결과 보내기와 그림으로 저장
+   공개된 웹에서는 그 주소를 그대로 쓰고, 내 컴퓨터에서 열 때만 HOME을 씁니다. 새 저장소 주소가 정해지면 HOME을 바꾸세요. */
+const HOME = "https://kminsu991.github.io/dasil-map/";
+const SITE = /^https:$/.test(location.protocol) ? location.origin + location.pathname : HOME;
 async function send(title, text, hash, box) {
   const url = SITE + L("", "?lang=en") + hash;
   if (navigator.share) {
@@ -268,7 +358,7 @@ async function send(title, text, hash, box) {
   try { await navigator.clipboard.writeText(`${text}\n${url}`); box.textContent = L("내용과 링크를 복사했어요. 대화창에 붙여 넣어 보내세요.", "Text and link copied. Paste them into a chat to send."); }
   catch { box.textContent = L("이 주소를 보내 주세요. ", "Please send this link: ") + url; }
 }
-const share = t => send(L("제주다실 나의 차 유형", "Jeju Dasil: My Tea Type"), L(`나는 ${t[0]}! 당신은 어떤 차일까요?`, `I got "${t[0]}". Which tea are you?`), "#quiz", $("told"));
+const share = t => send(L("다실 지도 나의 차 유형", "Dasil Map: My Tea Type"), L(`나는 ${t[0]}! 당신은 어떤 차일까요?`, `I got "${t[0]}". Which tea are you?`), "#quiz", $("told"));
 /* 찻집 그림을 사진에 넣을 수 있게 바꾸기 */
 async function pictureImage(h) {
   const box = document.createElement("div"), img = new Image(); box.innerHTML = picture(h);
@@ -281,8 +371,8 @@ async function pictureImage(h) {
 async function resultPhoto(best, t, places) {
   const W = 1080, X = 72, c = Object.assign(document.createElement("canvas"), { width: W, height: 2400 }), g = c.getContext("2d");
   const serif = '"Gowun Batang",Batang,serif', sans = '"IBM Plex Sans KR","Malgun Gothic",sans-serif';
-  const you = L("당신은", "You are"), head = L("이런 찻집은 어때요", "Teahouses for you"), site = L("제주다실", "Jeju Dasil");
-  const lines = places.map(h => [h.name, REGION[h.region] + " · " + h.tea.map(k => TEA[k][0]).join(", ")]);
+  const you = L("당신은", "You are"), head = L("이런 찻집은 어때요", "Teahouses for you"), site = L("다실 지도", "Dasil Map");
+  const lines = places.map(h => [h.name, provName(h.prov) + " · " + areaName(h) + (h.tea.length ? " · " + h.tea.map(k => TEA[k][0]).join(", ") : "")]);
   const all = [...t, you, head, site, ...lines.flat()].join("");
   await Promise.all([`700 80px ${serif}`, `400 38px ${sans}`].map(f => document.fonts.load(f, all))).catch(() => {});
   const pics = await Promise.all(places.map(pictureImage));
@@ -335,7 +425,7 @@ async function save(best, t, places) {
   const button = $("qSave"), told = $("told"); button.disabled = true; told.textContent = L("사진을 만들고 있어요.", "Making your photo.");
   try {
     const photo = await resultPhoto(best, t, places), blob = await new Promise(r => photo.toBlob(r, "image/png"));
-    const name = L("제주다실 ", "Jeju Dasil ") + t[0] + ".png", file = new File([blob], name, { type: "image/png" });
+    const name = L("다실 지도 ", "Dasil Map ") + t[0] + ".png", file = new File([blob], name, { type: "image/png" });
     const ready = inKakao && !onApple && `cards/${best}-${lang}.png`, data = photo.toDataURL("image/png");
     const download = () => {
       const a = Object.assign(document.createElement("a"), { href: ready || (inKakao ? data : URL.createObjectURL(blob)), download: name });
@@ -359,7 +449,7 @@ async function save(best, t, places) {
   finally { button.disabled = false; }
 }
 shot.addEventListener("click", e => { if (e.target === shot) shot.close(); });
-let picks = [];
+let picks = [], qProv = null; // qProv : 결과에서 찻집을 고를 시·도. ""이면 전국
 const setCup = (part, color) => { $("liquid").setAttribute("y", 276 - 136 * part); $("liquid").style.y = 276 - 136 * part + "px"; $("liquid").setAttribute("fill", color); };
 function tally() {
   const p = Object.fromEntries(Object.keys(TYPES).map(k => [k, 0])), want = new Set();
@@ -368,16 +458,24 @@ function tally() {
   const best = Object.keys(p).sort((a, b) => p[b] - p[a] || (b === last) - (a === last))[0];
   return { best, want };
 }
+/* 지역 고르기 단추 (오늘의 추천, 차 유형 결과에서 씀) */
+const provPills = (name, chosen, all) => `<div class="pills">${(all ? [["", L("전국", "All regions")]] : []).concat(LIVE.map(p => [p.id, provName(p.id)])).map(([id, text]) => `<label><input type="radio" name="${name}" value="${id}"${chosen === id ? " checked" : ""}><span>${text}</span></label>`).join("")}</div>`;
+let wantTea = null; // 차 유형 결과에서 '모두 보기'를 누르면 목록에서 고를 차
+function goFinder(id) { const hash = id ? "#" + id : ""; if (location.hash === hash || (!id && location.hash === "#")) route(); else location.hash = hash; }
 function showQuiz(focus) {
   const i = picks.length, { best, want } = tally();
   setCup(i / ASK.length, TEA[best][1]);
+  if (qProv === null) qProv = LIVE.some(p => p.id === cur) ? cur : "";
   if (i < ASK.length) {
     $("ask").innerHTML = `<p class="step">${L(`나의 차 유형 찾기, ${ASK.length}개 중 ${i + 1}번째 질문`, `Find your tea type, question ${i + 1} of ${ASK.length}`)}</p><h1 tabindex="-1">${L(ASK[i][0], EN.ASK[i][0])}</h1><div class="opts">${ASK[i][1].map((o, n) => `<button data-n="${n}">${L(o[0], EN.ASK[i][1][n])}</button>`).join("")}</div>${i ? `<button class="back" id="qBack">${L("이전 질문", "Previous question")}</button>` : ""}`;
   } else {
     const t = TYPES[best], rank = h => CHIPS.reduce((a, c) => a + (want.has(c[0]) && c[2](h) ? 2 : 0), 0) + (h.tea[0] === best ? 1 : 0) + (h.quiet === "busy" ? -2 : 0);
-    const three = HOUSES.filter(h => h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a)).slice(0, 3);
-    $("ask").innerHTML = `<p class="step">${L("당신은", "You are")}</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="qSave">${L("결과 저장", "Save result")}</button></div><p class="told" id="told" role="status"></p><h2>${L("이런 찻집은 어때요", "Teahouses for you")}</h2><div class="picks">${three.map(h => card(h)).join("")}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
-    $("qAll").onclick = () => { clearAll(); $("fTea").value = best; location.hash = ""; render(true); };
+    const three = HOUSES.filter(h => (!qProv || h.prov === qProv) && h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a)).slice(0, 3);
+    $("ask").innerHTML = `<p class="step">${L("당신은", "You are")}</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="qSave">${L("결과 저장", "Save result")}</button></div><p class="told" id="told" role="status"></p><h2>${L("이런 찻집은 어때요", "Teahouses for you")}</h2>
+      <fieldset class="where-pick"><legend>${L("어느 지역에서 볼까요?", "Which region?")}</legend>${provPills("qp", qProv, true)}</fieldset>
+      <div class="picks">${three.length ? three.map(h => card(h)).join("") : `<p class="say">${L("이 지역에는 아직 이 차를 내는 찻집이 없어요.", "No teahouse in this region serves this tea yet.")}</p>`}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
+    $("ask").querySelector(".where-pick").onchange = e => { qProv = e.target.value; showQuiz(); };
+    $("qAll").onclick = () => { wantTea = best; goFinder(qProv); };
     $("qShare").onclick = () => share(t);
     $("qSave").onclick = () => save(best, t, three);
     $("qAgain").onclick = () => { picks = []; showQuiz(true); };
@@ -388,45 +486,54 @@ function showQuiz(focus) {
 $("ask").addEventListener("click", e => { const b = e.target.closest(".opts button"); if (b) { picks.push(+b.dataset.n); showQuiz(true); } });
 
 /* ---------- 오늘의 찻집 추천 ----------
-   [질문, 점수, 답]. 답은 [글, 맞는 찻집인지 보는 함수]이고, 함수가 없으면 어디든 괜찮다는 뜻입니다. */
+   먼저 시·도를 고르고 질문 여섯 개에 답합니다. [질문, 점수, 답]. 답은 [글, 맞는 찻집인지 보는 함수]이고, 함수가 없으면 어디든 괜찮다는 뜻입니다.
+   4번(어느 쪽)과 6번(출발지)의 답은 시·도마다 다르며 regions.js의 today, starts에 있습니다. */
 const inArea = (...a) => h => a.includes(h.region), hasMood = m => h => h.mood.includes(m), hasTea = t => h => h.tea.includes(t);
 const TODAY = [
   ["누구와 가나요?", 2, [["혼자", h => h.solo], ["친구", h => h.cls || h.mood.includes("exotic") || h.mood.includes("view")], ["연인", h => h.mood.includes("garden") || h.mood.includes("view")], ["가족", h => h.park === "yes" && h.quiet !== "busy"]]],
   ["어떤 풍경을 보고 싶나요?", 4, [["차밭", hasMood("field")], ["바다", h => h.sea], ["정원", hasMood("garden")], ["한옥·옛집", hasMood("hanok")], ["아늑한 실내", hasMood("neat")], ["어디든 좋아요"]]],
   ["어떤 차를 좋아하나요?", 4, [["녹차·말차", hasTea("green")], ["홍차·밀크티", hasTea("black")], ["보이차·우롱차", hasTea("dark")], ["꽃차·블렌딩", hasTea("herb")], ["쌍화차·대추차", hasTea("hanbang")], ["아무 차나 좋아요"]]],
-  ["어느 쪽으로 가나요?", 6, [["제주시내", inArea("city")], ["서쪽 (애월·한림·안덕)", inArea("west", "andeok")], ["동쪽 (조천·성산)", inArea("jocheon", "east")], ["남쪽 (서귀포·남원)", inArea("seogwipo", "namwon")], ["상관없어요"]]],
+  ["어느 쪽으로 가나요?", 6],
   ["어떤 시간을 보내고 싶나요?", 3, [["조용히 쉬기", h => h.quiet === "quiet"], ["차 배우고 체험하기", h => h.cls], ["예약 없이 편하게 들르기", h => !h.book]]],
-  ["어디서 출발하나요?", 0, [["제주시내·공항", null, 33.5, 126.515], ["애월·한림", null, 33.43, 126.3], ["대정·안덕", null, 33.24, 126.3], ["서귀포·중문", null, 33.253, 126.5], ["남원", null, 33.285, 126.71], ["성산·표선", null, 33.39, 126.865], ["조천·구좌", null, 33.525, 126.745], ["아직 몰라요"]]]
+  ["어디서 출발하나요?", 0]
 ];
+let tProv = null; // 오늘의 추천을 찾는 시·도
+/* 질문 i의 답들: [한국어, 영어, 맞는지 보는 함수, 위도, 경도] */
+function opts(i) {
+  const p = PROV[tProv] || {};
+  if (i === 3) return (p.today || []).map(a => [a[0], a[1], inArea(...a.slice(2))]).concat([["상관없어요", "Anywhere"]]);
+  if (i === 5) return (p.starts || []).map(s => [s[0], s[1], null, s[2], s[3]]).concat([["아직 몰라요", "Not sure yet"]]);
+  return TODAY[i][2].map((o, n) => [o[0], EN.TODAY[i][1][n], o[1]]);
+}
 /* 출발하는 동네의 가운데에서 찻집까지 직선으로 잰 거리(km). 출발지를 모르면 0 */
 const START = 5, kmFrom = h => {
-  const [, , lat, lng] = TODAY[START][2][answers[START]] || []; if (!lat) return 0;
-  return Math.max(1, Math.round(Math.hypot((h.lat - lat) * 111, (h.lng - lng) * 111 * K)));
+  const [, , , lat, lng] = opts(START)[answers[START]] || []; if (!lat) return 0;
+  return Math.max(1, Math.round(Math.hypot((h.lat - lat) * 111, (h.lng - lng) * 111 * PROV[h.prov].K)));
 };
-const todayText = (i, n) => n === undefined ? L(TODAY[i][0], EN.TODAY[i][0]) : L(TODAY[i][2][n][0], EN.TODAY[i][1][n]);
+const todayText = (i, n) => n === undefined ? L(TODAY[i][0], EN.TODAY[i][0]) : L(opts(i)[n][0], opts(i)[n][1]);
 let answers = [], advised = false;
 
 /* 오늘 갈 수 있는 곳만 고르고, 남은 곳이 적은 밤에는 내일 여는 곳에서 고름 */
 function openPlaces() {
-  const { day, date, min } = now();
-  const today = HOUSES.filter(h => status(h)[0] === "open" && min < toMin(hoursOn(h, day)[1]) - 60);
+  const { day, date, min } = now(), here = HOUSES.filter(h => h.prov === tProv);
+  const today = here.filter(h => status(h)[0] === "open" && min < toMin(hoursOn(h, day)[1]) - 60);
   if (today.length >= 3) return { list: today, date, state: h => status(h) };
   const next = (day + 1) % 7, nextDate = new Date(Date.parse(date) + 864e5).toISOString().slice(0, 10);
   return {
-    late: true, date: nextDate, list: HOUSES.filter(h => hoursOn(h, next) && !h.ask?.includes(next) && !(h.until && nextDate > h.until)),
+    late: true, date: nextDate, list: here.filter(h => hoursOn(h, next) && !h.ask?.includes(next) && !(h.until && nextDate > h.until)),
     state: h => ["open", L("내일 ", "Tomorrow ") + hoursOn(h, next).join(L("~", "–"))]
   };
 }
 /* 점수가 같은 찻집은 날마다 다른 순서로 */
 const luck = (id, date) => { let n = 7; for (const c of date + id) n = (n * 31 + c.charCodeAt(0)) % 9973; return n / 9974; };
 function advise() {
-  const from = openPlaces(), test = i => TODAY[i][2][answers[i]][1];
+  const from = openPlaces(), test = i => opts(i)[answers[i]][2];
   const hit = (h, i) => !!test(i)?.(h), wish = [1, 2, 3].filter(test); // 풍경, 차, 지역 가운데 정해서 고른 것
   if (answers[4] === 2) from.list = from.list.filter(h => !h.book); // 예약 없이 간다면 예약제는 빼기
   const score = h => TODAY.reduce((a, q, i) => a + (hit(h, i) ? q[1] : 0), 0) - (h.book ? 1 : 0) - kmFrom(h) * .12 + luck(h.id, from.date);
   const best = from.list.map(h => [score(h), h]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])
     .filter((h, i) => !i || !wish.length || (!test(3) || hit(h, 3)) && (hit(h, 1) || hit(h, 2) || !test(1) && !test(2))); // 안 맞는 곳으로 세 곳을 채우지 않기
-  const why = h => [1, 2, 3, 4].filter(i => hit(h, i)).map(i => i === 3 ? REGION[h.region] : todayText(i, answers[i])).concat(answers[0] === 0 && h.solo ? L("혼자 가기 좋음", "Good for going alone") : []).join(", ");
+  const why = h => [1, 2, 3, 4].filter(i => hit(h, i)).map(i => i === 3 ? areaName(h) : todayText(i, answers[i])).concat(answers[0] === 0 && h.solo ? L("혼자 가기 좋음", "Good for going alone") : []).join(", ");
   const lack = (list, byAI) => { // 고른 것 가운데 어느 추천에도 없는 것
     const no = wish.filter(i => !list.some(h => hit(h, i))).map(i => todayText(i, answers[i]));
     return no.length ? L(`고르신 것 가운데 찾지 못한 것: ${no.join(", ")}`, `Not found in these picks: ${no.join(", ")}`)
@@ -434,12 +541,13 @@ function advise() {
   };
   return { ...from, best, why, lack };
 }
-/* 추천한 세 곳의 위치. 번호는 목록의 번호와 같음 */
+/* 추천한 세 곳의 위치. 번호는 목록의 번호와 같음. 첫 찻집이 있는 시·도의 지도를 씀 */
 let mini = [];
 function drawMini() {
   const box = $("tMap"), b = box.getBoundingClientRect(); if (!mini.length || !b.width) return;
-  const pts = mini.map(h => ({ h, x: px(h.lng), y: py(h.lat) }));
-  const u = Math.max(FULL.w / b.width, FULL.h / b.height), w = b.width * u, h = b.height * u, vx = FULL.x + (FULL.w - w) / 2, vy = FULL.y + (FULL.h - h) / 2;
+  const id = mini[0].prov, k = PROV[id].K, F = frameOf(id, k), land = id === "jeju" ? jejuLand : shapeOf(PROV[id].code, k);
+  const pts = mini.map(h => ({ h, x: px(h.lng, k), y: py(h.lat) }));
+  const u = Math.max(F.w / b.width, F.h / b.height), w = b.width * u, h = b.height * u, vx = F.x + (F.w - w) / 2, vy = F.y + (F.h - h) / 2;
   for (let n = 0; n < 20; n++) for (const a of pts) for (const c of pts) { // 겹친 번호는 조금씩 떼어 놓기
     if (a === c) continue;
     const dx = a.x - c.x || 1, dy = a.y - c.y || 1, d = Math.hypot(dx, dy), gap = 32 * u - d;
@@ -455,7 +563,7 @@ function drawMini() {
     }
     return "";
   };
-  box.innerHTML = `<svg viewBox="${vx} ${vy} ${w} ${h}" role="group" aria-label="${L("추천 찻집 위치", "Where the picks are")}"><path d="${both}" fill="none" stroke="#45646d" stroke-width="180" stroke-linejoin="round" opacity=".7"/><path d="${both}" fill="#e9ece4"/><path d="M${hx - 640} ${hy + 190}C${hx - 330} ${hy + 130} ${hx - 210} ${hy - 170} ${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}Z" fill="#b4c0b5"/>${pts.map(label).join("")}${pts.map((p, i) => `<g class="spot" data-id="${p.h.id}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(p.h.name)}"><circle cx="${p.x}" cy="${p.y}" r="${22 * u}" fill="transparent"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${14 * u}" fill="${i ? "#22363e" : "#e0ab35"}" stroke="#fff" stroke-width="${2.5 * u}"/><text x="${p.x}" y="${p.y + 5 * u}" text-anchor="middle" font-size="${15 * u}" font-weight="600" fill="${i ? "#fff" : "#22282a"}">${i + 1}</text></g>`).reverse().join("")}</svg>`;
+  box.innerHTML = `<svg viewBox="${vx} ${vy} ${w} ${h}" role="group" aria-label="${L("추천 찻집 위치", "Where the picks are")}"><path d="${land}" fill="none" stroke="#45646d" stroke-width="${180 * F.w / 7120}" stroke-linejoin="round" opacity=".7"/><path d="${land}" fill="#e9ece4"/>${id === "jeju" ? halla("#b4c0b5") : (RIVERS[PROV[id].code] || []).map(r => `<path d="${path(r, k).slice(0, -1)}" fill="none" stroke="#bccdcf" stroke-width="${85 * k / .8}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}${pts.map(label).join("")}${pts.map((p, i) => `<g class="spot" data-id="${p.h.id}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(p.h.name)}"><circle cx="${p.x}" cy="${p.y}" r="${22 * u}" fill="transparent"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${14 * u}" fill="${i ? "#22363e" : "#e0ab35"}" stroke="#fff" stroke-width="${2.5 * u}"/><text x="${p.x}" y="${p.y + 5 * u}" text-anchor="middle" font-size="${15 * u}" font-weight="600" fill="${i ? "#fff" : "#22282a"}">${i + 1}</text></g>`).reverse().join("")}</svg>`;
 }
 new ResizeObserver(drawMini).observe($("tMap"));
 const openSpot = e => { const s = e.target.closest(".spot"); if (s) { e.preventDefault(); openDetail(s.dataset.id); } };
@@ -474,7 +582,7 @@ async function askAI() {
   try {
     const res = await fetch(AI + "recommend", { method: "POST", body: JSON.stringify({
       lang, date: from.date, time: from.late ? "tomorrow" : Math.floor(now().min / 60) + ":" + String(now().min % 60).padStart(2, "0"),
-      answers: TODAY.map((q, i) => [q[0], q[2][answers[i]][0]]), note: aiNote.trim(), open: from.list.map(h => h.id), km: kmFrom(from.list[0]) ? Object.fromEntries(from.list.map(h => [h.id, kmFrom(h)])) : null }) });
+      answers: [[L("지역", "Region"), PROV[tProv].ko]].concat(TODAY.map((q, i) => [q[0], opts(i)[answers[i]][0]])), note: aiNote.trim(), open: from.list.map(h => h.id), km: kmFrom(from.list[0]) ? Object.fromEntries(from.list.map(h => [h.id, kmFrom(h)])) : null }) });
     if (!res.ok) throw 0;
     const { id } = await res.json();
     while (turn === aiTurn && Date.now() - started < 60000) {
@@ -493,11 +601,12 @@ const pick = (h, s, why, i, km = 0) => `<div class="pick-row">${card(h, s, why, 
 /* AI가 쓴 글의 숫자(가격, 시간, 전화번호)가 찻집 자료에 있는지 보기 */
 const backed = (h, text) => { const facts = JSON.stringify(h) + " " + kmFrom(h) + "km"; return (text.match(/\d[\d,.:-]*\d/g) || []).every(n => facts.includes(n)); };
 function showToday(focus) {
-  const { date, late } = openPlaces();
+  if (!tProv && LIVE.some(p => p.id === cur)) tProv = cur;
+  const { date, late } = tProv ? openPlaces() : { date: now().date };
   $("tDate").textContent = new Date(date).toLocaleDateString(L("ko-KR", "en-GB"), { timeZone: "UTC", month: "long", day: "numeric", weekday: "long" });
   $("tTitle").textContent = late ? L("내일의 찻집 추천", "Teahouse picks for tomorrow") : L("오늘의 찻집 추천", "Today's teahouse picks");
-  $("tSay").textContent = late ? L("오늘은 들를 시간이 남은 찻집이 거의 없어요. 내일 여는 곳에서 골라 드려요.", "Few teahouses are open late enough to visit now, so we pick from those open tomorrow.")
-    : L("질문 여섯 개에 답하면 오늘 문 여는 찻집 가운데 잘 맞는 곳을 세 곳까지 골라 드려요.", "Answer six questions and we pick up to three teahouses open today.");
+  $("tSay").textContent = late ? L(`오늘 ${provName(tProv)}에는 들를 시간이 남은 찻집이 거의 없어요. 내일 여는 곳에서 골라 드려요.`, `Few teahouses in ${provName(tProv)} are open late enough to visit now, so we pick from those open tomorrow.`)
+    : L("지역을 고르고 질문 여섯 개에 답하면 오늘 문 여는 찻집 가운데 잘 맞는 곳을 세 곳까지 골라 드려요.", "Choose a region and answer six questions, and we pick up to three teahouses open today.");
   const sent = sentPicks();
   $("tMap").hidden = !advised && !sent.length;
   if (sent.length) {
@@ -515,7 +624,7 @@ function showToday(focus) {
       <div class="go"><button class="btn" id="tSkip" type="button">${L("기다리지 않고 기본 추천 보기", "Skip and see standard picks")}</button></div>`;
     $("tSkip").onclick = () => { aiTurn++; ai = null; showToday(true); };
   } else if (advised) {
-    if (!late) $("tSay").textContent = L("오늘 문 여는 찻집 가운데 고른 답과 가장 잘 맞는 곳이에요.", "These match your answers best among the teahouses open today.");
+    if (!late) $("tSay").textContent = L(`오늘 문 여는 ${provName(tProv)} 찻집 가운데 고른 답과 가장 잘 맞는 곳이에요.`, `These match your answers best among the ${provName(tProv)} teahouses open today.`);
     const byAI = ai?.best, r = advise(), lack = r.lack(byAI || r.best, byAI), said = h => byAI && ai.reason[h.id]; if (byAI) r.best = byAI;
     const line = h => said(h) ? L("AI가 고른 까닭: ", "Why AI picked it: ") + esc(said(h)) : r.why(h) && L("고른 답과 맞는 점: ", "Matches: ") + r.why(h);
     if (byAI) $("tSay").textContent = L("AI가 고른 답과 바라는 점을 읽고 고른 곳이에요.", "AI read your answers and wishes and picked these.");
@@ -525,17 +634,24 @@ function showToday(focus) {
       <div class="picks">${r.best.map((h, i) => pick(h, r.state(h), line(h), i, kmFrom(h))).join("")}</div>
       <div class="go"><button class="btn main" id="tSend" type="button">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="tHome" type="button">${L("첫 화면으로 가기", "Go to home")}</button><button class="btn" id="tClear" type="button">${L("처음부터 다시", "Start over")}</button></div><p class="told" id="tTold" role="status"></p>`;
     mini = r.best; drawMini();
-    $("tSend").onclick = () => send($("tTitle").textContent, `${$("tDate").textContent} ${$("tTitle").textContent}\n` + r.best.map((h, i) => `${i + 1}. ${h.name} (${REGION[h.region]})`).join("\n"), "#today-" + r.best.map(h => h.id).join("-"), $("tTold"));
-    $("tHome").onclick = () => { advised = false; answers = []; aiNote = ""; location.hash = ""; };
+    $("tSend").onclick = () => send($("tTitle").textContent, `${$("tDate").textContent} ${$("tTitle").textContent}\n` + r.best.map((h, i) => `${i + 1}. ${h.name} (${provName(h.prov)} ${areaName(h)})`).join("\n"), "#today-" + r.best.map(h => h.id).join("-"), $("tTold"));
+    $("tHome").onclick = () => { advised = false; answers = []; aiNote = ""; goFinder(tProv); };
     $("tClear").onclick = () => { advised = false; answers = []; aiNote = ""; showToday(true); };
   } else {
-    $("tBody").innerHTML = `<form id="tForm">${TODAY.map((q, i) => `<fieldset id="tQ${i}"><legend>${i + 1}. ${todayText(i)}</legend><div class="pills">${q[2].map((o, n) => `<label><input type="radio" name="t${i}" value="${n}"${answers[i] === n ? " checked" : ""}><span>${todayText(i, n)}</span></label>`).join("")}</div></fieldset>`).join("")}
+    const q = (i, list) => `<fieldset id="tQ${i}"><legend>${i + 1}. ${todayText(i)}</legend>${list.length ? `<div class="pills">${list.map((o, n) => `<label><input type="radio" name="t${i}" value="${n}"${answers[i] === n ? " checked" : ""}><span>${L(o[0], o[1])}</span></label>`).join("")}</div>` : `<p class="hint">${L("지역을 먼저 골라 주세요.", "Please choose a region first.")}</p>`}</fieldset>`;
+    $("tBody").innerHTML = `<form id="tForm"><fieldset id="tQp"><legend>${L("먼저, 어느 지역에서 찾을까요?", "First, which region?")}</legend>${provPills("tp", tProv, false)}</fieldset>
+      ${TODAY.map((x, i) => q(i, (i === 3 || i === 5) && !tProv ? [] : opts(i))).join("")}
       ${AI ? `<fieldset><legend>${L("더 바라는 점 (안 적어도 돼요)", "Anything else? (optional)")}</legend><textarea id="tNote" maxlength="200" rows="2" placeholder="${L("예) 부모님이 계단을 힘들어하세요", "e.g. My parents find stairs hard")}">${esc(aiNote)}</textarea></fieldset>` : ""}
       <p class="miss" id="tMiss" role="alert"></p><button class="btn main" id="tGo">${L("추천 받기", "Get my picks")}</button></form>`;
     if (AI) $("tNote").oninput = e => { aiNote = e.target.value; };
-    $("tForm").onchange = e => { if (e.target.type !== "radio") return; answers[+e.target.name.slice(1)] = +e.target.value; $("tMiss").textContent = ""; };
+    $("tForm").onchange = e => {
+      if (e.target.type !== "radio") return;
+      if (e.target.name === "tp") { tProv = e.target.value; delete answers[3]; delete answers[5]; showToday(); $("tQp").querySelector("input:checked").focus(); return; }
+      answers[+e.target.name.slice(1)] = +e.target.value; $("tMiss").textContent = "";
+    };
     $("tForm").onsubmit = e => {
       e.preventDefault();
+      if (!tProv) { $("tMiss").textContent = L("어느 지역에서 찾을지 먼저 골라 주세요.", "Please choose a region first."); $("tQp").querySelector("input").focus(); return; }
       const left = TODAY.map((q, i) => i).filter(i => answers[i] === undefined);
       if (left.length) {
         $("tMiss").textContent = L(`아직 답하지 않은 질문이 있어요: ${left.map(i => i + 1 + "번").join(", ")}`, `Please answer question ${left.map(i => i + 1).join(", ")}.`);
@@ -553,37 +669,44 @@ $("toList").onclick = () => glide($("count"));
 $("toMap").onclick = () => glide($("finder"));
 new IntersectionObserver(([e]) => $("toMap").classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector(".sea"));
 
+/* ---------- 첫 화면 글 ---------- */
+function setIntro() {
+  const n = HOUSES.filter(inView).length, names = LIVE.map(p => provName(p.id));
+  $("lead").textContent = cur ? L(`${provName(cur)} 곳곳의 찻집 ${n}곳을 모았습니다.`, `${n} teahouses across ${provName(cur)}.`)
+    : L(`지금은 ${names.join(", ")}의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses in ${names.join(" and ")} so far. Pick a region on the map.`);
+  $("back").hidden = !cur;
+  $("checked").textContent = (cur ? [PROV[cur]] : LIVE).map(p => (cur ? "" : provName(p.id) + " ") + checkedOf(p.id)).join(", ");
+  $("kostat").hidden = cur === "jeju";
+}
+
 /* ---------- 한국어와 영어 바꾸기 ----------
    누르면 새로 고치지 않고 모든 글을 바꿉니다. 고른 조건, 지도 위치, 테스트 답은 그대로 둡니다. */
 const copy = x => JSON.parse(JSON.stringify(x));
-const KO = copy({ REGION, MOOD, QUIET, PARK, TYPES });
+const KO = copy({ MOOD, QUIET, PARK, TYPES });
 const teaKo = Object.fromEntries(Object.entries(TEA).map(([k, v]) => [k, v[0]])), chipKo = CHIPS.map(c => c[1]);
-const [cy, cm, cd] = CHECKED.match(/\d+/g).map(Number);
-const checkedEn = new Date(Date.UTC(cy, cm - 1, cd)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const words = {}; // 검색은 어느 언어로 해도 찾게 두 언어를 함께 담음
 for (const h of HOUSES) {
-  const e = EN.HOUSES[h.id] || {};
+  const e = EN.HOUSES[h.id] || {}, p = PROV[h.prov], a = areaPair(h);
   h.ko = { ...h };
-  words[h.id] = [h.name, h.addr, REGION[h.region], h.desc, ...h.menu, ...h.tea.map(t => TEA[t][0]),
-    e.name, e.addr, EN.REGION[h.region], e.desc, ...(e.menu || []), ...h.tea.map(t => EN.TEA[t])].join("");
+  words[h.id] = [h.name, h.addr, p.ko, a[0], h.desc, ...h.menu, ...h.tea.map(t => TEA[t][0]),
+    e.name, e.addr, p.en, a[1], e.desc, ...(e.menu || []), ...h.tea.map(t => EN.TEA[t])].join("");
 }
 const fixed = [...document.querySelectorAll("[data-en]")].map(el => [el, el.dataset.at, el.dataset.at ? el.getAttribute(el.dataset.at) : el.innerHTML]);
 function applyLang() {
   document.documentElement.lang = lang;
-  document.title = L("제주다실", "Jeju Dasil");
+  document.title = L("다실 지도", "Dasil Map");
   for (const [el, at, ko] of fixed) at ? el.setAttribute(at, L(ko, el.dataset.en)) : el.innerHTML = L(ko, el.dataset.en);
-  Object.assign(REGION, L(KO, EN).REGION); Object.assign(MOOD, L(KO, EN).MOOD); Object.assign(QUIET, L(KO, EN).QUIET);
+  Object.assign(MOOD, L(KO, EN).MOOD); Object.assign(QUIET, L(KO, EN).QUIET);
   Object.assign(PARK, L(KO, EN).PARK); Object.assign(TYPES, L(KO, EN).TYPES);
   for (const k in TEA) TEA[k][0] = L(teaKo, EN.TEA)[k];
   CHIPS.forEach((c, i) => c[1] = L(chipKo[i], EN.CHIPS[c[0]]));
   for (const h of HOUSES) Object.assign(h, L(h.ko, EN.HOUSES[h.id]));
-  fill($("fRegion"), REGION); fill($("fMood"), MOOD); fill($("fTea"), TEA);
+  fillAreas(); fill($("fMood"), MOOD); fill($("fTea"), TEA);
   $("chips").innerHTML = CHIPS.map(c => `<button type="button" id="c-${c[0]}" data-k="${c[0]}" aria-pressed="${on.has(c[0])}">${c[1]}</button>`).join("");
-  $("total").textContent = HOUSES.length;
-  $("checked").textContent = L(CHECKED, checkedEn);
   $("legend").innerHTML = Object.values(TEA).map(t => `<span>${cupIcon(t[1])}${t[0]}</span>`).join("") + `<span>${cupIcon("#66757a")}${L("차 종류 확인 필요", "Tea type unconfirmed")}</span>`;
   $("lang").textContent = L("English", "한국어");
   $("lang").lang = L("en", "ko");
+  setIntro();
 }
 const keep = v => { try { return v ? localStorage.setItem("lang", v) : localStorage.getItem("lang"); } catch { return null; } };
 $("lang").onclick = () => {
@@ -597,9 +720,11 @@ if (asked === "en" || asked === "ko") {
   try { history.replaceState(null, "", location.pathname + location.hash); } catch {}
 }
 lang = (asked || keep()) === "en" ? "en" : "ko";
-applyLang();
 
-/* ---------- 화면 전환 ---------- */
+/* ---------- 화면 전환 ----------
+   #seoul, #jeju 처럼 시·도 id를 주소에 쓰면 그 시·도 지도가 열리고, 주소가 비면 전국 지도입니다. */
+let ready = false;
+function setProv(id) { cur = id; clearAll(); fillAreas(); drawBase(); setIntro(); render(false); }
 function route() {
   const page = { "#quiz": "quiz", "#today": "today" }[location.hash.split("-")[0]] || "finder";
   for (const id of ["finder", "quiz", "today"]) $(id).hidden = id !== page;
@@ -613,9 +738,16 @@ function route() {
     }
     showQuiz();
     if (then === "save" && picks.length === ASK.length) $("qSave").click();
-  } else if (page === "today") showToday(); else drawPins();
+  } else if (page === "today") showToday();
+  else {
+    const id = location.hash.slice(1), want = LIVE.some(p => p.id === id) ? id : null;
+    if (want !== cur || !ready) { ready = true; setProv(want); }
+    if (wantTea) { clearAll(); $("fTea").value = wantTea; wantTea = null; render(true); }
+    drawPins();
+  }
 }
 addEventListener("hashchange", route);
-render(false);
+applyLang();
+drawBase(); render(false); // 다른 화면으로 먼저 열어도 지도가 준비되게
 route();
 }

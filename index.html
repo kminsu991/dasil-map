@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>제주다실</title>
-<meta name="description" content="제주 도민을 위한 찻집 안내. 지역과 분위기로 고르고, 지도에서 찾고, 나의 차 유형을 알아보세요.">
+<title>다실 지도</title>
+<meta name="description" content="전국 찻집 안내. 지도에서 지역을 고르고, 분위기와 차 종류로 찾고, 나의 차 유형을 알아보세요.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="제주다실">
-<meta property="og:title" content="제주다실">
-<meta property="og:description" content="오늘은 어느 다실에 앉아 볼까요. 제주 도민을 위한 찻집 안내와 나의 차 유형 찾기">
-<meta property="og:url" content="https://kminsu991.github.io/jeju-dasil/">
-<meta property="og:image" content="https://kminsu991.github.io/jeju-dasil/slides/share.png">
+<meta property="og:site_name" content="다실 지도">
+<meta property="og:title" content="다실 지도">
+<meta property="og:description" content="오늘은 어느 다실에 앉아 볼까요. 전국 찻집 안내와 나의 차 유형 찾기">
+<!-- 새 저장소 주소가 정해지면 아래 두 주소를 바꾸세요 (app.js의 HOME도) -->
+<meta property="og:url" content="https://kminsu991.github.io/dasil-map/">
+<meta property="og:image" content="https://kminsu991.github.io/dasil-map/slides/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,21 +23,23 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#" data-en="Jeju Dasil">제주다실</a>
+  <a class="brand" href="#" data-en="Dasil Map">다실 지도</a>
   <nav><a href="#" id="navFind" data-en="Teahouses">찻집 찾기</a><a href="#quiz" id="navQuiz" data-en="Tea type">나의 차 유형</a><button id="lang" type="button" lang="en">English</button></nav>
 </header>
 
 <main id="finder">
   <section class="sea" aria-label="찻집 지도" data-at="aria-label" data-en="Teahouse map">
     <div class="intro">
+      <a class="back" id="back" href="#" hidden data-en="← Map of Korea">← 전국 지도</a>
       <h1 data-en="Which teahouse <br>today?">오늘은 어느 다실에 <br>앉아 볼까요</h1>
-      <p data-en="<span id='total'></span> teahouses across Jeju Island.">제주 곳곳의 찻집 <span id="total"></span>곳을 모았습니다.</p>
+      <p id="lead"></p>
       <a class="btn pick" href="#today" data-en="Today's teahouse picks">오늘의 찻집 추천</a>
     </div>
     <div class="mapbox">
-      <svg id="map" role="group" aria-label="제주 찻집 지도. 표시를 누르면 찻집 정보가 열립니다." data-at="aria-label" data-en="Map of Jeju teahouses. Select a marker to open its details."></svg>
+      <svg id="map" role="group"></svg>
+      <p class="soon" id="soon" role="status"></p>
       <button class="jump" id="toList" data-en="View list" type="button">목록 보기</button>
-      <div class="zoom">
+      <div class="zoom" id="zoomBox">
         <button id="zoomIn" aria-label="지도 확대" data-at="aria-label" data-en="Zoom in">+</button>
         <button id="zoomOut" aria-label="지도 축소" data-at="aria-label" data-en="Zoom out">−</button>
         <button id="zoomAll" data-en="All">전체</button>
@@ -62,7 +65,8 @@
       <p data-en="Information checked on <span id='checked'></span>. Compiled from public listings and reviews. Hours, days off and prices can change, so please call before you go.">정보 확인일 <span id="checked"></span>. 공개된 안내와 후기를 모아 정리했습니다. 영업시간, 휴무, 가격은 바뀔 수 있으니 가기 전에 전화로 확인하세요.</p>
       <p data-en="How quiet a place is comes from the wording of reviews, not from our own visits.">한적한 정도는 후기에 적힌 표현을 바탕으로 나눴으며, 직접 방문해 잰 값이 아닙니다.</p>
       <p data-en="The drawings are inspired by each teahouse and may differ from the real place.">그림은 찻집의 특징을 떠올리며 그린 것으로, 실제 모습과 다를 수 있습니다.</p>
-      <p><span data-en="Coastline and oreum (volcanic cone) data ©">해안선과 오름 자료 ©</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> <span data-en="contributors">기여자</span></p>
+      <p id="osm"><span data-en="Jeju coastline, oreum (volcanic cone) and Han River data ©">제주 해안선과 오름, 한강 자료 ©</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> <span data-en="contributors">기여자</span></p>
+      <p id="kostat"><span data-en="Province and district boundaries: Statistics Korea (KOSTAT) 2013 census boundaries, via">시·도와 구 경계: 통계청 2013 센서스용 행정구역경계,</span> <a href="https://github.com/southkorea/southkorea-maps" target="_blank" rel="noopener">southkorea-maps</a></p>
     </footer>
   </section>
 </main>
@@ -96,6 +100,9 @@
 <dialog id="shot" aria-labelledby="sName"></dialog>
 
 <script src="data.js"></script>
+<script src="data-seoul.js"></script>
+<script src="korea.js"></script>
+<script src="regions.js"></script>
 <script src="en.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
