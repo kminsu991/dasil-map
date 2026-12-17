@@ -237,7 +237,14 @@ function drawPins() {
   $("names").innerHTML = cur === "jeju" ? place(placeName("한라산"), hx, hy + 250 + 13 * u, 15, "#26312f")
     + TOWNS.map(t => place(placeName(t[0]), px(t[2]), py(t[1]), 14, "#43514e", [0, 32, -26], true)).join("")
     + (view.w < FULL.w * .73 ? OREUM.map(o => place(placeName(o[0]), px(o[2]), py(o[1]) + o[3] * .4 + 14 * u, 13, o[0] === "성산일출봉" ? "#dfe8e4" : "#566860")).join("") : "")
-    : (DISTRICTS[PROV[cur].code] || []).filter(d => d[0]).map(d => place(L(d[0], d[1].replace(/-(gu|gun|si)$/, "")), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true)).join("");
+    : (() => { // 구가 있는 시(전주시덕진구 등)는 시 이름 하나만
+      const seen = new Set();
+      return (DISTRICTS[PROV[cur].code] || []).filter(d => d[0]).map(d => {
+        const ko = d[0].replace(/^(.+?시).+구$/, "$1"), en = d[1].replace(/[- ]?(si|gun|gu)\b.*$/i, "");
+        if (seen.has(ko)) return ""; seen.add(ko);
+        return place(L(ko, en), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true);
+      }).join("");
+    })();
 
   $("pins").innerHTML = groups.map((g, i) => {
     const many = g.list.length > 1, h = g.list[0], isHot = g.list.some(a => a.id === hot);

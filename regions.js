@@ -36,7 +36,11 @@ const PROVS = [
   { id:"gangwon", code:"32", ko:"강원", en:"Gangwon", at:[37.75, 128.25] },
   { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.8, 127.75] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.5, 126.85] },
-  { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1] },
+  { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1], K:.81, checked:"2026년 12월 17일",
+    areas:{ hanok:["전주 한옥마을", "Jeonju Hanok Village"], jeonju:["전주 시내", "Jeonju city"], gunsan:["군산·익산·김제", "Gunsan · Iksan · Gimje"], jeongeup:["정읍·부안", "Jeongeup · Buan"] },
+    today:[["전주 (한옥마을·시내)", "Jeonju (Hanok Village, city)", "hanok", "jeonju"], ["북서쪽 (군산·익산·김제)", "Northwest (Gunsan, Iksan, Gimje)", "gunsan"], ["남서쪽 (정읍·부안)", "Southwest (Jeongeup, Buan)", "jeongeup"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["전주역", "Jeonju Station", 35.8499, 127.1617], ["전주 한옥마을", "Jeonju Hanok Village", 35.8150, 127.1530], ["익산역", "Iksan Station", 35.9401, 126.9461], ["군산 시내", "Central Gunsan", 35.9870, 126.7110], ["정읍역", "Jeongeup Station", 35.5763, 126.8434]] },
   /* 2026년 7월 1일 전남과 광주가 합쳐 전남광주통합특별시가 되었습니다. 지도는 전남(36) 모양에 광주의 구 경계를 함께 그립니다. */
   { id:"jeonnam", code:"36", ko:"전남광주", en:"Jeonnam-Gwangju", at:[34.85, 126.95], K:.82, checked:"2026년 12월 17일",
     areas:{ gwangju:["광주", "Gwangju"], boseong:["보성", "Boseong"], southwest:["강진·해남·진도", "Gangjin · Haenam · Jindo"], damyang:["담양·장성", "Damyang · Jangseong"],
