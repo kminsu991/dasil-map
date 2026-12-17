@@ -303,7 +303,7 @@ async function resultPhoto(best, t, places) {
   y = write(t[0], X, y, `700 80px ${serif}`, "#22282a", 96);
   y = write(t[1], X, y - 4, `400 40px ${sans}`, "#22282a", 60);
   y = write(t[2], X, y + 18, `400 40px ${sans}`, "#22282a", 60);
-  y = write(head, X, y + 54, `700 50px ${serif}`, "#22282a", 34);
+  y = places.length ? write(head, X, y + 54, `700 50px ${serif}`, "#22282a", 34) : y + 10;
   lines.forEach(([name, where], i) => {
     g.fillStyle = "#d3d8d0"; g.fillRect(X, y, W - X * 2, 2);
     if (pics[i]) g.drawImage(pics[i], X, y + 26, 160, 160);
@@ -321,22 +321,38 @@ async function resultPhoto(best, t, places) {
 /* 컴퓨터는 바로 내려받고, 휴대폰은 사진을 먼저 보여 준 뒤 저장 */
 const shot = $("shot"), onPhone = () => matchMedia("(pointer:coarse)").matches;
 const onApple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+/* 카카오톡 안에서 저장하기
+   안드로이드 카카오톡은 웹에 올려 둔 파일만 내려받을 수 있어 cards 폴더의 사진을 씁니다(추천 찻집은 빠짐).
+   차 유형의 글(TYPES)을 고치면 cards의 사진도 다시 만들어야 합니다.
+   '브라우저로 열기'는 고른 답을 주소에 담아 휴대폰 브라우저로 넘깁니다. 예) #quiz-010030-save */
+const inKakao = /KAKAOTALK/i.test(navigator.userAgent);
+function openOutside() {
+  const url = location.origin + location.pathname + "?lang=" + lang + "#quiz-" + picks.join("") + "-save";
+  location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+  setTimeout(() => { if (!document.hidden && shot.open) { $("sTold").textContent = L("브라우저가 열리지 않으면 카카오톡 화면의 메뉴(⋮ 또는 공유 단추)에서 ‘다른 브라우저로 열기’를 눌러 주세요.", "If your browser did not open, use the KakaoTalk menu (⋮ or share button) and choose to open in another browser."); shot.scrollTop = 0; } }, 2500);
+}
 async function save(best, t, places) {
   const button = $("qSave"), told = $("told"); button.disabled = true; told.textContent = L("사진을 만들고 있어요.", "Making your photo.");
   try {
     const photo = await resultPhoto(best, t, places), blob = await new Promise(r => photo.toBlob(r, "image/png"));
     const name = L("제주다실 ", "Jeju Dasil ") + t[0] + ".png", file = new File([blob], name, { type: "image/png" });
-    const download = () => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+    const ready = inKakao && !onApple && `cards/${best}-${lang}.png`, data = photo.toDataURL("image/png");
+    const download = () => {
+      const a = Object.assign(document.createElement("a"), { href: ready || (inKakao ? data : URL.createObjectURL(blob)), download: name });
+      document.body.append(a); a.click(); a.remove();
+      if (a.href.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    };
     told.textContent = "";
     if (!onPhone()) { download(); told.textContent = L("결과 사진을 저장했어요. 내려받은 파일에서 확인하세요.", "Result photo saved. Look in your downloads."); return; }
     const sheet = onApple && navigator.canShare?.({ files: [file] }); // 아이폰은 공유 창의 '이미지 저장'이 사진첩으로 바로 감
-    shot.innerHTML = `<h2 id="sName">${L("결과 사진", "Your result photo")}</h2><p id="sTold" role="status">${sheet ? L("아래 단추를 누른 뒤 ‘이미지 저장’을 고르면 사진첩에 들어가요.", "Tap the button, then choose “Save Image” to add it to Photos.") : L("저장이 안 되면 사진을 길게 눌러 저장하세요.", "If saving does not work, press and hold the photo.")}</p>
-      <img alt="${esc(t[0])}" src="${photo.toDataURL("image/png")}">
-      <div class="go dock"><button class="btn main" id="sSave" type="button">${L("사진 저장", "Save photo")}</button><button class="btn" id="sClose" type="button">${L("닫기", "Close")}</button></div>`;
+    shot.innerHTML = `<h2 id="sName">${L("결과 사진", "Your result photo")}</h2><p id="sTold" role="status">${sheet ? L("아래 단추를 누른 뒤 ‘이미지 저장’을 고르면 사진첩에 들어가요.", "Tap the button, then choose “Save Image” to add it to Photos.") : inKakao ? L("저장이 안 되면 사진을 길게 누르거나 ‘브라우저로 열기’를 눌러 주세요.", "If saving does not work, press and hold the photo or tap “Open in browser”.") : L("저장이 안 되면 사진을 길게 눌러 저장하세요.", "If saving does not work, press and hold the photo.")}</p>
+      <img alt="${esc(t[0])}" src="${ready || data}">
+      <div class="go dock"><button class="btn main" id="sSave" type="button">${L("사진 저장", "Save photo")}</button>${inKakao ? `<button class="btn" id="sOut" type="button">${L("브라우저로 열기", "Open in browser")}</button>` : ""}<button class="btn" id="sClose" type="button">${L("닫기", "Close")}</button></div>`;
     $("sClose").onclick = () => shot.close();
+    if (inKakao) $("sOut").onclick = openOutside;
     $("sSave").onclick = async () => {
       if (sheet) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
-      download(); $("sTold").textContent = L("사진을 내려받았어요. 갤러리나 다운로드 폴더에서 확인하세요.", "Photo downloaded. Look in your gallery or downloads."); shot.scrollTop = 0;
+      download(); $("sTold").textContent = inKakao ? L("저장을 시작했어요. 갤러리나 다운로드 폴더에 사진이 없으면 ‘브라우저로 열기’를 눌러 주세요.", "Saving started. If the photo is not in your gallery or downloads, tap “Open in browser”.") : L("사진을 내려받았어요. 갤러리나 다운로드 폴더에서 확인하세요.", "Photo downloaded. Look in your gallery or downloads."); shot.scrollTop = 0;
     };
     shot.showModal(); shot.scrollTop = 0;
   } catch { told.textContent = L("사진을 만들지 못했어요. 다시 눌러 주세요.", "Could not make the photo. Please try again."); }
@@ -534,7 +550,15 @@ function route() {
   for (const id of ["finder", "quiz", "today"]) $(id).hidden = id !== page;
   for (const [nav, id] of [["navFind", "finder"], ["navQuiz", "quiz"]]) id === page ? $(nav).setAttribute("aria-current", "page") : $(nav).removeAttribute("aria-current");
   scrollTo(0, 0);
-  if (page === "quiz") showQuiz(); else if (page === "today") showToday(); else drawPins();
+  if (page === "quiz") {
+    const [, given, then] = location.hash.split("-"); // 카카오톡에서 넘어온 답
+    if (given?.length === ASK.length && [...given].every((n, i) => ASK[i][1][n])) {
+      picks = [...given].map(Number);
+      try { history.replaceState(null, "", "#quiz"); } catch {}
+    }
+    showQuiz();
+    if (then === "save" && picks.length === ASK.length) $("qSave").click();
+  } else if (page === "today") showToday(); else drawPins();
 }
 addEventListener("hashchange", route);
 render(false);
