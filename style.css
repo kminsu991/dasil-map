@@ -89,7 +89,6 @@ dd small{display:block;font-size:14px;color:var(--soft)}
 .dock .btn{flex:1;padding:0 8px;white-space:nowrap}
 #shot{width:min(440px,calc(100vw - 24px))}
 #shot h2{font-size:24px;padding:20px 20px 4px}#shot p{padding:0 20px;font-size:15px;color:var(--soft)}
-#shot .dock .btn{flex:1 1 auto}
 #shot img{display:block;width:calc(100% - 40px);margin:14px 20px 16px;border:1px solid var(--line)}
 .jump{display:none}
 .told:not(:empty){font-size:15px;color:var(--soft);margin-bottom:8px}
