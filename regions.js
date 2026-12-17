@@ -1,4 +1,4 @@
-/* 시·도 17곳
+/* 시·도 16곳 (2026년 7월부터 전남과 광주가 전남광주통합특별시 하나)
    찻집이 있는 시·도만 지도에서 누를 수 있습니다. 새 시·도를 채울 때는 아래에 areas, today, starts, checked를 적고
    data-지역.js 파일을 만들어 index.html에 넣으세요. 모양은 korea.js(SHAPE)에 있습니다.
 
@@ -22,7 +22,6 @@ const PROVS = [
   { id:"busan", code:"21", ko:"부산", en:"Busan", at:[35.17, 129.05] },
   { id:"daegu", code:"22", ko:"대구", en:"Daegu", at:[35.86, 128.58] },
   { id:"incheon", code:"23", ko:"인천", en:"Incheon", at:[37.46, 126.66] },
-  { id:"gwangju", code:"24", ko:"광주", en:"Gwangju", at:[35.15, 126.85] },
   { id:"daejeon", code:"25", ko:"대전", en:"Daejeon", at:[36.35, 127.39] },
   { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25] },
   { id:"sejong", code:"29", ko:"세종", en:"Sejong", at:[36.56, 127.26] },
@@ -31,7 +30,14 @@ const PROVS = [
   { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.8, 127.75] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.5, 126.85] },
   { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1] },
-  { id:"jeonnam", code:"36", ko:"전남", en:"Jeonnam", at:[34.85, 126.95] },
+  /* 2026년 7월 1일 전남과 광주가 합쳐 전남광주통합특별시가 되었습니다. 지도는 전남(36) 모양에 광주의 구 경계를 함께 그립니다. */
+  { id:"jeonnam", code:"36", ko:"전남광주", en:"Jeonnam-Gwangju", at:[34.85, 126.95], K:.82, checked:"2026년 12월 17일",
+    areas:{ gwangju:["광주", "Gwangju"], boseong:["보성", "Boseong"], southwest:["강진·해남·진도", "Gangjin · Haenam · Jindo"], damyang:["담양·장성", "Damyang · Jangseong"],
+      gurye:["구례", "Gurye"], suncheon:["순천", "Suncheon"], yeosu:["여수", "Yeosu"], najumuan:["나주·무안", "Naju · Muan"] },
+    today:[["광주와 가까운 곳 (광주·담양·장성·나주·무안)", "Near Gwangju (Gwangju, Damyang, Jangseong, Naju, Muan)", "gwangju", "damyang", "najumuan"],
+      ["남쪽 (보성·강진·해남·진도)", "South (Boseong, Gangjin, Haenam, Jindo)", "boseong", "southwest"], ["동쪽 (순천·여수·구례)", "East (Suncheon, Yeosu, Gurye)", "suncheon", "yeosu", "gurye"]],
+    starts:[["광주 시내", "Central Gwangju", 35.1466, 126.9188], ["광주송정역", "Gwangju Songjeong Station", 35.1379, 126.793], ["목포", "Mokpo", 34.7915, 126.3866],
+      ["보성읍", "Boseong town", 34.7713, 127.08], ["해남읍", "Haenam town", 34.5733, 126.599], ["순천역", "Suncheon Station", 34.9454, 127.5033], ["여수엑스포역", "Yeosu Expo Station", 34.7529, 127.7473]] },
   { id:"gyeongbuk", code:"37", ko:"경북", en:"Gyeongbuk", at:[36.35, 128.75] },
   { id:"gyeongnam", code:"38", ko:"경남", en:"Gyeongnam", at:[35.3, 128.25] },
   { id:"jeju", code:"39", ko:"제주", en:"Jeju", at:[33.72, 126.55], K:.835, checked:"2026년 12월 16일",

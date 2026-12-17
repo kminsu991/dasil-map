@@ -146,7 +146,7 @@ const drawOrder = [...PROVS].sort((a, b) => b.code - a.code);
 function provArt(p) {
   const land = shapeOf(p.code), s = FULL.w / 7120;
   const others = drawOrder.filter(o => o !== p).map(o => `<path d="${shapeOf(o.code)}"/>`).join("");
-  const lines = (DISTRICTS[p.code] || []).map(d => d[3].split("|").map(r => path(r)).join("")).join("");
+  const lines = (DISTRICTS[p.code] || []).filter(d => d[3]).map(d => d[3].split("|").map(r => path(r)).join("")).join("");
   return `<g fill="#304c56" stroke="#4f6e77" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">${others}</g>
 <path d="${land}" fill="#1c2f37" opacity=".35" transform="translate(${22 * s} ${40 * s})"/><path id="land" d="${land}" fill="#e9ece4" stroke="#9fb0ab" stroke-width="2" vector-effect="non-scaling-stroke"/><clipPath id="isl"><path d="${land}"/></clipPath>
 <path clip-path="url(#isl)" d="${(RIVERS[p.code] || []).map(r => path(r).slice(0, -1)).join("")}" fill="none" stroke="#a7bec1" stroke-width="${85 * K / .8}" stroke-linecap="round" stroke-linejoin="round"/>
@@ -231,7 +231,7 @@ function drawPins() {
   $("names").innerHTML = cur === "jeju" ? place(placeName("한라산"), hx, hy + 250 + 13 * u, 15, "#26312f")
     + TOWNS.map(t => place(placeName(t[0]), px(t[2]), py(t[1]), 14, "#43514e", [0, 32, -26], true)).join("")
     + (view.w < FULL.w * .73 ? OREUM.map(o => place(placeName(o[0]), px(o[2]), py(o[1]) + o[3] * .4 + 14 * u, 13, o[0] === "성산일출봉" ? "#dfe8e4" : "#566860")).join("") : "")
-    : (DISTRICTS[PROV[cur].code] || []).map(d => place(L(d[0], d[1].replace(/-gu$/, "")), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true)).join("");
+    : (DISTRICTS[PROV[cur].code] || []).filter(d => d[0]).map(d => place(L(d[0], d[1].replace(/-(gu|gun|si)$/, "")), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true)).join("");
 
   $("pins").innerHTML = groups.map((g, i) => {
     const many = g.list.length > 1, h = g.list[0], isHot = g.list.some(a => a.id === hot);

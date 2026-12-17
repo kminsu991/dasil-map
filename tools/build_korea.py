@@ -48,14 +48,28 @@ shape = {}
 for f in P['features']:
     rs = rings_of(f['geometry'], 25, 2500)
     shape[f['properties']['code']] = enc(rs)
-dist = []
-for f in sorted(S['features'], key=lambda f: f['properties']['code']):
-    rs = rings_of(f['geometry'], 6, 400)
-    big = max(rs, key=lambda r: r[1])[0]
-    dist.append([f['properties']['name'], f['properties']['name_eng'], centroid(big), enc(rs)])
+M = json.load(open(src + '/skorea_municipalities_geo_simple.json'))
+def districts(feats, eps, minarea, nolabel=()):
+    res = []
+    for f in sorted(feats, key=lambda f: f['properties']['code']):
+        rs = rings_of(f['geometry'], eps, minarea)
+        if not rs: continue
+        big = max(rs, key=lambda r: r[1])[0]
+        quiet = f['properties']['code'][:2] in nolabel  # 이름을 쓰지 않는 구 (광주의 구는 '광주' 하나로)
+        res.append(["" if quiet else f['properties']['name'], "" if quiet else f['properties']['name_eng'], centroid(big), enc(rs)])
+    return res
+# 시·도마다 구·군 경계. 서울은 자세한 자료, 나머지는 줄인 자료
+DIST = {
+    "11": districts(S['features'], 6, 400),
+    # 전남광주통합특별시(2026년 7월 출범) = 전남(36) + 광주(24)
+    "36": districts([f for f in M['features'] if f['properties']['code'][:2] in ("36", "24")], 12, 1500, nolabel=("24",))
+           + [["광주", "Gwangju", [round((126.85 - 126) * 1e4), round((35.155 - 33) * 1e4)], ""]],
+}
 
 with open(out, 'w', encoding='utf-8') as o:
     o.write("/* 시·도와 구 경계. 통계청(KOSTAT) 2013 센서스용 행정구역경계를 southkorea-maps에서 받아 줄였습니다.\n")
     o.write("   값은 (경도-126, 위도-33)에 10000을 곱한 것. 고리는 | 로 나눕니다. tools/build_korea.py로 만듭니다. */\n")
     o.write("const SHAPE = " + json.dumps(shape, ensure_ascii=False, separators=(',', ':')).replace('","', '",\n"') + ";\n")
-    o.write("const DISTRICTS = { \"11\": [\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(',', ':')) for d in dist) + "\n] };\n")
+    o.write("const DISTRICTS = {\n" + ",\n".join(json.dumps(k) + ": [\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(',', ':')) for d in v) + "\n]" for k, v in DIST.items()) + "\n};\n")
+    # 강 (OpenStreetMap에서 받은 가운데 선). tools/rivers.js를 그대로 붙임
+    o.write(open(__file__.replace('build_korea.py', 'rivers.js'), encoding='utf-8').read())
