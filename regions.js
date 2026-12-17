@@ -54,7 +54,11 @@ const PROVS = [
     today:[["동해안 (강릉·속초·양양·동해)", "East coast (Gangneung, Sokcho, Yangyang, Donghae)", "gangneung", "sokcho"], ["산 (오대산·영월)", "Mountains (Odaesan, Yeongwol)", "odae"], ["서쪽 (춘천·원주)", "West (Chuncheon, Wonju)", "chuncheon", "wonju"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["강릉역", "Gangneung Station", 37.7640, 128.8996], ["속초 시외버스터미널", "Sokcho Intercity Bus Terminal", 38.2050, 128.5900], ["진부역 (오대산)", "Jinbu Station (Odaesan)", 37.6450, 128.5590], ["춘천역", "Chuncheon Station", 37.8848, 127.7167], ["원주역", "Wonju Station", 37.3180, 127.9200]] },
-  { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.8, 127.75] },
+  { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.75, 127.75], K:.803, checked:"2026년 12월 17일",
+    areas:{ cheongju:["청주·증평", "Cheongju · Jeungpyeong"], chungju:["충주·괴산", "Chungju · Goesan"], jecheon:["제천·단양", "Jecheon · Danyang"], south:["옥천·보은 (대청호)", "Okcheon · Boeun (Daecheong Lake)"] },
+    today:[["청주·증평", "Cheongju, Jeungpyeong", "cheongju"], ["북동쪽 (충주·제천·단양·괴산)", "Northeast (Chungju, Jecheon, Danyang, Goesan)", "chungju", "jecheon"], ["남쪽 (옥천·보은)", "South (Okcheon, Boeun)", "south"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["청주 시내 (성안길)", "Central Cheongju (Seongan-gil)", 36.6350, 127.4890], ["오송역 (KTX)", "Osong Station (KTX)", 36.6202, 127.3272], ["충주역", "Chungju Station", 36.9740, 127.9360], ["제천역", "Jecheon Station", 37.1300, 128.1960], ["옥천역", "Okcheon Station", 36.3060, 127.5720]] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.5, 126.85] },
   { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1], K:.81, checked:"2026년 12월 17일",
     areas:{ hanok:["전주 한옥마을", "Jeonju Hanok Village"], jeonju:["전주 시내", "Jeonju city"], gunsan:["군산·익산·김제", "Gunsan · Iksan · Gimje"], jeongeup:["정읍·부안", "Jeongeup · Buan"] },
