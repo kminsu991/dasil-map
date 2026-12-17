@@ -87,6 +87,9 @@ dd small{display:block;font-size:14px;color:var(--soft)}
 .btn.main{background:var(--sea);color:#fff}
 .dock{position:sticky;bottom:0;margin:0;padding:12px clamp(18px,4vw,34px);background:var(--sheet);border-top:1px solid var(--line);flex-wrap:nowrap}
 .dock .btn{flex:1;padding:0 8px;white-space:nowrap}
+#shot{width:min(440px,calc(100vw - 24px))}
+#shot h2{font-size:24px;padding:20px 20px 4px}#shot p{padding:0 20px;font-size:15px;color:var(--soft)}
+#shot img{display:block;width:calc(100% - 40px);margin:14px 20px 16px;border:1px solid var(--line)}
 .jump{display:none}
 .told:not(:empty){font-size:15px;color:var(--soft);margin-bottom:8px}
 .srcs{font-size:14px;color:var(--soft)}
@@ -108,14 +111,47 @@ dd small{display:block;font-size:14px;color:var(--soft)}
 .picks{border-bottom:1px solid var(--line)}
 .picks .card{border-top:1px solid var(--line);grid-template-columns:92px minmax(0,1fr);padding:14px 0}
 
+/* 오늘의 찻집 추천 */
+.btn.pick{margin-top:16px;background:var(--gold);border-color:var(--gold);color:#22282a;font-weight:600}
+.btn.pick:hover{background:#ebbf57}
+#today{min-height:calc(100vh - 60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.lead-in{background:var(--sea);color:var(--paper);padding:clamp(28px,5vw,80px) clamp(20px,3vw,48px)}
+.lead-in h1{font-size:clamp(27px,3vw,42px);margin:6px 0 12px;outline-offset:6px}
+.lead-in p{color:#d5dfdc;max-width:24em}
+#tMap{margin-top:24px;aspect-ratio:1.6}
+#tMap svg{display:block;width:100%;height:100%}
+.spot{cursor:pointer}.spot:focus{outline:none}.spot:focus-visible .dot{stroke:var(--gold);stroke-width:60}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--deep);color:#fff;font:600 15px/1 var(--sans);vertical-align:3px}
+.wide .num{background:var(--gold);color:#22282a}
+.plan{padding:clamp(24px,4vw,56px) clamp(20px,5vw,80px) 48px;max-width:860px}
+fieldset{border:0;margin:0 0 28px;padding:0}
+legend{font:700 21px/1.4 var(--serif);padding:0;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;color:var(--ink)}
+.pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pills span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #8d9894;border-radius:24px;background:var(--sheet);font-size:16px}
+.pills input:hover+span{border-color:var(--sea);background:#e6ece8}
+.pills input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.miss:not(:empty){color:#a03a22;font-weight:600;margin-bottom:12px}
+#tGo{min-width:200px;min-height:54px;font-size:18px}
+.plan>h2{font-size:28px;margin-bottom:12px}
+.plan .say{margin-bottom:14px}
+.picks .card.wide{grid-template-columns:minmax(0,1fr);gap:14px}
+.card.wide .pic{aspect-ratio:2.4}
+.card.wide h2{font-size:26px}
+.why{margin-top:8px;font-size:14px;font-weight:500}
+
 @media(max-width:860px){
-  #finder,#quiz{grid-template-columns:minmax(0,1fr)}
-  #quiz{min-height:0}
+  #finder,#quiz,#today{grid-template-columns:minmax(0,1fr)}
+  #quiz,#today{min-height:0}
+  .btn.pick{margin-top:12px}
+  .lead-in{padding-top:22px;padding-bottom:22px}.lead-in p{max-width:none}#tMap{margin-top:14px;aspect-ratio:1.7}
   .sea{position:static;height:auto;min-height:0}
   .mapbox{flex:none;aspect-ratio:1.7;margin-bottom:52px}.zoom{bottom:-48px}
-  .jump{display:block;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--gold);color:#22282a;font-weight:600}
+  .jump{display:block;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--paper);color:#22282a;font-weight:600}
   #toList{position:absolute;left:20px;bottom:-48px}
-  #toMap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);border-radius:22px;box-shadow:0 2px 10px #0004;visibility:hidden}
+  #toMap{background:var(--gold);position:fixed;left:50%;bottom:18px;transform:translateX(-50%);border-radius:22px;box-shadow:0 2px 10px #0004;visibility:hidden}
   #toMap.show{visibility:visible}
   #count{scroll-margin-top:12px}
   .intro{padding-top:18px}.intro br{display:none}.intro h1{font-size:clamp(20px,5.9vw,30px)}.intro p{margin-top:4px}

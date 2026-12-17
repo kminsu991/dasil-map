@@ -29,6 +29,14 @@ const EN = {
     ["What do you need most today?", ["A clear head", "A small change of mood", "Something sweet and comforting", "A warm body"]]
   ],
 
+  TODAY: [
+    ["Who are you going with?", ["On my own", "A friend", "My partner", "Family"]],
+    ["What would you like to look at?", ["Tea fields", "The sea", "A garden", "A traditional house", "A cozy room", "Anything is fine"]],
+    ["What kind of tea do you like?", ["Green tea & matcha", "Black & milk tea", "Pu-erh & oolong", "Flower & blended tea", "Korean herbal tea", "Any tea is fine"]],
+    ["Which part of Jeju are you heading to?", ["Jeju City", "West (Aewol, Hallim, Andeok)", "East (Jocheon, Seongsan)", "South (Seogwipo, Namwon)", "Anywhere"]],
+    ["How would you like to spend the time?", ["Resting quietly", "Learning about tea", "Dropping in without booking"]]
+  ],
+
   HOUSES: {
     musang: { name:"Musang Teahouse", addr:"10 Seogwang-ro 5-gil, Jeju-si",
       desc:"A teahouse in a converted home down an alley. Organic Jeju matcha is whisked right in front of you.",

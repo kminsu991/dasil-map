@@ -31,6 +31,7 @@
     <div class="intro">
       <h1 data-en="Which teahouse <br>today?">오늘은 어느 다실에 <br>앉아 볼까요</h1>
       <p data-en="<span id='total'></span> teahouses across Jeju Island.">제주 곳곳의 찻집 <span id="total"></span>곳을 모았습니다.</p>
+      <a class="btn pick" href="#today" data-en="Today's teahouse picks">오늘의 찻집 추천</a>
     </div>
     <div class="mapbox">
       <svg id="map" role="group" aria-label="제주 찻집 지도. 표시를 누르면 찻집 정보가 열립니다." data-at="aria-label" data-en="Map of Jeju teahouses. Select a marker to open its details."></svg>
@@ -81,7 +82,18 @@
   <div class="ask" id="ask" aria-live="polite"></div>
 </main>
 
+<main id="today" hidden>
+  <section class="lead-in">
+    <p id="tDate"></p>
+    <h1 id="tTitle" tabindex="-1"></h1>
+    <p id="tSay"></p>
+    <div id="tMap" hidden></div>
+  </section>
+  <section class="plan" id="tBody"></section>
+</main>
+
 <dialog id="detail" aria-labelledby="dName"></dialog>
+<dialog id="shot" aria-labelledby="sName"></dialog>
 
 <script src="data.js"></script>
 <script src="en.js"></script>

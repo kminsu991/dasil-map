@@ -12,6 +12,7 @@
    except : 요일별로 다른 시간. 예) {0:["11:00","20:00"]}
    ask    : 자료가 엇갈려 여는지 확실하지 않은 요일. 이날은 '영업 확인 필요'로 나옵니다. 예) [3]
    until  : 이 날짜가 지나면 '이전 준비 중'으로 나옵니다. 예) "2026-12-20"
+   sea    : 바다가 보이거나 바닷가에 있으면 true. 오늘의 찻집 추천에서 씁니다.
    quiet  : quiet 조용 / mid 보통 / busy 붐빔 / none 정보 부족
    park   : yes 주차 가능 / near 주변에 주차 / none 확인 필요
 */
@@ -139,7 +140,7 @@ const HOUSES = [
     quiet:"quiet", quietNote:"조용한 차밭이었다는 후기가 있어요.", park:"yes", parkNote:"정문을 지나 위쪽 주차장을 이용하세요.",
     solo:"혼자 다녀온 후기가 있어요.", cls:"한 시간 정도의 차 수업이 있어요. 네이버로 예약해요.", src:[["올티스","https://orteas.kr/teacafe"],["비짓제주","https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000014098"],["폴레","https://polle.com/place/3DcCTd/%EC%98%AC%ED%8B%B0%EC%8A%A4"]] },
 
-  { id:"tp", name:"티피", region:"jocheon", lat:33.5385544, lng:126.6223458, addr:"제주시 조천읍 신촌5길 63", tel:"0507-1339-6818",
+  { id:"tp", sea:true, name:"티피", region:"jocheon", lat:33.5385544, lng:126.6223458, addr:"제주시 조천읍 신촌5길 63", tel:"0507-1339-6818",
     hours:["11:30","18:00"], closed:[0,1], tea:[], mood:["view","neat"], scene:"sea",
     desc:"신촌 바닷가 돌담 곁의 티 바. 찻잎을 직접 고르고 안내 글을 보며 스스로 우려 마셔요.",
     menu:["TP 시그니처 세트","기본차","티코스"],
@@ -153,7 +154,7 @@ const HOUSES = [
     quiet:"quiet", quietNote:"차분해서 이야기 나누기 좋다는 후기가 있어요. 후기 수는 적은 편이에요.", park:"yes", parkNote:"주차할 수 있다고 소개돼 있어요.",
     src:[["비짓제주","https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013254"],["폴레","https://polle.com/place/4PZYJD/%ED%9D%98"]] },
 
-  { id:"glossy", name:"글로시말차", region:"jocheon", lat:33.5457979, lng:126.6397882, addr:"제주시 조천읍 조함해안로 112, 1층", tel:"",
+  { id:"glossy", sea:true, name:"글로시말차", region:"jocheon", lat:33.5457979, lng:126.6397882, addr:"제주시 조천읍 조함해안로 112, 1층", tel:"",
     hours:["10:30","18:30"], closed:[], hoursNote:"마지막 주문은 18:00이에요. 전화번호는 자료마다 달라 싣지 않았어요.", tea:["green"], mood:["view","neat"], scene:"sea",
     desc:"조천 바다를 보며 마시는 말차 전문점. 신발을 벗고 들어가 창가에 편히 앉아요.",
     menu:["말차 스트레이트 6,500원","글로시 말차 라떼 7,500원","말차 슈페너 8,500원"],
@@ -216,7 +217,7 @@ const HOUSES = [
     quiet:"mid", quietNote:"넓어서 기다림은 적지만 여행객이 많이 찾는 체험장이에요.", park:"yes", parkNote:"넓은 무료 주차장이 있어요.",
     solo:"혼자 간 후기가 있어요.", src:[["비짓제주","https://visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022686"],dc("O9DzhnE6hkEX")] },
 
-  { id:"pier7", name:"카페7부두", region:"east", lat:33.3260033, lng:126.844259, addr:"서귀포시 표선면 표선당포로 17", tel:"0507-1434-2553",
+  { id:"pier7", sea:true, name:"카페7부두", region:"east", lat:33.3260033, lng:126.844259, addr:"서귀포시 표선면 표선당포로 17", tel:"0507-1434-2553",
     hours:["08:00","22:00"], closed:[], ask:[3], except:{3:["08:00","17:00"]}, hoursNote:"수요일에 격주로 쉰다는 글도 있으니 수요일에는 확인하고 가세요.", tea:["hanbang"], mood:["view","garden"], scene:"sea",
     desc:"표선항 앞에서 설탕 없이 끓인 대추차와 쌍화탕을 내는 곳.",
     menu:["대추차","쌍화탕","생강차"],

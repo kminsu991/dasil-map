@@ -61,9 +61,8 @@ function filter() {
     CHIPS.every(c => !on.has(c[0]) || c[2](h)) &&
     (!q || words[h.id].toLowerCase().replace(/\s/g, "").includes(q)));
 }
-function card(h) {
-  const s = status(h);
-  return `<button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${REGION[h.region]}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}</p></div></button>`;
+function card(h, s = status(h), why = "", wide = false, num = 0) {
+  return `<button class="card${wide ? " wide" : ""}" data-id="${h.id}">${picture(h, wide)}<div><h2>${num ? `<span class="num">${num}</span>` : ""}${h.name}</h2><p class="where">${REGION[h.region]}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}</p>${why ? `<p class="why">${why}</p>` : ""}</div></button>`;
 }
 function render(fit) {
   shown = filter().sort(openFirst); // 오늘 여는 곳부터
@@ -260,41 +259,90 @@ const ASK = [
 ];
 /* 결과 보내기와 그림으로 저장 */
 const SITE = "https://kminsu991.github.io/jeju-dasil/";
-async function share(t) {
-  const text = L(`나는 ${t[0]}! 당신은 어떤 차일까요?`, `I got "${t[0]}". Which tea are you?`), url = SITE + L("", "?lang=en") + "#quiz";
+async function send(title, text, hash, box) {
+  const url = SITE + L("", "?lang=en") + hash;
   if (navigator.share) {
-    try { await navigator.share({ title: L("제주다실 나의 차 유형", "Jeju Dasil: My Tea Type"), text, url }); return; }
+    try { await navigator.share({ title, text, url }); return; }
     catch (e) { if (e.name === "AbortError") return; }
   }
-  try { await navigator.clipboard.writeText(`${text}\n${url}`); $("told").textContent = L("결과와 링크를 복사했어요. 대화창에 붙여 넣어 보내세요.", "Result and link copied. Paste them into a chat to send."); }
-  catch { $("told").textContent = L("이 주소를 보내 주세요. ", "Please send this link: ") + url; }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); box.textContent = L("내용과 링크를 복사했어요. 대화창에 붙여 넣어 보내세요.", "Text and link copied. Paste them into a chat to send."); }
+  catch { box.textContent = L("이 주소를 보내 주세요. ", "Please send this link: ") + url; }
 }
-async function save(best, t) {
-  const W = 1080, H = 1350, c = Object.assign(document.createElement("canvas"), { width: W, height: H }), g = c.getContext("2d");
-  const serif = '"Gowun Batang",Batang,serif', sans = '"IBM Plex Sans KR","Malgun Gothic",sans-serif', all = t.join("") + "제주다실 나의 차 유형 Jeju Dasil My tea type", done = L("결과 그림을 저장했어요. 내려받은 파일에서 확인하세요.", "Result image saved. Look in your downloads."), file = L("제주다실 ", "Jeju Dasil ") + t[0] + ".png", site = L("제주다실", "Jeju Dasil"), head = L("나의 차 유형", "My tea type"), big = L(92, 84);
-  await Promise.all([`700 ${big}px ${serif}`, `400 40px ${sans}`].map(f => document.fonts.load(f, all))).catch(() => {});
-  const write = (text, y, font, color, gap) => { // 낱말 단위로 줄 바꾸기
+const share = t => send(L("제주다실 나의 차 유형", "Jeju Dasil: My Tea Type"), L(`나는 ${t[0]}! 당신은 어떤 차일까요?`, `I got "${t[0]}". Which tea are you?`), "#quiz", $("told"));
+/* 찻집 그림을 사진에 넣을 수 있게 바꾸기 */
+async function pictureImage(h) {
+  const box = document.createElement("div"), img = new Image(); box.innerHTML = picture(h);
+  const svg = box.querySelector("svg");
+  if (svg) { svg.setAttribute("width", 320); svg.setAttribute("height", 320); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg)); }
+  else img.src = h.photo;
+  try { await img.decode(); return img; } catch { return null; }
+}
+/* 결과 화면과 같은 모양의 사진 만들기 */
+async function resultPhoto(best, t, places) {
+  const W = 1080, X = 72, c = Object.assign(document.createElement("canvas"), { width: W, height: 2400 }), g = c.getContext("2d");
+  const serif = '"Gowun Batang",Batang,serif', sans = '"IBM Plex Sans KR","Malgun Gothic",sans-serif';
+  const you = L("당신은", "You are"), head = L("이런 찻집은 어때요", "Teahouses for you"), site = L("제주다실", "Jeju Dasil");
+  const lines = places.map(h => [h.name, REGION[h.region] + " · " + h.tea.map(k => TEA[k][0]).join(", ")]);
+  const all = [...t, you, head, site, ...lines.flat()].join("");
+  await Promise.all([`700 80px ${serif}`, `400 38px ${sans}`].map(f => document.fonts.load(f, all))).catch(() => {});
+  const pics = await Promise.all(places.map(pictureImage));
+  const write = (text, x, y, font, color, gap, max = W - X * 2) => { // 낱말 단위로 줄 바꾸기
     g.font = font; g.fillStyle = color; let line = "";
-    for (const w of text.split(" ")) { const next = line ? line + " " + w : w; if (g.measureText(next).width > W - 200 && line) { g.fillText(line, W / 2, y); y += gap; line = w; } else line = next; }
-    g.fillText(line, W / 2, y); return y + gap;
+    for (const w of text.split(" ")) { const next = line ? line + " " + w : w; if (g.measureText(next).width > max && line) { g.fillText(line, x, y); y += gap; line = w; } else line = next; }
+    g.fillText(line, x, y); return y + gap;
   };
-  g.fillStyle = "#2c4650"; g.fillRect(0, 0, W, H); g.textAlign = "center";
-  g.save(); g.translate(W / 2 - 300, 130); g.scale(1.5, 1.5);
   const shape = (d, f) => { g.fillStyle = f; g.fill(new Path2D(d)); };
+  g.fillStyle = "#f3f4ef"; g.fillRect(0, 0, W, 2400);
+  g.fillStyle = "#2c4650"; g.fillRect(0, 0, W, 560);
+  g.save(); g.translate(W / 2 - 290, 40); g.scale(1.45, 1.45);
   g.fillStyle = "#0003"; g.beginPath(); g.ellipse(200, 318, 150, 16, 0, 0, 7); g.fill();
   g.strokeStyle = "#f3f4ef80"; g.lineWidth = 5; g.lineCap = "round"; g.stroke(new Path2D("M170 88c-16-20 14-30 0-54M214 92c-16-24 16-36 0-66"));
   shape("M60 112H340C338 228 280 288 200 288S62 228 60 112Z", "#e9ebe3"); shape("M260 112H340C338 228 280 288 200 288C250 262 268 190 260 112Z", "#c9cec2");
   shape("M73 140H327C320 226 270 276 200 276S80 226 73 140Z", TEA[best][1]); shape("M152 284h96l8 28H144Z", "#d5d9cd"); g.restore();
-  g.font = `400 40px ${sans}`; g.fillStyle = "#cfdbd8"; g.fillText(head, W / 2, 760);
-  let y = write(t[0], 870, `700 ${big}px ${serif}`, "#f3f4ef", 110);
-  y = write(t[1], y + 10, `400 40px ${sans}`, "#f3f4ef", 60); write(t[2], y + 14, `400 40px ${sans}`, "#e0ab35", 60);
-  g.font = `700 44px ${serif}`; g.fillStyle = "#f3f4ef"; g.fillText(site, W / 2, H - 60);
-  c.toBlob(b => {
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(b), download: file });
-    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    $("told").textContent = done;
-  }, "image/png");
+  let y = write(you, X, 650, `400 38px ${sans}`, "#5a6463", 96);
+  y = write(t[0], X, y, `700 80px ${serif}`, "#22282a", 96);
+  y = write(t[1], X, y - 4, `400 40px ${sans}`, "#22282a", 60);
+  y = write(t[2], X, y + 18, `400 40px ${sans}`, "#22282a", 60);
+  y = write(head, X, y + 54, `700 50px ${serif}`, "#22282a", 34);
+  lines.forEach(([name, where], i) => {
+    g.fillStyle = "#d3d8d0"; g.fillRect(X, y, W - X * 2, 2);
+    if (pics[i]) g.drawImage(pics[i], X, y + 26, 160, 160);
+    const end = write(name, X + 196, y + 88, `700 46px ${serif}`, "#22282a", 54, W - X * 2 - 196);
+    const low = write(where, X + 196, end + 2, `400 34px ${sans}`, "#5a6463", 46, W - X * 2 - 196);
+    y = Math.max(y + 212, low - 10);
+  });
+  g.fillStyle = "#213740"; g.fillRect(0, y + 20, W, 120);
+  g.font = `700 42px ${serif}`; g.fillStyle = "#f3f4ef"; g.fillText(site, X, y + 95);
+  g.font = `400 30px ${sans}`; g.textAlign = "right"; g.fillStyle = "#cfdbd8"; g.fillText(SITE.slice(8, -1), W - X, y + 93);
+  const out = Object.assign(document.createElement("canvas"), { width: W, height: Math.round(y + 140) });
+  out.getContext("2d").drawImage(c, 0, 0);
+  return out;
 }
+/* 컴퓨터는 바로 내려받고, 휴대폰은 사진을 먼저 보여 준 뒤 저장 */
+const shot = $("shot"), onPhone = () => matchMedia("(pointer:coarse)").matches;
+const onApple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+async function save(best, t, places) {
+  const button = $("qSave"), told = $("told"); button.disabled = true; told.textContent = L("사진을 만들고 있어요.", "Making your photo.");
+  try {
+    const photo = await resultPhoto(best, t, places), blob = await new Promise(r => photo.toBlob(r, "image/png"));
+    const name = L("제주다실 ", "Jeju Dasil ") + t[0] + ".png", file = new File([blob], name, { type: "image/png" });
+    const download = () => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+    told.textContent = "";
+    if (!onPhone()) { download(); told.textContent = L("결과 사진을 저장했어요. 내려받은 파일에서 확인하세요.", "Result photo saved. Look in your downloads."); return; }
+    const sheet = onApple && navigator.canShare?.({ files: [file] }); // 아이폰은 공유 창의 '이미지 저장'이 사진첩으로 바로 감
+    shot.innerHTML = `<h2 id="sName">${L("결과 사진", "Your result photo")}</h2><p id="sTold" role="status">${sheet ? L("아래 단추를 누른 뒤 ‘이미지 저장’을 고르면 사진첩에 들어가요.", "Tap the button, then choose “Save Image” to add it to Photos.") : L("저장이 안 되면 사진을 길게 눌러 저장하세요.", "If saving does not work, press and hold the photo.")}</p>
+      <img alt="${esc(t[0])}" src="${photo.toDataURL("image/png")}">
+      <div class="go dock"><button class="btn main" id="sSave" type="button">${L("사진 저장", "Save photo")}</button><button class="btn" id="sClose" type="button">${L("닫기", "Close")}</button></div>`;
+    $("sClose").onclick = () => shot.close();
+    $("sSave").onclick = async () => {
+      if (sheet) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      download(); $("sTold").textContent = L("사진을 내려받았어요. 갤러리나 다운로드 폴더에서 확인하세요.", "Photo downloaded. Look in your gallery or downloads."); shot.scrollTop = 0;
+    };
+    shot.showModal(); shot.scrollTop = 0;
+  } catch { told.textContent = L("사진을 만들지 못했어요. 다시 눌러 주세요.", "Could not make the photo. Please try again."); }
+  finally { button.disabled = false; }
+}
+shot.addEventListener("click", e => { if (e.target === shot) shot.close(); });
 let picks = [];
 const setCup = (part, color) => { $("liquid").setAttribute("y", 276 - 136 * part); $("liquid").style.y = 276 - 136 * part + "px"; $("liquid").setAttribute("fill", color); };
 function tally() {
@@ -312,16 +360,121 @@ function showQuiz(focus) {
   } else {
     const t = TYPES[best], rank = h => CHIPS.reduce((a, c) => a + (want.has(c[0]) && c[2](h) ? 2 : 0), 0) + (h.tea[0] === best ? 1 : 0) + (h.quiet === "busy" ? -2 : 0);
     const three = HOUSES.filter(h => h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a)).slice(0, 3);
-    $("ask").innerHTML = `<p class="step">${L("당신은", "You are")}</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="qSave">${L("결과 저장", "Save result")}</button></div><p class="told" id="told" role="status"></p><h2>${L("이런 찻집은 어때요", "Teahouses for you")}</h2><div class="picks">${three.map(card).join("")}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
+    $("ask").innerHTML = `<p class="step">${L("당신은", "You are")}</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="qSave">${L("결과 저장", "Save result")}</button></div><p class="told" id="told" role="status"></p><h2>${L("이런 찻집은 어때요", "Teahouses for you")}</h2><div class="picks">${three.map(h => card(h)).join("")}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
     $("qAll").onclick = () => { clearAll(); $("fTea").value = best; location.hash = ""; render(true); };
     $("qShare").onclick = () => share(t);
-    $("qSave").onclick = () => save(best, t);
+    $("qSave").onclick = () => save(best, t, three);
     $("qAgain").onclick = () => { picks = []; showQuiz(true); };
   }
   if ($("qBack")) $("qBack").onclick = () => { picks.pop(); showQuiz(true); };
   if (focus) { $("ask").querySelector("h1").focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 $("ask").addEventListener("click", e => { const b = e.target.closest(".opts button"); if (b) { picks.push(+b.dataset.n); showQuiz(true); } });
+
+/* ---------- 오늘의 찻집 추천 ----------
+   [질문, 점수, 답]. 답은 [글, 맞는 찻집인지 보는 함수]이고, 함수가 없으면 어디든 괜찮다는 뜻입니다. */
+const inArea = (...a) => h => a.includes(h.region), hasMood = m => h => h.mood.includes(m), hasTea = t => h => h.tea.includes(t);
+const TODAY = [
+  ["누구와 가나요?", 2, [["혼자", h => h.solo], ["친구", h => h.cls || h.mood.includes("exotic") || h.mood.includes("view")], ["연인", h => h.mood.includes("garden") || h.mood.includes("view")], ["가족", h => h.park === "yes" && h.quiet !== "busy"]]],
+  ["어떤 풍경을 보고 싶나요?", 4, [["차밭", hasMood("field")], ["바다", h => h.sea], ["정원", hasMood("garden")], ["한옥·옛집", hasMood("hanok")], ["아늑한 실내", hasMood("neat")], ["어디든 좋아요"]]],
+  ["어떤 차를 좋아하나요?", 4, [["녹차·말차", hasTea("green")], ["홍차·밀크티", hasTea("black")], ["보이차·우롱차", hasTea("dark")], ["꽃차·블렌딩", hasTea("herb")], ["쌍화차·대추차", hasTea("hanbang")], ["아무 차나 좋아요"]]],
+  ["어느 쪽으로 가나요?", 6, [["제주시내", inArea("city")], ["서쪽 (애월·한림·안덕)", inArea("west", "andeok")], ["동쪽 (조천·성산)", inArea("jocheon", "east")], ["남쪽 (서귀포·남원)", inArea("seogwipo", "namwon")], ["상관없어요"]]],
+  ["어떤 시간을 보내고 싶나요?", 3, [["조용히 쉬기", h => h.quiet === "quiet"], ["차 배우고 체험하기", h => h.cls], ["예약 없이 편하게 들르기", h => !h.book]]]
+];
+const todayText = (i, n) => n === undefined ? L(TODAY[i][0], EN.TODAY[i][0]) : L(TODAY[i][2][n][0], EN.TODAY[i][1][n]);
+let answers = [], advised = false;
+
+/* 오늘 갈 수 있는 곳만 고르고, 남은 곳이 적은 밤에는 내일 여는 곳에서 고름 */
+function openPlaces() {
+  const { day, date, min } = now();
+  const today = HOUSES.filter(h => status(h)[0] === "open" && min < toMin(hoursOn(h, day)[1]) - 60);
+  if (today.length >= 3) return { list: today, date, state: h => status(h) };
+  const next = (day + 1) % 7, nextDate = new Date(Date.parse(date) + 864e5).toISOString().slice(0, 10);
+  return {
+    late: true, date: nextDate, list: HOUSES.filter(h => hoursOn(h, next) && !h.ask?.includes(next) && !(h.until && nextDate > h.until)),
+    state: h => ["open", L("내일 ", "Tomorrow ") + hoursOn(h, next).join(L("~", "–"))]
+  };
+}
+/* 점수가 같은 찻집은 날마다 다른 순서로 */
+const luck = (id, date) => { let n = 7; for (const c of date + id) n = (n * 31 + c.charCodeAt(0)) % 9973; return n / 9974; };
+function advise() {
+  const from = openPlaces(), test = i => TODAY[i][2][answers[i]][1];
+  const hit = (h, i) => !!test(i)?.(h);
+  const score = h => TODAY.reduce((a, q, i) => a + (hit(h, i) ? q[1] : 0), 0) - (h.book ? 1 : 0) + luck(h.id, from.date);
+  const best = from.list.map(h => [score(h), h]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  const why = h => [1, 2, 3, 4].filter(i => hit(h, i)).map(i => i === 3 ? REGION[h.region] : todayText(i, answers[i])).concat(answers[0] === 0 && h.solo ? L("혼자 가기 좋음", "Good for going alone") : []).join(", ");
+  return { ...from, best, why, exact: [1, 2, 3].every(i => !test(i) || hit(best[0], i)) };
+}
+/* 추천한 세 곳의 위치. 번호는 목록의 번호와 같음 */
+let mini = [];
+function drawMini() {
+  const box = $("tMap"), b = box.getBoundingClientRect(); if (!mini.length || !b.width) return;
+  const pts = mini.map(h => ({ h, x: px(h.lng), y: py(h.lat) }));
+  const u = Math.max(FULL.w / b.width, FULL.h / b.height), w = b.width * u, h = b.height * u, vx = FULL.x + (FULL.w - w) / 2, vy = FULL.y + (FULL.h - h) / 2;
+  for (let n = 0; n < 20; n++) for (const a of pts) for (const c of pts) { // 겹친 번호는 조금씩 떼어 놓기
+    if (a === c) continue;
+    const dx = a.x - c.x || 1, dy = a.y - c.y || 1, d = Math.hypot(dx, dy), gap = 32 * u - d;
+    if (gap > 0) { a.x += dx / d * gap / 2; a.y += dy / d * gap / 2; c.x -= dx / d * gap / 2; c.y -= dy / d * gap / 2; }
+  }
+  const taken = pts.map(p => [p.x - 15 * u, p.y - 15 * u, p.x + 15 * u, p.y + 15 * u]);
+  const free = t => t[0] > vx && t[2] < vx + w && t[1] > vy && t[3] < vy + h && !taken.some(o => t[0] < o[2] && t[2] > o[0] && t[1] < o[3] && t[3] > o[1]);
+  const label = p => { // 이름은 번호나 다른 이름과 겹치지 않는 곳에
+    const f = wide(p.h.name) * 7.5 * u + 2 * u;
+    for (const [dx, dy] of [[f + 18 * u, 5 * u], [-f - 18 * u, 5 * u], [0, 33 * u], [0, -21 * u], [f, 31 * u], [-f, 31 * u], [f, -19 * u], [-f, -19 * u]]) {
+      const cx = p.x + dx, cy = p.y + dy, t = [cx - f, cy - 15 * u, cx + f, cy + 4 * u];
+      if (free(t)) { taken.push(t); return `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="${15 * u}" font-weight="600" fill="#1c2527" stroke="#f3f4ef" stroke-width="${4 * u}" paint-order="stroke" stroke-linejoin="round">${esc(p.h.name)}</text>`; }
+    }
+    return "";
+  };
+  box.innerHTML = `<svg viewBox="${vx} ${vy} ${w} ${h}" role="group" aria-label="${L("추천 찻집 위치", "Where the picks are")}"><path d="${both}" fill="none" stroke="#45646d" stroke-width="180" stroke-linejoin="round" opacity=".7"/><path d="${both}" fill="#e9ece4"/><path d="M${hx - 640} ${hy + 190}C${hx - 330} ${hy + 130} ${hx - 210} ${hy - 170} ${hx - 90} ${hy - 215}Q${hx} ${hy - 165} ${hx + 90} ${hy - 215}C${hx + 220} ${hy - 150} ${hx + 340} ${hy + 130} ${hx + 640} ${hy + 190}Z" fill="#b4c0b5"/>${pts.map(label).join("")}${pts.map((p, i) => `<g class="spot" data-id="${p.h.id}" tabindex="0" role="button" aria-label="${i + 1}. ${esc(p.h.name)}"><circle cx="${p.x}" cy="${p.y}" r="${22 * u}" fill="transparent"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${14 * u}" fill="${i ? "#22363e" : "#e0ab35"}" stroke="#fff" stroke-width="${2.5 * u}"/><text x="${p.x}" y="${p.y + 5 * u}" text-anchor="middle" font-size="${15 * u}" font-weight="600" fill="${i ? "#fff" : "#22282a"}">${i + 1}</text></g>`).reverse().join("")}</svg>`;
+}
+new ResizeObserver(drawMini).observe($("tMap"));
+const openSpot = e => { const s = e.target.closest(".spot"); if (s) { e.preventDefault(); openDetail(s.dataset.id); } };
+$("tMap").addEventListener("click", openSpot);
+$("tMap").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openSpot(e); });
+/* 친구가 보낸 링크에는 찻집 세 곳이 들어 있음. 예) #today-yawon-heul-tp */
+const sentPicks = () => location.hash.split("-").slice(1, 4).map(id => HOUSES.find(h => h.id === id)).filter(Boolean);
+
+function showToday(focus) {
+  const { date, late } = openPlaces();
+  $("tDate").textContent = new Date(date).toLocaleDateString(L("ko-KR", "en-GB"), { timeZone: "UTC", month: "long", day: "numeric", weekday: "long" });
+  $("tTitle").textContent = late ? L("내일의 찻집 추천", "Teahouse picks for tomorrow") : L("오늘의 찻집 추천", "Today's teahouse picks");
+  $("tSay").textContent = late ? L("오늘은 들를 시간이 남은 찻집이 거의 없어요. 내일 여는 곳에서 골라 드려요.", "Few teahouses are open late enough to visit now, so we pick from those open tomorrow.")
+    : L("질문 다섯 개에 답하면 오늘 문 여는 찻집 가운데 세 곳을 골라 드려요.", "Answer five questions and we pick three teahouses open today.");
+  const sent = sentPicks();
+  $("tMap").hidden = !advised && !sent.length;
+  if (sent.length) {
+    $("tTitle").textContent = L("친구가 보낸 찻집 추천", "Teahouse picks from a friend");
+    $("tSay").textContent = L("영업 여부는 지금 기준으로 보여 드려요.", "Opening status is shown as of now.");
+    $("tBody").innerHTML = `<h2 tabindex="-1" id="tHead">${L("여기 같이 가 볼까요", "Shall we go together?")}</h2><div class="picks">${sent.map((h, i) => card(h, status(h), "", !i, i + 1)).join("")}</div><div class="go"><a class="btn main" href="#today">${L("나도 추천 받기", "Get my own picks")}</a></div>`;
+    mini = sent; drawMini();
+  } else if (advised) {
+    if (!late) $("tSay").textContent = L("오늘 문 여는 찻집 가운데 고른 답과 가장 잘 맞는 세 곳이에요.", "These three match your answers best among the teahouses open today.");
+    const r = advise(), line = h => r.why(h) && L("고른 답과 맞는 점: ", "Matches: ") + r.why(h);
+    $("tBody").innerHTML = `<h2 tabindex="-1" id="tHead">${late ? L("내일은 여기 어때요", "How about here tomorrow?") : L("오늘은 여기 어때요", "How about here today?")}</h2>
+      ${r.exact ? "" : `<p class="say">${L("풍경, 차, 지역이 모두 맞는 곳은 없어서 가장 가까운 곳으로 골랐어요.", "No open teahouse matches your view, tea and area all together, so these are the closest.")}</p>`}
+      <div class="picks">${r.best.map((h, i) => card(h, r.state(h), line(h), !i, i + 1)).join("")}</div>
+      <div class="go"><button class="btn main" id="tSend" type="button">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="tHome" type="button">${L("첫 화면으로 가기", "Go to home")}</button><button class="btn" id="tClear" type="button">${L("처음부터 다시", "Start over")}</button></div><p class="told" id="tTold" role="status"></p>`;
+    mini = r.best; drawMini();
+    $("tSend").onclick = () => send($("tTitle").textContent, `${$("tDate").textContent} ${$("tTitle").textContent}\n` + r.best.map((h, i) => `${i + 1}. ${h.name} (${REGION[h.region]})`).join("\n"), "#today-" + r.best.map(h => h.id).join("-"), $("tTold"));
+    $("tHome").onclick = () => { advised = false; answers = []; location.hash = ""; };
+    $("tClear").onclick = () => { advised = false; answers = []; showToday(true); };
+  } else {
+    $("tBody").innerHTML = `<form id="tForm">${TODAY.map((q, i) => `<fieldset id="tQ${i}"><legend>${i + 1}. ${todayText(i)}</legend><div class="pills">${q[2].map((o, n) => `<label><input type="radio" name="t${i}" value="${n}"${answers[i] === n ? " checked" : ""}><span>${todayText(i, n)}</span></label>`).join("")}</div></fieldset>`).join("")}
+      <p class="miss" id="tMiss" role="alert"></p><button class="btn main" id="tGo">${L("추천 받기", "Get my picks")}</button></form>`;
+    $("tForm").onchange = e => { answers[+e.target.name.slice(1)] = +e.target.value; $("tMiss").textContent = ""; };
+    $("tForm").onsubmit = e => {
+      e.preventDefault();
+      const left = TODAY.map((q, i) => i).filter(i => answers[i] === undefined);
+      if (left.length) {
+        $("tMiss").textContent = L(`아직 답하지 않은 질문이 있어요: ${left.map(i => i + 1 + "번").join(", ")}`, `Please answer question ${left.map(i => i + 1).join(", ")}.`);
+        $("tQ" + left[0]).querySelector("input").focus(); return;
+      }
+      advised = true; showToday(true);
+    };
+  }
+  if (focus) { scrollTo(0, 0); (advised ? $("tHead") : $("tTitle")).focus({ preventScroll: true }); }
+}
 
 /* ---------- 휴대폰에서 지도와 목록 오가기 ---------- */
 const glide = el => el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
@@ -365,6 +518,7 @@ const keep = v => { try { return v ? localStorage.setItem("lang", v) : localStor
 $("lang").onclick = () => {
   lang = L("en", "ko"); keep(lang); applyLang(); render();
   if (!$("quiz").hidden) showQuiz();
+  if (!$("today").hidden) showToday();
 };
 const asked = new URLSearchParams(location.search).get("lang"); // 영어로 보낸 링크는 영어로 열기
 if (asked === "en" || asked === "ko") {
@@ -376,12 +530,11 @@ applyLang();
 
 /* ---------- 화면 전환 ---------- */
 function route() {
-  const quiz = location.hash === "#quiz";
-  $("finder").hidden = quiz; $("quiz").hidden = !quiz;
-  $(quiz ? "navQuiz" : "navFind").setAttribute("aria-current", "page");
-  $(quiz ? "navFind" : "navQuiz").removeAttribute("aria-current");
+  const page = { "#quiz": "quiz", "#today": "today" }[location.hash.split("-")[0]] || "finder";
+  for (const id of ["finder", "quiz", "today"]) $(id).hidden = id !== page;
+  for (const [nav, id] of [["navFind", "finder"], ["navQuiz", "quiz"]]) id === page ? $(nav).setAttribute("aria-current", "page") : $(nav).removeAttribute("aria-current");
   scrollTo(0, 0);
-  if (quiz) showQuiz(); else drawPins();
+  if (page === "quiz") showQuiz(); else if (page === "today") showToday(); else drawPins();
 }
 addEventListener("hashchange", route);
 render(false);
