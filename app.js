@@ -114,7 +114,10 @@ const hx = px(126.5292, .835), hy = py(33.3617);
 /* 시·도 전체가 보이는 범위. 전국은 모든 시·도 */
 function frameOf(id, k) {
   if (id === "jeju") return { ...JEJU };
-  const pts = (id ? SHAPE[PROV[id].code] : Object.values(SHAPE).join("|")).split(/[ |]/).map(p => p.split(",").map(Number));
+  /* 멀리 떨어진 작은 섬(울릉도 등)은 빼고 큰 땅에 맞춤 */
+  const rings = (id ? SHAPE[PROV[id].code] : Object.values(SHAPE).join("|")).split("|").map(r => r.split(" ").map(p => p.split(",").map(Number)));
+  const area = r => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  const big = Math.max(...rings.map(area)), pts = rings.filter(r => !id || area(r) > big * .02).flat();
   const xs = pts.map(p => p[0] * k), ys = pts.map(p => 6000 - p[1]);
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const pad = id ? .08 : .03, w0 = (x1 - x0) * (1 + pad * 2), h0 = (y1 - y0) * (1 + pad * 2), ratio = id ? 1.45 : .9;
