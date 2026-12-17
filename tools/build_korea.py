@@ -55,7 +55,7 @@ def districts(feats, eps, minarea, nolabel=()):
         rs = rings_of(f['geometry'], eps, minarea)
         if not rs: continue
         big = max(rs, key=lambda r: r[1])[0]
-        quiet = f['properties']['code'][:2] in nolabel  # 이름을 쓰지 않는 구 (광주의 구는 '광주' 하나로)
+        quiet = f['properties']['code'].startswith(tuple(nolabel)) if nolabel else False  # 이름을 쓰지 않는 구 (광주의 구는 '광주' 하나로)
         res.append(["" if quiet else f['properties']['name'], "" if quiet else f['properties']['name_eng'], centroid(big), enc(rs)])
     return res
 # 시·도마다 구·군 경계. 서울은 자세한 자료, 나머지는 줄인 자료
@@ -64,6 +64,9 @@ DIST = {
     # 전남광주통합특별시(2026년 7월 출범) = 전남(36) + 광주(24)
     "36": districts([f for f in M['features'] if f['properties']['code'][:2] in ("36", "24")], 12, 1500, nolabel=("24",))
            + [["광주", "Gwangju", [round((126.85 - 126) * 1e4), round((35.155 - 33) * 1e4)], ""]],
+    # 경남. 창원의 구는 '창원' 하나로
+    "38": districts([f for f in M['features'] if f['properties']['code'][:2] == "38"], 12, 1500, nolabel=("3811",))
+           + [["창원", "Changwon", [round((128.64 - 126) * 1e4), round((35.24 - 33) * 1e4)], ""]],
 }
 
 with open(out, 'w', encoding='utf-8') as o:

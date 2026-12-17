@@ -39,7 +39,12 @@ const PROVS = [
     starts:[["광주 시내", "Central Gwangju", 35.1466, 126.9188], ["광주송정역", "Gwangju Songjeong Station", 35.1379, 126.793], ["목포", "Mokpo", 34.7915, 126.3866],
       ["보성읍", "Boseong town", 34.7713, 127.08], ["해남읍", "Haenam town", 34.5733, 126.599], ["순천역", "Suncheon Station", 34.9454, 127.5033], ["여수엑스포역", "Yeosu Expo Station", 34.7529, 127.7473]] },
   { id:"gyeongbuk", code:"37", ko:"경북", en:"Gyeongbuk", at:[36.35, 128.75] },
-  { id:"gyeongnam", code:"38", ko:"경남", en:"Gyeongnam", at:[35.3, 128.25] },
+  { id:"gyeongnam", code:"38", ko:"경남", en:"Gyeongnam", at:[35.3, 128.25], K:.816, checked:"2026년 12월 17일",
+    areas:{ hadong:["하동", "Hadong"], namhae:["남해·통영", "Namhae · Tongyeong"], jinju:["진주·합천", "Jinju · Hapcheon"], changwon:["창원", "Changwon"], gimhae:["김해·양산·밀양", "Gimhae · Yangsan · Miryang"] },
+    today:[["하동 차밭", "Hadong tea fields", "hadong"], ["남해·통영·진주·합천", "Namhae, Tongyeong, Jinju, Hapcheon", "namhae", "jinju"], ["동쪽 (창원·김해·양산·밀양)", "East (Changwon, Gimhae, Yangsan, Miryang)", "changwon", "gimhae"]],
+    /* 출발지 좌표는 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["창원 시내", "Central Changwon", 35.228, 128.681], ["김해 시내", "Central Gimhae", 35.2285, 128.8893], ["진주 시내", "Central Jinju", 35.18, 128.108],
+      ["하동 화개", "Hwagae, Hadong", 35.188, 127.625], ["통영 시내", "Central Tongyeong", 34.844, 128.425], ["남해읍", "Namhae town", 34.8376, 127.8924], ["밀양 시내", "Central Miryang", 35.4925, 128.748]] },
   { id:"jeju", code:"39", ko:"제주", en:"Jeju", at:[33.72, 126.55], K:.835, checked:"2026년 12월 16일",
     areas:{ city:["제주시내", "Jeju City"], west:["애월·한림·한경", "Aewol · Hallim · Hangyeong"], jocheon:["조천", "Jocheon"], seogwipo:["서귀포·중문", "Seogwipo · Jungmun"],
       namwon:["남원", "Namwon"], east:["표선·성산", "Pyoseon · Seongsan"], andeok:["안덕", "Andeok"] },

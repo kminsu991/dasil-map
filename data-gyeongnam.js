@@ -1,0 +1,177 @@
+/* 경남 찻집 정보. 항목 설명은 data.js 맨 위에 있습니다.
+   좌표와 영업시간, 전화, 메뉴는 다이닝코드 안내를 2026년 12월 17일에 확인한 것입니다.
+   영어 글은 en.js의 HOUSES에 있습니다. */
+HOUSES.push(...[
+  /* 하동 */
+  { id:"maeam", prov:"gyeongnam", name:"매암차 박물관", region:"hadong", lat:35.161106, lng:127.7093677, addr:"경남 하동군 악양면 악양서로 346-1", tel:"055-883-3500",
+    hours:["10:00","17:00"], closed:[1], tea:["green","black"], mood:["field","garden"], scene:"field",
+    desc:"악양 차밭 옆의 차 박물관 찻집. 사계절 푸른 녹차밭을 보며 하동 녹차와 홍차를 마셔요.",
+    menu:["우전녹차 8,000원","매암홍차 8,000원","세작녹차 7,000원"],
+    quiet:"mid", quietNote:"경치가 좋다는 후기가 아주 많고, 조용하다는 후기도 있어요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    solo:"혼자 들른 후기가 꽤 있어요.", src:[dc("RG2V5U9On2EQ")] },
+
+  { id:"teacafehadong", prov:"gyeongnam", name:"티카페하동", region:"hadong", lat:35.2265549, lng:127.6434637, addr:"경남 하동군 화개면 쌍계로 571-27", tel:"0507-1372-8971",
+    hours:["09:00","18:00"], closed:[1], hoursNote:"마지막 주문은 17:20이에요.", tea:["green","dark"], mood:["view","garden"], scene:"field",
+    desc:"화개면의 넓은 찻집. 하동 녹차와 작설차를 달인 '잭살탕', 하동 발효차를 내요.",
+    menu:["잭살탕 6,000원","하동 유기농 말차라떼 5,000원","하동 전통차 (발효차, 청차, 황차) 4,000원"],
+    quiet:"mid", quietNote:"경치가 좋고 차분하다는 후기가 있어요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    cls:"차를 직접 골라 우려 보는 셀프 코너가 있어요.", src:[dc("RDsHP4T6flOf")] },
+
+  { id:"ssanggye", prov:"gyeongnam", name:"쌍계명차", region:"hadong", lat:35.1908301, lng:127.6241477, addr:"경남 하동군 화개면 화개로 30", tel:"055-883-2440",
+    hours:["09:00","20:00"], closed:[], hoursNote:"마지막 주문은 18:00이에요.", tea:["green","herb"], mood:["garden","neat"], scene:"garden",
+    desc:"차 명인의 이름을 내건 화개 찻집. 넓은 정원과 좌식 자리에서 매화차, 벚꽃차 같은 꽃차를 마셔요.",
+    menu:["매화차 6,000원","벚꽃차 6,000원","꽃차 6,000원"],
+    quiet:"quiet", quietNote:"깔끔하고 조용하다는 후기가 많아요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    src:[dc("jkRaTJ0E5HYk")] },
+
+  { id:"dosim", prov:"gyeongnam", name:"도심다원", region:"hadong", lat:35.2191709, lng:127.647736, addr:"경남 하동군 화개면 신촌도심길 43-22", tel:"0507-1401-0140",
+    hours:["11:00","17:00"], closed:[], except:{0:["10:00","17:00"],6:["10:00","17:00"]}, tea:["green"], mood:["field","view"], scene:"field",
+    desc:"화개의 다원. 다기로 우전을 우려 마시고, 예약하면 차 바구니를 빌릴 수 있어요.",
+    menu:["우전 (다기 사용) 9,000원","세작 (다례 체험) 7,000원","차 바구니 세트 (대여, 예약) 25,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    cls:"세작으로 다례 체험을 할 수 있어요. 차 바구니 대여는 예약이 필요해요.", src:[dc("HZMbjD8Oci9k")] },
+
+  { id:"geumhyang", prov:"gyeongnam", name:"금향다원", region:"hadong", lat:35.1643866, lng:127.7263524, addr:"경남 하동군 악양면 신흥길 159-4", tel:"0507-1416-4882",
+    hours:["10:00","17:00"], closed:[], tea:["green"], mood:["field"], scene:"field",
+    desc:"악양의 야생녹차 다원. 예약하면 다도 체험을 할 수 있다고 소개돼 있어요.",
+    menu:["야생녹차 30,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    cls:"다도 체험이 가능한 곳으로 소개돼 있어요. 예약하고 가세요.", src:[dc("ascZlsayzDSc")] },
+
+  { id:"chatip", prov:"gyeongnam", name:"찻잎마술", region:"hadong", lat:35.2297446, lng:127.6417484, addr:"경남 하동군 화개면 화개로 519", tel:"0507-1339-3330",
+    hours:["09:00","23:00"], closed:[], tea:["green","black","dark"], mood:["neat"], scene:"table",
+    desc:"쌍계사 가는 길의 차 음식점이자 찻집. 돌잭살과 청차, 숙성 말차를 내고 식사도 할 수 있어요.",
+    menu:["돌잭살 또는 화이트 블랙티 10,000원","쌍계별곡 청차 10,000원","4년 숙성 말차 10,000원"],
+    quiet:"mid", quietNote:"조용하고 깔끔하다는 후기가 있지만 식사 손님도 많아요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    cls:"예약하면 1시간 30분~2시간 티 클래스가 있어요 (50,000원).", src:[dc("ugTl5FSFuN3J")] },
+
+  { id:"chamasil", prov:"gyeongnam", name:"차마실", region:"hadong", lat:35.2171127, lng:127.6384063, addr:"경남 하동군 화개면 화개로 370", tel:"0507-1328-6677",
+    hours:["09:00","21:00"], closed:[], tea:["green","hanbang"], mood:["view"], scene:"garden",
+    desc:"화개로의 늦게까지 여는 찻집 겸 카페. 녹차와 대추차를 풍경과 함께 마셔요.",
+    menu:["녹차 5,000원","대추차 5,000원","아메리카노 4,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    src:[dc("OcUOqXvd2LLL")] },
+
+  /* 남해·통영 */
+  { id:"aenggang", prov:"gyeongnam", name:"앵강마켓", region:"namhae", lat:34.7711363, lng:127.8874285, addr:"경남 남해군 남면 남서대로 772", tel:"055-863-0772",
+    hours:["11:00","17:30"], closed:[], tea:["green","dark"], mood:["neat"], scene:"table",
+    desc:"남해의 차와 양갱 카페. 좌식 자리에서 유자병차나 우롱차에 양갱을 곁들여요.",
+    menu:["유자병차 9,000원","우롱차 7,000원","티라떼 (말차, 호지차) 7,500원","양갱 3,000~3,800원"],
+    quiet:"quiet", quietNote:"차분하고 조용하다는 후기가 있어요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    solo:"혼자 들르기 좋은 곳으로 나와요.", src:[dc("NIR2STGnc4az")] },
+
+  { id:"dolsaem", prov:"gyeongnam", name:"돌샘길", region:"namhae", lat:34.8226668, lng:128.4158192, addr:"경남 통영시 봉수돌샘길 101", tel:"0507-1474-0381",
+    hours:["10:00","18:00"], closed:[1,2], hoursNote:"마지막 주문은 17:30이에요.", tea:["herb"], mood:["garden","view"], scene:"garden",
+    desc:"통영 주택가 골목의 찻집. 정원과 야외 자리가 있고 허브차와 블렌딩 티를 내요.",
+    menu:["청귤히비스커스 6,500원","레몬캐모마일 6,500원","인절미밀크셰이크 7,000원"],
+    quiet:"mid", quietNote:"예쁘고 경치가 좋다는 후기가 많고, 조용하다는 후기도 있어요.", park:"near", parkNote:"전용 주차장은 없고 길 뒤쪽에 세우라는 후기가 있어요.",
+    src:[dc("0P203QVczsmc")] },
+
+  { id:"haeok", prov:"gyeongnam", name:"해옥", region:"namhae", lat:34.8415588, lng:128.4214808, addr:"경남 통영시 항남5길 15-3", tel:"0507-1446-9022",
+    hours:["12:00","17:00"], closed:[2,3], hoursNote:"마지막 주문은 16:00이에요.", tea:["green"], mood:["neat"], scene:"alley",
+    desc:"통영 항남동 골목의 작은 찻집. 세작 녹차에 티라미수나 정과를 곁들여요.",
+    menu:["세작 9,500원","클래식 티라미수 (평일 한정) 8,500원","피칸 정과 2,500원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    src:[dc("gfc2K7ILZOMt")] },
+
+  /* 진주·합천 */
+  { id:"eunanjae", prov:"gyeongnam", name:"은안재", region:"jinju", lat:35.1852143, lng:128.0817337, addr:"경남 진주시 망경북길 28-4", tel:"0507-1339-3206",
+    hours:["11:00","19:00"], closed:[2,3], hoursNote:"마지막 주문은 18:00이에요.", tea:[], mood:["hanok","garden"], scene:"hanok",
+    desc:"일본식 건축에 한옥의 멋을 더한 진주의 가옥 카페. 단호박 빙수가 대표 메뉴예요.",
+    menu:["단호박빙수 14,000원","보늬밤 치즈 케이크 7,500원","차 메뉴와 가격은 확인 필요"],
+    quiet:"mid", quietNote:"예쁘고 차분하다는 후기가 많아요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    solo:"혼자 들르기 좋은 곳으로 나와요.", src:[dc("SnQhdFeEBe1r")] },
+
+  { id:"eunanjaeroom", prov:"gyeongnam", name:"은안재티룸", region:"jinju", lat:35.1923758, lng:128.0832247, addr:"경남 진주시 남강로659번길 15", tel:"0507-1396-3206",
+    hours:["11:00","20:00"], closed:[3], hoursNote:"마지막 주문은 19:00이에요.", tea:["green","herb"], mood:["neat"], scene:"table",
+    desc:"은안재의 티룸. 좌식 자리에서 호지차 라떼, 쑥차 라떼와 화과자를 즐겨요.",
+    menu:["호지차라떼 8,000원","쑥차라떼 8,000원","단호박빙수 (1인) 10,000원"],
+    quiet:"quiet", quietNote:"조용하고 차분하다는 후기가 있어요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    solo:"혼자 들르기 좋은 곳으로 나와요.", src:[dc("QI5ixn8PyqEA")] },
+
+  { id:"yeonkkot", prov:"gyeongnam", name:"연꽃인연", region:"jinju", lat:35.409081, lng:128.117974, addr:"경남 합천군 삼가면 소오길 40-7", tel:"010-6328-4468",
+    hours:["10:00","19:00"], closed:[], tea:["hanbang","herb"], mood:["hanok","garden"], scene:"hanok",
+    desc:"합천 삼가면의 넓은 한옥 찻집. 약차와 대추차, 백연잎차를 정원과 함께 즐겨요.",
+    menu:["연꽃인연 약차 13,000원","연꽃인연 대추차 10,000원","백연잎차 7,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    src:[dc("fbFBU38xjghg")] },
+
+  { id:"smilda", prov:"gyeongnam", name:"스밀다", region:"jinju", lat:35.5652637, lng:128.1610169, addr:"경남 합천군 합천읍 충효로 56", tel:"0507-1490-3780",
+    hours:["11:00","18:00"], closed:[1], hoursNote:"마지막 주문은 17:00이에요.", tea:["green"], mood:["hanok"], scene:"hanok",
+    desc:"합천읍의 한옥 카페. 말차 라떼, 쌀 라떼와 찹쌀 모나카를 좌식 자리에서 즐겨요.",
+    menu:["딸기말차라떼 7,000원","생강라떼 6,500원","찹쌀모나카 3,500원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    src:[dc("7xLmQh7agQ7e")] },
+
+  /* 창원 */
+  { id:"osongmaru", prov:"gyeongnam", name:"오송마루", region:"changwon", lat:35.2857782, lng:128.6800774, addr:"경남 창원시 의창구 동읍 동읍로 111", tel:"055-255-8800",
+    hours:["10:00","22:00"], closed:[], hoursNote:"마지막 주문은 21:30이에요.", tea:["hanbang","herb"], mood:["hanok","garden"], scene:"hanok",
+    desc:"창원 동읍의 넓은 한옥 찻집. 대표 메뉴인 대추차와 쌍화차, 꽃차를 정원 옆에서 마셔요.",
+    menu:["대추차 7,000원","쌍화차 7,000원","메리골드꽃차 7,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    src:[dc("SGL49bRiajZD")] },
+
+  { id:"hyangnim", prov:"gyeongnam", name:"향림다원", region:"changwon", lat:35.1501982, lng:128.5870599, addr:"경남 창원시 마산합포구 가포로 517", tel:"055-223-7700",
+    hours:["10:30","18:00"], closed:[], tea:["hanbang"], mood:["view"], scene:"sea", sea:true,
+    desc:"마산 가포의 오래된 전통 찻집. 바다가 보이는 테라스에서 전통차와 굴파전을 즐겨요.",
+    menu:["전통차 6,000원","생굴파전 10,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    src:[dc("z0aDjEVbxFFh")] },
+
+  { id:"oneun", prov:"gyeongnam", name:"온은", region:"changwon", lat:35.2367359, lng:128.6979434, addr:"경남 창원시 의창구 용동로 45", tel:"0507-1329-4305",
+    hours:["11:00","20:00"], closed:[1,2,3], hoursNote:"목요일부터 일요일까지만 열어요. 마지막 주문은 19:00이에요.", tea:["herb","green"], mood:["neat"], scene:"table",
+    desc:"창원의 티하우스. 하우스 블렌딩티와 여러 나라의 차, 카페인 없는 대용차를 골라 마셔요.",
+    menu:["온은 블렌딩티 8,500원","말차, 호지차 티포카토 8,500원","온은 싱글티 (차마다 가격 다름)"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    src:[dc("TXMCWh9bPyB8")] },
+
+  { id:"chamaeul", prov:"gyeongnam", name:"차마을", region:"changwon", lat:35.212917, lng:128.703215, addr:"경남 창원시 성산구 가음로15번길 52", tel:"055-266-9447",
+    hours:["11:00","22:00"], closed:[0], tea:["hanbang"], mood:["neat"], scene:"table",
+    desc:"창원 남양동의 전통찻집. 칸막이 자리에서 대추차와 단팥죽, 옛날빙수를 즐겨요.",
+    menu:["대추차 6,000원","단팥죽 6,000원","오미자차 4,000원"],
+    quiet:"quiet", quietNote:"조용하고 여유로운 곳으로 소개돼 있어요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    src:[dc("6lGC85e0ILZP")] },
+
+  { id:"dayeondang", prov:"gyeongnam", name:"다연당", region:"changwon", lat:35.2333233, lng:128.5590896, addr:"경남 창원시 마산회원구 회성시장2길 57", tel:"0507-1416-9639",
+    hours:["12:00","21:00"], closed:[0], except:{2:["12:00","18:00"],6:["12:00","18:00"]}, tea:["hanbang"], mood:["neat"], scene:"table",
+    desc:"마산 회성동의 아늑한 전통찻집. 십전대보차와 쌍화차, 국산 팥으로 만든 단팥죽을 내요.",
+    menu:["십전대보차 8,000원","쌍화차 7,000원","단팥죽 7,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    src:[dc("3Lrx9vat4kM8")] },
+
+  /* 김해·양산·밀양 */
+  { id:"geumran", prov:"gyeongnam", name:"금란다원", region:"gimhae", lat:35.283383, lng:128.89905, addr:"경남 김해시 상동면 장척로 150", tel:"0507-1402-7230",
+    hours:["11:00","21:00"], closed:[1], except:{0:["11:00","20:00"]}, hoursNote:"마지막 주문은 닫기 1시간 전이에요.", tea:["green","black"], mood:["neat"], scene:"garden",
+    desc:"김해 상동면의 조용한 찻집. 교토 말차와 차과자, 로열밀크티와 대추 빙수를 내요.",
+    menu:["말차와 차과자 16,000원","로열밀크티 9,000원","대추눈꽃빙수 12,000원"],
+    quiet:"quiet", quietNote:"조용히 차 마시기 좋다는 후기가 있어요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요. 차로 가야 하는 곳이에요.",
+    src:[dc("r0w5BeBPYV50")] },
+
+  { id:"sandeul", prov:"gyeongnam", name:"장군차 산들 농원", region:"gimhae", lat:35.2538987, lng:128.9433171, addr:"경남 김해시 대동면 산해정길 189", tel:"0507-1378-2237",
+    hours:["11:00","17:00"], closed:[1], except:{0:["11:00","19:00"],6:["11:00","19:00"]}, tea:["green"], mood:["view"], scene:"field",
+    desc:"김해 장군차 농원의 찻집. 이곳에서만 낸다는 장군차 녹차를 양갱 다식과 함께 내요.",
+    menu:["장군차 녹차 (산들 특우전) 10,000원","GABA 녹차 10,000원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    src:[dc("ugFbVXFPobOL")] },
+
+  { id:"chaondo", prov:"gyeongnam", name:"차의온도", region:"gimhae", lat:35.2179492, lng:128.92216, addr:"경남 김해시 장어타운길 29", tel:"010-3592-2384",
+    hours:["11:30","21:00"], closed:[], tea:["herb","dark"], mood:["garden"], scene:"garden",
+    desc:"정원과 좌식 자리가 있는 김해의 찻집. 허브 블렌딩 차와 우롱차를 내요.",
+    menu:["허브블렌딩차 6,500원","우롱차 6,400원","캄마일 (캐모마일) 6,800원"],
+    quiet:"none", quietNote:"후기가 많지 않아 한적한 정도를 알기 어려워요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
+    cls:"티블렌딩 원데이 클래스가 있어요 (30,000원).", src:[dc("gYUBBJHTJC6L")] },
+
+  { id:"baengnok", prov:"gyeongnam", name:"백록림", region:"gimhae", lat:35.4501773, lng:129.0802616, addr:"경남 양산시 하북면 녹동길 6-132", tel:"0507-1342-2606",
+    hours:["10:00","17:00"], closed:[3], except:{0:["10:00","18:00"],4:["10:00","18:00"],6:["10:00","18:00"]}, tea:["hanbang"], mood:["hanok","view"], scene:"hanok",
+    desc:"양산 하북면 산 위쪽의 한옥 카페. 밀양 대추로 만든 대추차와 수제 푸딩을 숲 풍경과 함께 즐겨요.",
+    menu:["수제 대추차 6,500원","수제 커스터드 푸딩 5,800원"],
+    quiet:"quiet", quietNote:"조용하고 경치가 좋다는 후기가 많아요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요. 가는 길이 가파르다는 후기가 있어요.",
+    src:[dc("ZakeRV4TzVUs")] },
+
+  { id:"byeotnui", prov:"gyeongnam", name:"볕뉘", region:"gimhae", lat:35.5052603, lng:128.7550372, addr:"경남 밀양시 밀양향교3길 9", tel:"0507-1374-4831",
+    hours:["11:00","19:00"], closed:[1], hoursNote:"마지막 주문은 18:30이에요.", tea:["herb"], mood:["hanok"], scene:"hanok",
+    desc:"밀양향교 가는 길의 한옥 복합문화공간. 아침, 오후, 해질녘에 맞춘 허브 블렌딩 티를 내요.",
+    menu:["아침의 볕 (허브 블렌딩) 6,000원","오후의 볕 (허브 블렌딩) 6,000원","해질녘 아이스티 6,000원"],
+    quiet:"quiet", quietNote:"조용하고 고즈넉하다는 후기가 있어요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요.",
+    src:[dc("KsaKAWtg6TXs")] }
+]);
