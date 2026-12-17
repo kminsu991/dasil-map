@@ -27,7 +27,11 @@ const PROVS = [
     /* 출발지 좌표는 역 근처의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["부산역", "Busan Station", 35.1151, 129.0422], ["서면", "Seomyeon", 35.1578, 129.0600], ["해운대", "Haeundae", 35.1631, 129.1635], ["광안리", "Gwangalli", 35.1532, 129.1186],
       ["동래", "Dongnae", 35.2050, 129.0786], ["사상·사하", "Sasang, Saha", 35.1500, 128.9900], ["기장", "Gijang", 35.2445, 129.2222]] },
-  { id:"daegu", code:"22", ko:"대구", en:"Daegu", at:[35.86, 128.58] },
+  { id:"daegu", code:"22", ko:"대구", en:"Daegu", at:[35.86, 128.58], K:.81, checked:"2026년 12월 17일",
+    areas:{ downtown:["중구·동성로", "Jung-gu · Dongseong-ro"], suseong:["수성구·동대구", "Suseong-gu · Dongdaegu"], west:["달서·남구", "Dalseo · Nam-gu"], outskirts:["팔공산·가창", "Palgongsan · Gachang"] },
+    today:[["시내 (중구·동성로)", "Downtown (Jung-gu, Dongseong-ro)", "downtown"], ["동쪽 (수성구·동대구)", "East (Suseong-gu, Dongdaegu)", "suseong"], ["서쪽 (달서·남구)", "West (Dalseo, Nam-gu)", "west"], ["산 가까이 (팔공산·가창)", "Near the mountains (Palgongsan, Gachang)", "outskirts"]],
+    /* 출발지 좌표는 역 근처의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["동대구역", "Dongdaegu Station", 35.8794, 128.6286], ["대구역·동성로", "Daegu Station, Dongseong-ro", 35.8757, 128.5962], ["반월당", "Banwoldang", 35.8579, 128.5933], ["수성못", "Suseongmot", 35.8285, 128.6175], ["달서구 (월배)", "Dalseo-gu (Wolbae)", 35.8170, 128.5300]] },
   { id:"incheon", code:"23", ko:"인천", en:"Incheon", at:[37.46, 126.66] },
   { id:"daejeon", code:"25", ko:"대전", en:"Daejeon", at:[36.35, 127.39] },
   { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25] },

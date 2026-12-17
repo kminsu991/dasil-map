@@ -86,7 +86,7 @@ def hours_of(week):
             w[DAYS.index(d)] = v
     if not w:
         return None
-    spans, lo = {}, {}
+    spans, lo, late = {}, {}, set()
     for d, v in w.items():
         if v == "X":
             continue
@@ -94,7 +94,7 @@ def hours_of(week):
         if not m:
             continue
         a, b = m[1], m[2]
-        if b == "00:00": b = "24:00"
+        if b < a: late.add(b); b = "24:00"   # 자정 넘어 닫는 곳은 24:00으로 적고 안내를 붙임
         spans[d] = (a, b)
         if m[3]: lo[d] = m[3]
     if not spans:
@@ -114,6 +114,9 @@ def hours_of(week):
             gk = f"{g}분" if g < 60 else (f"{g // 60}시간" if g % 60 == 0 else f"{g // 60}시간 {g % 60}분")
             ge = f"{g} minutes" if g < 60 else (f"{g // 60} hour{'s' if g >= 120 else ''}" if g % 60 == 0 else f"{g // 60} h {g % 60} min")
             note = [f"마지막 주문은 닫기 {gk} 전이에요.", f"Last order is {ge} before closing."]
+    if late - {"00:00"}:
+        t = max(late - {"00:00"})
+        note = [(note[0] + " " if note[0] else "") + f"자정 넘어 {t}까지 연다고 나와 있어요.", (note[1] + " " if note[1] else "") + f"Listed as open past midnight until {t}."]
     return list(base), closed, exc, note
 
 # ---------- 한적한 정도, 주차 ----------
