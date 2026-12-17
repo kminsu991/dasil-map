@@ -68,6 +68,9 @@ DIST = {
     "38": districts([f for f in M['features'] if f['properties']['code'][:2] == "38"], 12, 1500, nolabel=("3811",))
            + [["창원", "Changwon", [round((128.64 - 126) * 1e4), round((35.24 - 33) * 1e4)], ""]],
 }
+# 나머지 시·도는 줄인 자료의 시·군·구 경계를 그대로 씀 (코드 앞 두 자리)
+for code in ["21", "22", "23", "25", "26", "29", "31", "32", "33", "34", "35", "37"]:
+    DIST[code] = districts([f for f in M['features'] if f['properties']['code'][:2] == code], 10, 800)
 
 with open(out, 'w', encoding='utf-8') as o:
     o.write("/* 시·도와 구 경계. 통계청(KOSTAT) 2013 센서스용 행정구역경계를 southkorea-maps에서 받아 줄였습니다.\n")

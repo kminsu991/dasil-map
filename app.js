@@ -9,6 +9,9 @@ const PARK = { yes:"주차 가능", near:"주변에 주차", none:"주차 확인
 const DAY = "일월화수목금토";
 const colorOf = h => TEA[h.tea[0]]?.[1] || "#66757a";
 
+/* 지역 자료 파일(data-지역.js)에 들어 있는 영어 글을 합침 */
+for (const m of self.EN_MORE || []) Object.assign(EN.HOUSES, m);
+
 /* ---------- 시·도 ---------- */
 const PROV = Object.fromEntries(PROVS.map(p => [p.id, p]));
 const LIVE = PROVS.filter(p => HOUSES.some(h => h.prov === p.id)); // 찻집이 있는 시·도
