@@ -40,7 +40,11 @@ const PROVS = [
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["울산역 (KTX)", "Ulsan Station (KTX)", 35.5513, 129.1387], ["태화강역", "Taehwagang Station", 35.5389, 129.3536], ["삼산동", "Samsan-dong", 35.5394, 129.3378], ["성남동", "Seongnam-dong", 35.5547, 129.3217], ["언양", "Eonyang", 35.5640, 129.1190]] },
   { id:"sejong", code:"29", ko:"세종", en:"Sejong", at:[36.56, 127.26] },
-  { id:"gyeonggi", code:"31", ko:"경기", en:"Gyeonggi", at:[37.25, 127.3] },
+  { id:"gyeonggi", code:"31", ko:"경기", en:"Gyeonggi", at:[37.45, 127.1], K:.793, checked:"2026년 12월 17일",
+    areas:{ suwon:["수원·동탄", "Suwon · Dongtan"], seongnam:["성남·분당", "Seongnam · Bundang"], yongin:["용인·이천·안성", "Yongin · Icheon · Anseong"], paju:["파주·고양·연천", "Paju · Goyang · Yeoncheon"], northeast:["포천·의정부·남양주", "Pocheon · Uijeongbu · Namyangju"] },
+    today:[["남쪽 (수원·성남·용인)", "South (Suwon, Seongnam, Yongin)", "suwon", "seongnam", "yongin"], ["서북쪽 (파주·고양)", "Northwest (Paju, Goyang)", "paju"], ["동북쪽 (포천·의정부·남양주)", "Northeast (Pocheon, Uijeongbu, Namyangju)", "northeast"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["수원역", "Suwon Station", 37.2660, 127.0001], ["판교역", "Pangyo Station", 37.3948, 127.1112], ["헤이리마을", "Heyri Village", 37.7890, 126.6970], ["의정부역", "Uijeongbu Station", 37.7386, 127.0459], ["이천 시내", "Icheon downtown", 37.2720, 127.4350]] },
   { id:"gangwon", code:"32", ko:"강원", en:"Gangwon", at:[37.75, 128.25] },
   { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.8, 127.75] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.5, 126.85] },
