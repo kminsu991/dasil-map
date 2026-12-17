@@ -1,0 +1,612 @@
+{
+"prov": "daejeon",
+"provKo": "대전",
+"provEn": "Daejeon",
+"checked": "2026년 12월 17일",
+"houses": [
+{
+"id": "hyangok",
+"area": "west",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Hyangok Chatjip",
+"desc": [
+"대전 도안동의 찻집. 경산 대추차와 국산 꿀과 단호박죽으로 만든 단호박 빙수를 내요.",
+"A teahouse in Doan-dong, Daejeon. Gyeongsan jujube tea and pumpkin shaved ice made with Korean honey and pumpkin porridge."
+],
+"menu": [
+[
+"경산대추차 6,800원",
+"Gyeongsan jujube tea ₩6,800"
+],
+[
+"단호박빙수 19,000원",
+"Pumpkin shaved ice ₩19,000"
+]
+],
+"raw": {
+"rid": "o68fAt7us46y",
+"name": "향옥찻집",
+"addr": "대전광역시 서구 원도안로242번길 28",
+"tel": "070-7798-4916",
+"lat": 36.3238965,
+"lng": 127.3463322,
+"week": "일:11:30-21:30(L20:30) 월:X 화:11:30-21:30(L20:30) 수:11:30-21:30(L20:30) 목:11:30-21:30 금:11:30-21:30(L20:30) 토:11:30-21:30(L20:30)",
+"tags": "깔끔한, 차분한, 테이크아웃, 셀프바, 무료주차",
+"mood": "푸짐한 6깔끔한 6지역주민이찾는 4조용한 4이국적/이색적 3"
+}
+},
+{
+"id": "dahyanginbang",
+"area": "west",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dahyang Inbang",
+"desc": [
+"둔산동의 아늑한 전통찻집. 칸막이 자리에서 대추생강차와 대추쌍화차, 뽕잎차를 마셔요.",
+"A cozy traditional teahouse in Dunsan-dong. Jujube ginger, jujube ssanghwa and mulberry leaf tea in partitioned seats."
+],
+"menu": [
+[
+"대추+생강차 8,000원",
+"Jujube and ginger tea ₩8,000"
+],
+[
+"대추+쌍화차 8,000원",
+"Jujube and ssanghwa tea ₩8,000"
+],
+[
+"뽕잎차 7,000원",
+"Mulberry leaf tea ₩7,000"
+]
+],
+"raw": {
+"rid": "GCp0F3Fwf1FS",
+"name": "다향인방",
+"addr": "대전광역시 서구 둔산중로72번길 32",
+"tel": "042-472-6475",
+"lat": 36.3529281,
+"lng": 127.3888347,
+"week": "일:X 월:11:00-21:40 화:11:00-21:40 수:11:00-21:40 목:11:00-21:40 금:11:00-21:40 토:X",
+"tags": "차분한, 아늑한, 칸막이",
+"mood": "가성비좋은 1조용한 1"
+}
+},
+{
+"id": "chauigyejeol",
+"area": "west",
+"tea": [
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Chaui Gyejeol",
+"desc": [
+"갈마동의 조용한 홍차 찻집. 운남 전홍과 금준미 같은 중국 홍차를 내고 예약이 필요해요.",
+"A quiet black tea house in Galma-dong. Chinese black teas like Yunnan Dianhong and Jin Jun Mei. Reservation needed."
+],
+"menu": [
+[
+"운남 전홍 8,000원",
+"Yunnan Dianhong ₩8,000"
+],
+[
+"금준미 10,000원",
+"Jin Jun Mei ₩10,000"
+],
+[
+"스트로베리 홍차 (시즌) 8,000원",
+"Strawberry black tea (seasonal) ₩8,000"
+]
+],
+"raw": {
+"rid": "U6lOOjiDXCBV",
+"name": "차의계절",
+"addr": "대전광역시 서구 계룡로342번길 170",
+"tel": "042-487-1596",
+"lat": 36.3462536,
+"lng": 127.3665548,
+"week": "일:X 월:X 화:X 수:X 목:11:00-18:30 금:11:00-18:30 토:11:00-18:30",
+"tags": "조용한, 예약, 예약필수, 대관",
+"mood": "조용한 4예쁜 3고급스러운 2격식있는 2"
+},
+"book": [
+"예약이 필요하다고 나와 있어요.",
+"Listed as reservation required."
+],
+"hoursNote": [
+"목·금·토요일에만 열어요.",
+"Open Thursday to Saturday only."
+]
+},
+{
+"id": "heenari",
+"area": "west",
+"tea": [
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Heenari",
+"desc": [
+"둔산동의 차분한 티하우스. 계절마다 바뀌는 화과자를 바 자리에서 차와 함께 즐겨요. 노키즈존이에요.",
+"A calm tea house in Dunsan-dong. Seasonal wagashi with tea at the bar. No children."
+],
+"menu": [
+[
+"계절 화과자 4,700원부터",
+"Seasonal wagashi from ₩4,700"
+],
+[
+"차 (가격 확인 필요)",
+"Tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "jyrJZUs62jqM",
+"name": "희나리",
+"addr": "대전광역시 서구 둔산로218번길 15",
+"tel": "0507-1343-9501",
+"lat": 36.3504646,
+"lng": 127.3983029,
+"week": "일:11:30-20:00(L19:00) 월:X 화:X 수:11:30-20:00(L19:00) 목:11:30-20:00 금:11:30-20:00(L19:00) 토:11:30-20:00(L19:00)",
+"tags": "차분한, 조용한분위기, 바자리, 노키즈존",
+"mood": "고급스러운 1조용한 1"
+}
+},
+{
+"id": "sosu",
+"area": "yuseong",
+"tea": [
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Sosu",
+"desc": [
+"어은동의 조용한 티하우스. 잭설차와 하동 녹차, 말차 라떼를 혼자 마시기 좋아요.",
+"A quiet tea house in Eoeun-dong. Jaekseol tea, Hadong green tea and matcha latte, good for going alone."
+],
+"menu": [
+[
+"잭설차 8,000원",
+"Jaekseol tea ₩8,000"
+],
+[
+"하동 녹차 8,000원",
+"Hadong green tea ₩8,000"
+],
+[
+"말차 (라떼) 6,500원",
+"Matcha latte ₩6,500"
+]
+],
+"raw": {
+"rid": "rpzV5yc2xbMi",
+"name": "소수",
+"addr": "대전광역시 유성구 대학로 195-1",
+"tel": "0507-1320-6130",
+"lat": 36.3610997,
+"lng": 127.3549925,
+"week": "일:12:00-22:00(L21:10) 월:X 화:X 수:12:00-22:00(L21:10) 목:12:00-22:00 금:12:00-22:00(L21:10) 토:12:00-22:00(L21:10)",
+"tags": "조용한, 차분한",
+"mood": "조용한 8숨은맛집 4예쁜 3깔끔한 3"
+},
+"solo": [
+"혼자 오는 손님이 많다고 나와 있어요.",
+"Listed as popular with solo visitors."
+]
+},
+{
+"id": "joeuncha",
+"area": "yuseong",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Joeun Cha Masineun Saramdeul",
+"desc": [
+"유성 원신흥동의 찻집. 보이차 밀크티와 전홍 밀크티, 말차 팥빙수를 넓은 탁자에서 즐겨요.",
+"A teahouse in Wonsinheung-dong, Yuseong. Pu-erh milk tea, Dianhong milk tea and matcha red bean shaved ice at wide tables."
+],
+"menu": [
+[
+"보이차 밀크티 6,000원",
+"Pu-erh milk tea ₩6,000"
+],
+[
+"전홍 밀크티 6,000원",
+"Dianhong milk tea ₩6,000"
+],
+[
+"말차팥빙수 1인 13,000원",
+"Matcha red bean shaved ice for one ₩13,000"
+]
+],
+"raw": {
+"rid": "ipSrton3DXOO",
+"name": "조은차마시는사람들",
+"addr": "대전광역시 유성구 원신흥남로42번길 19-22",
+"tel": "0507-1343-5352",
+"lat": 36.3370066,
+"lng": 127.3395462,
+"week": "일:12:00-18:00 월:11:00-18:00 화:11:00-18:00 수:11:00-20:00 목:11:00-20:00 금:11:00-20:00 토:11:00-20:00",
+"tags": "깔끔한, 차분한, 넓은테이블, 다도체험",
+"mood": "깔끔한 4조용한 3고급스러운 2"
+},
+"cls": [
+"다도 체험이 가능한 곳으로 소개돼 있어요.",
+"Listed as a place where you can try a tea ceremony."
+]
+},
+{
+"id": "aramdapda",
+"area": "yuseong",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Aramdapda",
+"desc": [
+"수통골 근처의 찻집. 대추차와 쌍화차를 시키면 다과가 함께 나와요.",
+"A teahouse near Sutonggol. Jujube or ssanghwa tea comes with sweets."
+],
+"menu": [
+[
+"대추차 7,500원",
+"Jujube tea ₩7,500"
+],
+[
+"쌍화차 7,500원",
+"Ssanghwa tea ₩7,500"
+],
+[
+"팥빙수 8,500원",
+"Red bean shaved ice ₩8,500"
+]
+],
+"raw": {
+"rid": "gENkXLTGrGmd",
+"name": "아람답다",
+"addr": "대전광역시 유성구 학하서로 73",
+"tel": "042-825-2862",
+"lat": 36.3440774,
+"lng": 127.2983808,
+"week": "일:11:00-21:00 월:12:00-17:00 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:11:00-21:00",
+"tags": "여유로운, 좌식테이블, 테라스",
+"mood": "예쁜 1깔끔한 1"
+}
+},
+{
+"id": "cecile",
+"area": "yuseong",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Cecile",
+"desc": [
+"유성 덕명동의 전통찻집. 진한 대추차와 쌍화차, 1인분씩 나오는 빙수를 좌식 자리에서 즐겨요.",
+"A traditional teahouse in Deokmyeong-dong, Yuseong. Thick jujube and ssanghwa tea and single-serve shaved ice on floor seats."
+],
+"menu": [
+[
+"대추차 또는 쌍화차 8,000원",
+"Jujube or ssanghwa tea ₩8,000"
+],
+[
+"수제 팥빙수 9,000원",
+"Homemade red bean shaved ice ₩9,000"
+]
+],
+"raw": {
+"rid": "laOafCHeOHyX",
+"name": "세실",
+"addr": "대전광역시 유성구 덕명서로12번길 27-9",
+"tel": "042-825-9941",
+"lat": 36.3600668,
+"lng": 127.3026368,
+"week": "일:12:00-19:00 월:X 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "예쁜, 좌식테이블, 독립된공간",
+"mood": "예쁜 2지역주민이 찾는 2"
+}
+},
+{
+"id": "oldpot",
+"area": "yuseong",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Old Pot",
+"desc": [
+"반석동의 카페. 동의보감 처방에 생강과 갈근을 넣어 끓인 생강쌍화차와 수제 대추차를 내요.",
+"A cafe in Banseok-dong. Ginger ssanghwa tea brewed from a Dongui Bogam recipe with ginger and kudzu root, and homemade jujube tea."
+],
+"menu": [
+[
+"수제 생강쌍화차 7,000원",
+"Homemade ginger ssanghwa tea ₩7,000"
+],
+[
+"수제 대추차 6,000원",
+"Homemade jujube tea ₩6,000"
+]
+],
+"raw": {
+"rid": "zy9RG6xKEZct",
+"name": "올드팟",
+"addr": "대전광역시 유성구 반석로11번길 86",
+"tel": "0507-1333-0362",
+"lat": 36.3894056,
+"lng": 127.3159432,
+"week": "일:08:00-21:00 월:08:00-22:00 화:X 수:08:00-22:00 목:08:00-22:00 금:08:00-22:00 토:08:00-21:30",
+"tags": "서민적인, 시원",
+"mood": "서민적인 3깔끔한 2조용한 2"
+}
+},
+{
+"id": "geugose",
+"area": "yuseong",
+"tea": [
+"hanbang",
+"dark",
+"black"
+],
+"mood": [
+"garden",
+"view"
+],
+"scene": "garden",
+"nameEn": "Cafe Geugose",
+"desc": [
+"유성 갑동의 정원 카페. 쌍화차, 대추차와 중국차, 유럽 홍차를 내요.",
+"A garden cafe in Gap-dong, Yuseong. Ssanghwa and jujube tea, Chinese teas and European black teas."
+],
+"menu": [
+[
+"쌍화차, 대추차 (가격 확인 필요)",
+"Ssanghwa and jujube tea (price to be confirmed)"
+],
+[
+"중국차, 유럽홍차 (가격 확인 필요)",
+"Chinese and European teas (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "C3sTdrWIJxrE",
+"name": "카페 그곳에",
+"addr": "대전광역시 유성구 갑동로63번길 57",
+"tel": "0507-1300-6584",
+"lat": 36.3627643,
+"lng": 127.2958704,
+"week": "일:11:00-19:00 월:X 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "경관/야경이좋은, 예쁜, 테라스, 정원, 무료주차",
+"mood": "경관/야경이좋은 2"
+}
+},
+{
+"id": "dokkitjaru",
+"area": "yuseong",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Dokkitjaru",
+"desc": [
+"신탄진의 한적한 찻집. 정원 옆 좌식 자리에서 수제 쌍화차와 생강대추차, 다식을 즐겨요.",
+"A quiet teahouse in Sintanjin. Homemade ssanghwa and ginger jujube tea with sweets, on floor seats by the garden."
+],
+"menu": [
+[
+"수제 쌍화차 8,000원",
+"Homemade ssanghwa tea ₩8,000"
+],
+[
+"생강 대추차 8,000원",
+"Ginger jujube tea ₩8,000"
+],
+[
+"다식 8,000원",
+"Tea sweets ₩8,000"
+]
+],
+"raw": {
+"rid": "PZlcPUBRRqyW",
+"name": "도낏자루",
+"addr": "대전광역시 대덕구 신탄진로254번길 24",
+"tel": "0507-1353-2266",
+"lat": 36.4025498,
+"lng": 127.4241101,
+"week": "일:12:00-19:00 월:X 화:12:00-19:00 수:12:00-19:00 목:12:00-19:00 금:12:00-19:00 토:12:00-19:00",
+"tags": "한적한, 여유로운, 정원, 좌식",
+"mood": "숨은맛집 1조용한 1"
+}
+},
+{
+"id": "sojeyechan",
+"area": "oldtown",
+"tea": [
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Soje Yechan 1927",
+"desc": [
+"대전역 뒤 소제동의 찻집. 차와 정과, 양갱이 함께 나오는 티 플레이트를 내요.",
+"A teahouse in Soje-dong behind Daejeon Station. A tea plate with candied fruit and yanggaeng."
+],
+"menu": [
+[
+"티 플레이트 (차와 다식) 16,000원",
+"Tea plate (tea and sweets) ₩16,000"
+],
+[
+"블랙 크림티 (가격 확인 필요)",
+"Black cream tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "lnfB8CvUUL6D",
+"name": "소제예찬1927",
+"addr": "대전광역시 동구 수향길 19",
+"tel": "0507-1337-3494",
+"lat": 36.3368016,
+"lng": 127.4367061,
+"week": "일:12:30-18:30(L17:00) 월:X 화:X 수:X 목:X 금:12:00-18:00(L16:30) 토:12:30-18:30(L17:00)",
+"tags": "깔끔한, 감성적인, 테라스, 야외테라스",
+"mood": "깔끔한 2숨은맛집 1"
+},
+"hoursNote": [
+"금·토·일요일에만 열어요.",
+"Open Friday to Sunday only."
+]
+},
+{
+"id": "ato",
+"area": "oldtown",
+"tea": [
+"hanbang"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Ansim Donggukdang Ato",
+"desc": [
+"대전역 근처의 한방 카페. 황제차와 녹용십전대보차, 녹각쌍화차를 고즈넉한 자리에서 마셔요.",
+"An herbal cafe near Daejeon Station. Emperor tea, deer antler tonic tea and antler ssanghwa in a calm space."
+],
+"menu": [
+[
+"황제차 9,000원",
+"Emperor tea ₩9,000"
+],
+[
+"녹용십전대보차 9,000원",
+"Deer antler tonic tea ₩9,000"
+],
+[
+"녹각쌍화차 7,000원",
+"Antler ssanghwa tea ₩7,000"
+]
+],
+"raw": {
+"rid": "gRN7yie6Tb1y",
+"name": "안심동국당 아토",
+"addr": "대전광역시 동구 중앙로203번길 13-1",
+"tel": "0507-1435-4252",
+"lat": 36.3314598,
+"lng": 127.4311861,
+"week": "일:12:00-20:00(L19:20) 월:10:00-21:00(L20:20) 화:10:00-21:00(L20:20) 수:10:00-21:00(L20:20) 목:10:00-21:00 금:10:00-21:00(L20:20) 토:12:00-20:00(L19:20)",
+"tags": "이국적/이색적, 차분한",
+"mood": "숨은맛집 2이국적/이색적 2지역주민이찾는 2"
+}
+},
+{
+"id": "jeongdawon",
+"area": "oldtown",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Jeongdawon",
+"desc": [
+"보문산 공원 길의 전통찻집. 땅콩을 듬뿍 올린, 직접 달인 쌍화차를 내요.",
+"A traditional teahouse on the Bomunsan park road. House-brewed ssanghwa tea topped with plenty of peanuts."
+],
+"menu": [
+[
+"쌍화차 6,000원",
+"Ssanghwa tea ₩6,000"
+]
+],
+"raw": {
+"rid": "k4QAnhrfZndY",
+"name": "정다원전통찻집",
+"addr": "대전광역시 중구 보문산공원로 502-1",
+"tel": "0507-1491-0026",
+"lat": 36.3134246,
+"lng": 127.4224584,
+"week": "일:08:00-22:00 월:08:00-22:00 화:08:00-22:00 수:08:00-22:00 목:08:00-22:00 금:08:00-22:00 토:08:00-22:00",
+"tags": "예쁜, 여유로운",
+"mood": "서민적인 1캐주얼한 1"
+}
+},
+{
+"id": "teaprovence",
+"area": "oldtown",
+"tea": [
+"black"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Tea Provence",
+"desc": [
+"가오동의 유럽풍 티룸. 스콘을 곁들인 홍차와 애프터눈티 세트를 내요.",
+"A European-style tea room in Gao-dong. Black tea with scones and an afternoon tea set."
+],
+"menu": [
+[
+"홍차 (스콘 포함) 9,000원",
+"Black tea with scone ₩9,000"
+],
+[
+"애프터눈티 세트 28,000원",
+"Afternoon tea set ₩28,000"
+]
+],
+"raw": {
+"rid": "4zJ4IfX7yliw",
+"name": "티 프로방스",
+"addr": "대전광역시 동구 은어송로 42-25",
+"tel": "0507-1332-5558",
+"lat": 36.3054096,
+"lng": 127.4556984,
+"week": "일:11:30-20:30(L19:30) 월:X 화:10:30-20:30(L19:30) 수:10:30-20:30(L19:30) 목:10:30-20:30 금:10:30-20:30(L19:30) 토:10:30-20:30(L19:30)",
+"tags": "유럽풍, 예약가능",
+"mood": "숨은맛집 1고급스러운 1"
+}
+}
+]
+}

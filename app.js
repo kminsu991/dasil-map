@@ -184,20 +184,35 @@ const placeName = s => L(s, EN.PLACES[s] || s);
 /* 전국 지도의 시·도 이름과 찻집 수 */
 function drawNation() {
   map.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
-  const u = scale(), taken = [];
-  const hit = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
-  const tags = [...LIVE, ...PROVS.filter(p => !LIVE.includes(p))].map(p => {
-    const x = px(p.at[1]), y = py(p.at[0]), live = LIVE.includes(p), n = HOUSES.filter(h => h.prov === p.id).length;
-    if (live) {
-      const text = `${provName(p.id)} ${n}`, w = (wide(text) * 15 + 34) * u, h = 30 * u, b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
-      taken.push(b);
-      return `<g class="tag" data-p="${p.id}" aria-hidden="true"><rect x="${b[0]}" y="${b[1]}" width="${w}" height="${h}" rx="${h / 2}" fill="#213740"/><g transform="translate(${b[0] + 16 * u} ${y}) scale(${u * .8})">${cupShape("#e0ab35", "#fff", 2.4)}</g><text x="${b[0] + 30 * u}" y="${y + 5 * u}" font-size="${15 * u}" font-weight="600" fill="#fff">${text}</text></g>`;
-    }
+  const u0 = scale(), taken = [];
+  const u = map.clientWidth && map.clientWidth < 520 ? u0 * .8 : u0; // 좁은 화면에서는 이름표를 조금 작게
+  const out = b => b[0] < view.x || b[2] > view.x + view.w || b[1] < view.y || b[3] > view.y + view.h;
+  const hit = b => out(b) || taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+  /* 작은 광역시부터 제자리에 놓고, 큰 도는 겹치지 않는 자리로 비켜 놓음 (옮기면 가는 선으로 이어 줌) */
+  const SMALL = ["seoul", "incheon", "daejeon", "sejong", "daegu", "ulsan", "busan"];
+  const order = [...LIVE].sort((a, b) => (SMALL.includes(b.id) - SMALL.includes(a.id)));
+  const live = order.map(p => {
+    const x = px(p.at[1]), y = py(p.at[0]), n = HOUSES.filter(h => h.prov === p.id).length;
+    const text = `${provName(p.id)} ${n}`, w = (wide(text) * 14 + 32) * u, h = 28 * u;
+    const steps = [];
+    for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) steps.push([i * h * .5, j * h * .5]);
+    steps.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    let b;
+    for (const [dx, dy] of steps) { b = [x + dx - w / 2, y + dy - h / 2, x + dx + w / 2, y + dy + h / 2]; if (!hit(b)) break; }
+    taken.push(b);
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, moved = Math.hypot(cx - x, cy - y) > 1;
+    return `<g class="tag" data-p="${p.id}" aria-hidden="true">${moved ? `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="#213740" stroke-width="${2 * u}"/><circle cx="${x}" cy="${y}" r="${3.5 * u}" fill="#213740"/>` : ""}<rect x="${b[0]}" y="${b[1]}" width="${w}" height="${h}" rx="${h / 2}" fill="#213740"/><g transform="translate(${b[0] + 15 * u} ${cy}) scale(${u * .75})">${cupShape("#e0ab35", "#fff", 2.4)}</g><text x="${b[0] + 28 * u}" y="${cy + 5 * u}" font-size="${14 * u}" font-weight="600" fill="#fff">${text}</text></g>`;
+  });
+  /* 선이 다른 이름표 위로 지나가지 않게 이름표를 선 뒤에 한 번 더 그림 */
+  const lines = live.map(t => (t.match(/<line[^>]*\/><circle[^>]*\/>/) || [""])[0]).join(""), boxes = live.map(t => t.replace(/<line[^>]*\/><circle[^>]*\/>/, ""));
+  const rest = PROVS.filter(p => !LIVE.includes(p)).map(p => {
+    const x = px(p.at[1]), y = py(p.at[0]);
     const w = wide(provName(p.id)) * 13 * u, b = [x - w / 2, y - 12 * u, x + w / 2, y + 4 * u];
     if (hit(b)) return "";
     taken.push(b);
     return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${13 * u}" fill="#c9d6d3" pointer-events="none">${provName(p.id)}</text>`;
-  }).join("");
+  });
+  const tags = `<g pointer-events="none">${lines}</g>` + boxes.join("") + rest.join("");
   $("names").innerHTML = ""; $("pins").innerHTML = tags; pins = [];
   map.querySelectorAll(".prov.live").forEach(g => g.setAttribute("aria-label", L(`${provName(g.dataset.p)} 찻집 ${HOUSES.filter(h => h.prov === g.dataset.p).length}곳 보기`, `See ${provName(g.dataset.p)} teahouses`)));
 }
@@ -688,6 +703,7 @@ new IntersectionObserver(([e]) => $("toMap").classList.toggle("show", !e.isInter
 function setIntro() {
   const n = HOUSES.filter(inView).length, names = LIVE.map(p => provName(p.id));
   $("lead").textContent = cur ? L(`${provName(cur)} 곳곳의 찻집 ${n}곳을 모았습니다.`, `${n} teahouses across ${provName(cur)}.`)
+    : LIVE.length === PROVS.length ? L(`전국 ${PROVS.length}개 시·도의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses across all ${PROVS.length} regions of Korea. Pick a region on the map.`)
     : L(`지금은 ${names.join(", ")}의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses in ${names.join(" and ")} so far. Pick a region on the map.`);
   $("back").hidden = !cur;
   $("checked").textContent = (cur ? [PROV[cur]] : LIVE).map(p => (cur ? "" : provName(p.id) + " ") + checkedOf(p.id)).join(", ");

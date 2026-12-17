@@ -1,0 +1,197 @@
+{
+"prov": "sejong",
+"provKo": "세종",
+"provEn": "Sejong",
+"checked": "2026년 12월 17일",
+"houses": [
+{
+"id": "yangwadang",
+"area": "city",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Yangwadang Sejong",
+"desc": [
+"세종 신도심의 양갱 찻집. 쌍화차와 겨우살이차에 양갱을 곁들여요.",
+"A yanggaeng tea shop in central Sejong. Ssanghwa and mistletoe tea with yanggaeng."
+],
+"menu": [
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+],
+[
+"겨우살이차 (가격 확인 필요)",
+"Mistletoe tea (price to be confirmed)"
+],
+[
+"양갱 12개 세트 39,400원",
+"Yanggaeng set of 12 ₩39,400"
+]
+],
+"raw": {
+"rid": "m28gtOuuZpIM",
+"name": "양와당 세종점",
+"addr": "세종특별자치시 한누리대로 2150",
+"tel": "0507-1310-5382",
+"lat": 36.4783702,
+"lng": 127.2874081,
+"week": "일:12:00-19:00 월:10:00-21:00 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:12:00-19:00",
+"tags": "고급스러운, 차분한, 테이크아웃",
+"mood": "고급스러운 1"
+}
+},
+{
+"id": "samwol",
+"area": "city",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Samwol Gonggan",
+"desc": [
+"세종 신도심의 좌식 찻집. 대추로만 푹 달인 대추차와 찹쌀 간식을 내요.",
+"A floor-seat teahouse in central Sejong. Jujube tea simmered only from jujubes, with glutinous rice snacks."
+],
+"menu": [
+[
+"대추차 8,000원",
+"Jujube tea ₩8,000"
+],
+[
+"밤팥도리 3,000원",
+"Chestnut red bean pie ₩3,000"
+]
+],
+"raw": {
+"rid": "MndQ77opfAWB",
+"name": "삼월공간",
+"addr": "세종특별자치시 한누리대로 1978",
+"tel": "0507-1393-1883",
+"lat": 36.487881,
+"lng": 127.3015764,
+"week": "일:12:00-18:00 월:09:00-17:00 화:09:00-17:00 수:09:00-17:00 목:09:00-17:00 금:09:00-17:00 토:X",
+"tags": "좌식",
+"mood": ""
+}
+},
+{
+"id": "liveinnature",
+"area": "outer",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Live in Nature",
+"desc": [
+"세종 장군면 숲속의 정원 카페. 보은 대추를 8시간 넘게 달인 대추차와 쌍화차를 내요.",
+"A garden cafe in the woods of Janggun-myeon, Sejong. Jujube tea simmered over 8 hours from Boeun jujubes, and ssanghwa tea."
+],
+"menu": [
+[
+"리브대추차 9,000원",
+"Live jujube tea ₩9,000"
+],
+[
+"리브쌍화차 9,000원",
+"Live ssanghwa tea ₩9,000"
+]
+],
+"raw": {
+"rid": "m3gqm7Vtu0UF",
+"name": "리브인네이처",
+"addr": "세종특별자치시 장군면 밤실길 181-245",
+"tel": "0507-1470-1487",
+"lat": 36.5219113,
+"lng": 127.2086663,
+"week": "일:10:00-19:00(L18:30) 월:X 화:11:00-18:00(L17:30) 수:11:00-18:00(L17:30) 목:11:00-18:00 금:11:00-18:00(L17:30) 토:10:00-19:00(L18:30)",
+"tags": "힐링카페, 여유로운, 테이크아웃, 정원",
+"mood": ""
+}
+},
+{
+"id": "sonbit",
+"area": "outer",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Cafe Sonbit",
+"desc": [
+"세종 금남면의 한적한 정원 카페. 첨가물 없이 대추만 삶아 거른 대추차와 대추 아포가토를 내요.",
+"A quiet garden cafe in Geumnam-myeon, Sejong. Additive-free strained jujube tea and jujube affogato."
+],
+"menu": [
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"대추 아포가토 7,000원",
+"Jujube affogato ₩7,000"
+]
+],
+"raw": {
+"rid": "L5K0kJGmQ70s",
+"name": "카페 손빚",
+"addr": "세종특별자치시 금남면 닭재길 15",
+"tel": "044-867-3512",
+"lat": 36.4626115,
+"lng": 127.3478455,
+"week": "일:X 월:X 화:11:00-18:00 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-18:00",
+"tags": "한적한, 조용한, 테라스, 정원",
+"mood": ""
+}
+},
+{
+"id": "hongchamaru",
+"area": "outer",
+"tea": [
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Hongcha Maru",
+"desc": [
+"세종 금남면의 홍차 찻집. 좌식 자리에서 홍차를 마시고, 예약이 필요해요.",
+"A black tea house in Geumnam-myeon, Sejong. Black tea on floor seats. Reservation needed."
+],
+"menu": [
+[
+"홍차 (가격 확인 필요)",
+"Black tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "1GQW2JjHYgtQ",
+"name": "홍차마루",
+"addr": "세종특별자치시 금남면 원봉2길 2",
+"tel": "044-867-3405",
+"lat": 36.4403074,
+"lng": 127.2438383,
+"week": "일:X 월:X 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "예쁜, 분위기좋은, 좌식테이블, 예약필수",
+"mood": ""
+},
+"book": [
+"예약이 필요하다고 나와 있어요.",
+"Listed as reservation required."
+]
+}
+]
+}

@@ -37,13 +37,21 @@ const PROVS = [
     today:[["강화도", "Ganghwado", "ganghwa"], ["영종도 (공항 근처)", "Yeongjongdo (near the airport)", "yeongjong"], ["시내 (개항장·송도·부평·청라)", "City (old port, Songdo, Bupyeong, Cheongna)", "oldtown", "songdo", "bupyeong"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["인천역 (차이나타운)", "Incheon Station (Chinatown)", 37.4764, 126.6168], ["인천공항", "Incheon Airport", 37.4602, 126.4407], ["송도 센트럴파크", "Songdo Central Park", 37.3925, 126.6390], ["부평역", "Bupyeong Station", 37.4895, 126.7245], ["강화 버스터미널", "Ganghwa Bus Terminal", 37.7470, 126.4870]] },
-  { id:"daejeon", code:"25", ko:"대전", en:"Daejeon", at:[36.35, 127.39] },
+  { id:"daejeon", code:"25", ko:"대전", en:"Daejeon", at:[36.35, 127.39], K:.805, checked:"2026년 12월 17일",
+    areas:{ west:["서구 (둔산·도안·갈마)", "Seo-gu (Dunsan, Doan, Galma)"], yuseong:["유성·대덕", "Yuseong · Daedeok"], oldtown:["원도심·동구 (대전역·소제동·보문산)", "Old downtown · Dong-gu (Daejeon Station, Soje-dong, Bomunsan)"] },
+    today:[["대전역 근처 원도심", "Old downtown near Daejeon Station", "oldtown"], ["둔산·도안", "Dunsan, Doan", "west"], ["유성 (대학가·수통골)", "Yuseong (university area, Sutonggol)", "yuseong"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["대전역", "Daejeon Station", 36.3323, 127.4342], ["서대전역", "Seodaejeon Station", 36.3223, 127.4038], ["둔산동 (시청)", "Dunsan-dong (City Hall)", 36.3504, 127.3845], ["유성온천역", "Yuseong Spa Station", 36.3538, 127.3418]] },
   { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25], K:.814, checked:"2026년 12월 17일",
     areas:{ taehwa:["태화강 국가정원", "Taehwagang National Garden"], city:["중구·남구 시내", "Jung-gu · Nam-gu"], north:["북구", "Buk-gu"], ulju:["울주·언양", "Ulju · Eonyang"] },
     today:[["태화강 국가정원", "Taehwagang National Garden", "taehwa"], ["시내 (중구·남구·북구)", "City (Jung-gu, Nam-gu, Buk-gu)", "city", "north"], ["서쪽 (울주·언양)", "West (Ulju, Eonyang)", "ulju"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["울산역 (KTX)", "Ulsan Station (KTX)", 35.5513, 129.1387], ["태화강역", "Taehwagang Station", 35.5389, 129.3536], ["삼산동", "Samsan-dong", 35.5394, 129.3378], ["성남동", "Seongnam-dong", 35.5547, 129.3217], ["언양", "Eonyang", 35.5640, 129.1190]] },
-  { id:"sejong", code:"29", ko:"세종", en:"Sejong", at:[36.56, 127.26] },
+  { id:"sejong", code:"29", ko:"세종", en:"Sejong", at:[36.56, 127.26], K:.805, checked:"2026년 12월 17일",
+    areas:{ city:["세종 신도심", "Central Sejong"], outer:["장군·금남 (외곽)", "Janggun · Geumnam (outskirts)"] },
+    today:[["신도심", "Central Sejong", "city"], ["외곽 (장군면·금남면)", "Outskirts (Janggun, Geumnam)", "outer"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["세종시청", "Sejong City Hall", 36.4800, 127.2890], ["세종 고속시외버스터미널", "Sejong Express Bus Terminal", 36.4920, 127.2580], ["조치원역", "Jochiwon Station", 36.6010, 127.2960]] },
   { id:"gyeonggi", code:"31", ko:"경기", en:"Gyeonggi", at:[37.45, 127.1], K:.793, checked:"2026년 12월 17일",
     areas:{ suwon:["수원·동탄", "Suwon · Dongtan"], seongnam:["성남·분당", "Seongnam · Bundang"], yongin:["용인·이천·안성", "Yongin · Icheon · Anseong"], paju:["파주·고양·연천", "Paju · Goyang · Yeoncheon"], northeast:["포천·의정부·남양주", "Pocheon · Uijeongbu · Namyangju"] },
     today:[["남쪽 (수원·성남·용인)", "South (Suwon, Seongnam, Yongin)", "suwon", "seongnam", "yongin"], ["서북쪽 (파주·고양)", "Northwest (Paju, Goyang)", "paju"], ["동북쪽 (포천·의정부·남양주)", "Northeast (Pocheon, Uijeongbu, Namyangju)", "northeast"]],
