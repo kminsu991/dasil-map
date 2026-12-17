@@ -49,6 +49,9 @@ for f in P['features']:
     rs = rings_of(f['geometry'], 25, 2500)
     shape[f['properties']['code']] = enc(rs)
 M = json.load(open(src + '/skorea_municipalities_geo_simple.json'))
+# 원본 자료의 영어 이름이 틀린 곳 (철원군이 Gongju-si로 들어가 있음)
+EN_FIX = {"철원군": "Cheorwon-gun"}
+
 def districts(feats, eps, minarea, nolabel=()):
     res = []
     for f in sorted(feats, key=lambda f: f['properties']['code']):
@@ -56,7 +59,7 @@ def districts(feats, eps, minarea, nolabel=()):
         if not rs: continue
         big = max(rs, key=lambda r: r[1])[0]
         quiet = f['properties']['code'].startswith(tuple(nolabel)) if nolabel else False  # 이름을 쓰지 않는 구 (광주의 구는 '광주' 하나로)
-        res.append(["" if quiet else f['properties']['name'], "" if quiet else f['properties']['name_eng'], centroid(big), enc(rs)])
+        res.append(["" if quiet else f['properties']['name'], "" if quiet else EN_FIX.get(f['properties']['name'], f['properties']['name_eng']), centroid(big), enc(rs)])
     return res
 # 시·도마다 구·군 경계. 서울은 자세한 자료, 나머지는 줄인 자료
 DIST = {

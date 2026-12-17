@@ -242,7 +242,7 @@ function drawPins() {
     : (() => { // 구가 있는 시(전주시덕진구 등)는 시 이름 하나만
       const seen = new Set();
       return (DISTRICTS[PROV[cur].code] || []).filter(d => d[0]).map(d => {
-        const ko = d[0].replace(/^(.+?시).+구$/, "$1"), en = d[1].replace(/[- ]?(si|gun|gu)\b.*$/i, "");
+        const ko = d[0].replace(/^(.+?시).+구$/, "$1"), en = /[- ]/.test(d[1]) ? d[1].replace(/[- ](si|gun|gu)\b.*$/i, "") : d[1].replace(/^([A-Z][a-z]+?)(si|gun)([a-z]*gu)?$/, "$1");
         if (seen.has(ko)) return ""; seen.add(ko);
         return place(L(ko, en), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true);
       }).join("");

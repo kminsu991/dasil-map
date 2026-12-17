@@ -49,7 +49,11 @@ const PROVS = [
     today:[["남쪽 (수원·성남·용인)", "South (Suwon, Seongnam, Yongin)", "suwon", "seongnam", "yongin"], ["서북쪽 (파주·고양)", "Northwest (Paju, Goyang)", "paju"], ["동북쪽 (포천·의정부·남양주)", "Northeast (Pocheon, Uijeongbu, Namyangju)", "northeast"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["수원역", "Suwon Station", 37.2660, 127.0001], ["판교역", "Pangyo Station", 37.3948, 127.1112], ["헤이리마을", "Heyri Village", 37.7890, 126.6970], ["의정부역", "Uijeongbu Station", 37.7386, 127.0459], ["이천 시내", "Icheon downtown", 37.2720, 127.4350]] },
-  { id:"gangwon", code:"32", ko:"강원", en:"Gangwon", at:[37.75, 128.25] },
+  { id:"gangwon", code:"32", ko:"강원", en:"Gangwon", at:[37.75, 128.3], K:.79, checked:"2026년 12월 17일",
+    areas:{ gangneung:["강릉·동해", "Gangneung · Donghae"], sokcho:["속초·양양", "Sokcho · Yangyang"], odae:["평창 오대산·영월", "Odaesan, Pyeongchang · Yeongwol"], chuncheon:["춘천", "Chuncheon"], wonju:["원주", "Wonju"] },
+    today:[["동해안 (강릉·속초·양양·동해)", "East coast (Gangneung, Sokcho, Yangyang, Donghae)", "gangneung", "sokcho"], ["산 (오대산·영월)", "Mountains (Odaesan, Yeongwol)", "odae"], ["서쪽 (춘천·원주)", "West (Chuncheon, Wonju)", "chuncheon", "wonju"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["강릉역", "Gangneung Station", 37.7640, 128.8996], ["속초 시외버스터미널", "Sokcho Intercity Bus Terminal", 38.2050, 128.5900], ["진부역 (오대산)", "Jinbu Station (Odaesan)", 37.6450, 128.5590], ["춘천역", "Chuncheon Station", 37.8848, 127.7167], ["원주역", "Wonju Station", 37.3180, 127.9200]] },
   { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.8, 127.75] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.5, 126.85] },
   { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1], K:.81, checked:"2026년 12월 17일",
