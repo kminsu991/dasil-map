@@ -63,7 +63,7 @@ def roman_addr(addr, prov_ko, prov_en):
     """'부산 해운대구 달맞이길 30, 2층' → '2F, 30 Dalmaji-gil, Haeundae-gu, Busan'"""
     main, _, extra = addr.partition(",")
     parts = main.split()
-    if parts and parts[0] in (prov_ko, "전남광주", "경남", "경북", "전북", "충남", "충북", "강원", "경기", "서울", "부산", "대구", "인천", "대전", "울산", "세종", "제주"):
+    if parts and re.sub(r"(특별자치도|특별자치시|특별시|광역시|도)$", "", parts[0]) in (prov_ko, "전남광주", "경남", "경북", "전북", "충남", "충북", "강원", "경기", "서울", "부산", "대구", "인천", "대전", "울산", "세종", "제주", "전라남", "경상남", "경상북", "전북특별자치", "충청남", "충청북", "강원특별자치"):
         parts = parts[1:]
     num = parts.pop() if parts and re.fullmatch(r"[\d-]+", parts[-1]) else ""
     road = roman_part(parts.pop()) if parts else ""

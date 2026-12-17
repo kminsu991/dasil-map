@@ -32,7 +32,11 @@ const PROVS = [
     today:[["시내 (중구·동성로)", "Downtown (Jung-gu, Dongseong-ro)", "downtown"], ["동쪽 (수성구·동대구)", "East (Suseong-gu, Dongdaegu)", "suseong"], ["서쪽 (달서·남구)", "West (Dalseo, Nam-gu)", "west"], ["산 가까이 (팔공산·가창)", "Near the mountains (Palgongsan, Gachang)", "outskirts"]],
     /* 출발지 좌표는 역 근처의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["동대구역", "Dongdaegu Station", 35.8794, 128.6286], ["대구역·동성로", "Daegu Station, Dongseong-ro", 35.8757, 128.5962], ["반월당", "Banwoldang", 35.8579, 128.5933], ["수성못", "Suseongmot", 35.8285, 128.6175], ["달서구 (월배)", "Dalseo-gu (Wolbae)", 35.8170, 128.5300]] },
-  { id:"incheon", code:"23", ko:"인천", en:"Incheon", at:[37.46, 126.66] },
+  { id:"incheon", code:"23", ko:"인천", en:"Incheon", at:[37.55, 126.55], K:.793, box:[126.25, 37.33, 126.8, 37.8], checked:"2026년 12월 17일",
+    areas:{ ganghwa:["강화도·교동도", "Ganghwado · Gyodongdo"], yeongjong:["영종도", "Yeongjongdo"], oldtown:["개항장·신포·차이나타운", "Old port · Sinpo · Chinatown"], songdo:["송도", "Songdo"], bupyeong:["부평·청라", "Bupyeong · Cheongna"] },
+    today:[["강화도", "Ganghwado", "ganghwa"], ["영종도 (공항 근처)", "Yeongjongdo (near the airport)", "yeongjong"], ["시내 (개항장·송도·부평·청라)", "City (old port, Songdo, Bupyeong, Cheongna)", "oldtown", "songdo", "bupyeong"]],
+    /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
+    starts:[["인천역 (차이나타운)", "Incheon Station (Chinatown)", 37.4764, 126.6168], ["인천공항", "Incheon Airport", 37.4602, 126.4407], ["송도 센트럴파크", "Songdo Central Park", 37.3925, 126.6390], ["부평역", "Bupyeong Station", 37.4895, 126.7245], ["강화 버스터미널", "Ganghwa Bus Terminal", 37.7470, 126.4870]] },
   { id:"daejeon", code:"25", ko:"대전", en:"Daejeon", at:[36.35, 127.39] },
   { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25], K:.814, checked:"2026년 12월 17일",
     areas:{ taehwa:["태화강 국가정원", "Taehwagang National Garden"], city:["중구·남구 시내", "Jung-gu · Nam-gu"], north:["북구", "Buk-gu"], ulju:["울주·언양", "Ulju · Eonyang"] },

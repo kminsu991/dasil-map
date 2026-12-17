@@ -117,7 +117,9 @@ function frameOf(id, k) {
   /* 멀리 떨어진 작은 섬(울릉도 등)은 빼고 큰 땅에 맞춤 */
   const rings = (id ? SHAPE[PROV[id].code] : Object.values(SHAPE).join("|")).split("|").map(r => r.split(" ").map(p => p.split(",").map(Number)));
   const area = r => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-  const big = Math.max(...rings.map(area)), pts = rings.filter(r => !id || area(r) > big * .02).flat();
+  /* box: [서쪽 경도, 남쪽 위도, 동쪽 경도, 북쪽 위도] 가 있으면 그 안의 땅만 맞춤 (인천의 먼 섬들) */
+  const b = id && PROV[id].box, inBox = r => !b || r.some(([x, y]) => x >= (b[0] - 126) * 1e4 && x <= (b[2] - 126) * 1e4 && y >= (b[1] - 33) * 1e4 && y <= (b[3] - 33) * 1e4);
+  const big = Math.max(...rings.map(area)), pts = rings.filter(r => !id || (area(r) > big * .02 && inBox(r))).flat();
   const xs = pts.map(p => p[0] * k), ys = pts.map(p => 6000 - p[1]);
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const pad = id ? .08 : .03, w0 = (x1 - x0) * (1 + pad * 2), h0 = (y1 - y0) * (1 + pad * 2), ratio = id ? 1.45 : .9;
