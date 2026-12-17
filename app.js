@@ -395,8 +395,14 @@ const TODAY = [
   ["어떤 풍경을 보고 싶나요?", 4, [["차밭", hasMood("field")], ["바다", h => h.sea], ["정원", hasMood("garden")], ["한옥·옛집", hasMood("hanok")], ["아늑한 실내", hasMood("neat")], ["어디든 좋아요"]]],
   ["어떤 차를 좋아하나요?", 4, [["녹차·말차", hasTea("green")], ["홍차·밀크티", hasTea("black")], ["보이차·우롱차", hasTea("dark")], ["꽃차·블렌딩", hasTea("herb")], ["쌍화차·대추차", hasTea("hanbang")], ["아무 차나 좋아요"]]],
   ["어느 쪽으로 가나요?", 6, [["제주시내", inArea("city")], ["서쪽 (애월·한림·안덕)", inArea("west", "andeok")], ["동쪽 (조천·성산)", inArea("jocheon", "east")], ["남쪽 (서귀포·남원)", inArea("seogwipo", "namwon")], ["상관없어요"]]],
-  ["어떤 시간을 보내고 싶나요?", 3, [["조용히 쉬기", h => h.quiet === "quiet"], ["차 배우고 체험하기", h => h.cls], ["예약 없이 편하게 들르기", h => !h.book]]]
+  ["어떤 시간을 보내고 싶나요?", 3, [["조용히 쉬기", h => h.quiet === "quiet"], ["차 배우고 체험하기", h => h.cls], ["예약 없이 편하게 들르기", h => !h.book]]],
+  ["어디서 출발하나요?", 0, [["제주시내·공항", null, 33.5, 126.515], ["애월·한림", null, 33.43, 126.3], ["대정·안덕", null, 33.24, 126.3], ["서귀포·중문", null, 33.253, 126.5], ["남원", null, 33.285, 126.71], ["성산·표선", null, 33.39, 126.865], ["조천·구좌", null, 33.525, 126.745], ["아직 몰라요"]]]
 ];
+/* 출발하는 동네의 가운데에서 찻집까지 직선으로 잰 거리(km). 출발지를 모르면 0 */
+const START = 5, kmFrom = h => {
+  const [, , lat, lng] = TODAY[START][2][answers[START]] || []; if (!lat) return 0;
+  return Math.max(1, Math.round(Math.hypot((h.lat - lat) * 111, (h.lng - lng) * 111 * K)));
+};
 const todayText = (i, n) => n === undefined ? L(TODAY[i][0], EN.TODAY[i][0]) : L(TODAY[i][2][n][0], EN.TODAY[i][1][n]);
 let answers = [], advised = false;
 
@@ -415,11 +421,18 @@ function openPlaces() {
 const luck = (id, date) => { let n = 7; for (const c of date + id) n = (n * 31 + c.charCodeAt(0)) % 9973; return n / 9974; };
 function advise() {
   const from = openPlaces(), test = i => TODAY[i][2][answers[i]][1];
-  const hit = (h, i) => !!test(i)?.(h);
-  const score = h => TODAY.reduce((a, q, i) => a + (hit(h, i) ? q[1] : 0), 0) - (h.book ? 1 : 0) + luck(h.id, from.date);
-  const best = from.list.map(h => [score(h), h]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  const hit = (h, i) => !!test(i)?.(h), wish = [1, 2, 3].filter(test); // 풍경, 차, 지역 가운데 정해서 고른 것
+  if (answers[4] === 2) from.list = from.list.filter(h => !h.book); // 예약 없이 간다면 예약제는 빼기
+  const score = h => TODAY.reduce((a, q, i) => a + (hit(h, i) ? q[1] : 0), 0) - (h.book ? 1 : 0) - kmFrom(h) * .12 + luck(h.id, from.date);
+  const best = from.list.map(h => [score(h), h]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])
+    .filter((h, i) => !i || !wish.length || (!test(3) || hit(h, 3)) && (hit(h, 1) || hit(h, 2) || !test(1) && !test(2))); // 안 맞는 곳으로 세 곳을 채우지 않기
   const why = h => [1, 2, 3, 4].filter(i => hit(h, i)).map(i => i === 3 ? REGION[h.region] : todayText(i, answers[i])).concat(answers[0] === 0 && h.solo ? L("혼자 가기 좋음", "Good for going alone") : []).join(", ");
-  return { ...from, best, why, exact: [1, 2, 3].every(i => !test(i) || hit(best[0], i)) };
+  const lack = (list, byAI) => { // 고른 것 가운데 어느 추천에도 없는 것
+    const no = wish.filter(i => !list.some(h => hit(h, i))).map(i => todayText(i, answers[i]));
+    return no.length ? L(`고르신 것 가운데 찾지 못한 것: ${no.join(", ")}`, `Not found in these picks: ${no.join(", ")}`)
+      : byAI || list.some(h => wish.every(i => hit(h, i))) ? "" : L("풍경, 차, 지역이 한 번에 다 맞는 곳은 없어서 가까운 곳으로 골랐어요.", "No open teahouse matches your view, tea and area all together, so these are the closest.");
+  };
+  return { ...from, best, why, lack };
 }
 /* 추천한 세 곳의 위치. 번호는 목록의 번호와 같음 */
 let mini = [];
@@ -451,34 +464,76 @@ $("tMap").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === 
 /* 친구가 보낸 링크에는 찻집 세 곳이 들어 있음. 예) #today-yawon-heul-tp */
 const sentPicks = () => location.hash.split("-").slice(1, 4).map(id => HOUSES.find(h => h.id === id)).filter(Boolean);
 
+/* AI 추천 (시험 중). 내 컴퓨터의 테스트 서버로 열 때만 켜지고, 공개된 웹에서는 위의 점수 방식 그대로입니다.
+   보내는 것: 고른 답, 더 바라는 점, 지금 갈 수 있는 찻집 id. 받는 것: { message, picks: [{ id, reason }] } */
+const AI = location.origin === "http://localhost:8123" && "/api/";
+let ai = null, aiNote = "", aiTurn = 0; // ai : null 안 씀 / "wait" 기다리는 중 / "fail" 실패 / { message, best, reason } 받음
+async function askAI() {
+  const turn = ++aiTurn, from = advise(), started = Date.now(), sleep = t => new Promise(r => setTimeout(r, t)); ai = "wait";
+  let got = "fail";
+  try {
+    const res = await fetch(AI + "recommend", { method: "POST", body: JSON.stringify({
+      lang, date: from.date, time: from.late ? "tomorrow" : Math.floor(now().min / 60) + ":" + String(now().min % 60).padStart(2, "0"),
+      answers: TODAY.map((q, i) => [q[0], q[2][answers[i]][0]]), note: aiNote.trim(), open: from.list.map(h => h.id), km: kmFrom(from.list[0]) ? Object.fromEntries(from.list.map(h => [h.id, kmFrom(h)])) : null }) });
+    if (!res.ok) throw 0;
+    const { id } = await res.json();
+    while (turn === aiTurn && Date.now() - started < 60000) {
+      await sleep(700);
+      const r = await fetch(AI + "result/" + id); if (r.status === 202) continue; if (!r.ok) throw 0;
+      const a = await r.json(), picks = a.picks.filter((p, i, all) => from.list.some(h => h.id === p.id) && all.findIndex(x => x.id === p.id) === i).slice(0, 3);
+      if (picks.length) got = { message: String(a.message || ""), best: picks.map(p => HOUSES.find(h => h.id === p.id)), reason: Object.fromEntries(picks.map(p => [p.id, String(p.reason || "")]).filter(([id, t]) => backed(HOUSES.find(h => h.id === id), t))) };
+      break;
+    }
+  } catch {}
+  if (turn !== aiTurn) return; // 그사이 그만두었음
+  ai = got; showToday(location.hash === "#today");
+}
+/* 추천 카드와 그 아래의 전화 단추, 거리 */
+const pick = (h, s, why, i, km = 0) => `<div class="pick-row">${card(h, s, why, !i, i + 1)}<div class="reach">${h.tel ? `<a class="btn" href="tel:${h.tel}" aria-label="${h.name} ${L("전화", "phone")} ${h.tel}">${L("전화", "Call")} ${h.tel}</a>` : `<span>${L("확인된 전화번호가 없어요", "No confirmed phone number")}</span>`}${km ? `<span>${L(`직선거리 약 ${km}km`, `About ${km} km in a straight line`)}</span>` : ""}</div></div>`;
+/* AI가 쓴 글의 숫자(가격, 시간, 전화번호)가 찻집 자료에 있는지 보기 */
+const backed = (h, text) => { const facts = JSON.stringify(h) + " " + kmFrom(h) + "km"; return (text.match(/\d[\d,.:-]*\d/g) || []).every(n => facts.includes(n)); };
 function showToday(focus) {
   const { date, late } = openPlaces();
   $("tDate").textContent = new Date(date).toLocaleDateString(L("ko-KR", "en-GB"), { timeZone: "UTC", month: "long", day: "numeric", weekday: "long" });
   $("tTitle").textContent = late ? L("내일의 찻집 추천", "Teahouse picks for tomorrow") : L("오늘의 찻집 추천", "Today's teahouse picks");
   $("tSay").textContent = late ? L("오늘은 들를 시간이 남은 찻집이 거의 없어요. 내일 여는 곳에서 골라 드려요.", "Few teahouses are open late enough to visit now, so we pick from those open tomorrow.")
-    : L("질문 다섯 개에 답하면 오늘 문 여는 찻집 가운데 세 곳을 골라 드려요.", "Answer five questions and we pick three teahouses open today.");
+    : L("질문 여섯 개에 답하면 오늘 문 여는 찻집 가운데 잘 맞는 곳을 세 곳까지 골라 드려요.", "Answer six questions and we pick up to three teahouses open today.");
   const sent = sentPicks();
   $("tMap").hidden = !advised && !sent.length;
   if (sent.length) {
     $("tTitle").textContent = L("친구가 보낸 찻집 추천", "Teahouse picks from a friend");
     $("tSay").textContent = L("영업 여부는 지금 기준으로 보여 드려요.", "Opening status is shown as of now.");
-    $("tBody").innerHTML = `<h2 tabindex="-1" id="tHead">${L("여기 같이 가 볼까요", "Shall we go together?")}</h2><div class="picks">${sent.map((h, i) => card(h, status(h), "", !i, i + 1)).join("")}</div><div class="go"><a class="btn main" href="#today">${L("나도 추천 받기", "Get my own picks")}</a></div>`;
+    $("tBody").innerHTML = `<h2 tabindex="-1" id="tHead">${L("여기 같이 가 볼까요", "Shall we go together?")}</h2><div class="picks">${sent.map((h, i) => pick(h, status(h), "", i)).join("")}</div><div class="go"><a class="btn main" href="#today">${L("나도 추천 받기", "Get my own picks")}</a></div>`;
     mini = sent; drawMini();
+  } else if (advised && ai === "wait") {
+    $("tMap").hidden = true;
+    const tea = TEA[["green", "black", "dark", "herb", "hanbang"][answers[2]] || "green"][1];
+    $("tBody").innerHTML = `<div class="brew" aria-hidden="true"><svg viewBox="40 0 320 336"><defs><clipPath id="brewBowl"><path d="M72 120H328C326 220 272 276 200 276S74 220 72 120Z"/></clipPath></defs><ellipse cx="200" cy="318" rx="150" ry="14" fill="#22282a1f"/>
+        <g class="mist" fill="none" stroke="#8d9894" stroke-width="5" stroke-linecap="round"><path d="M170 92c-16-20 14-30 0-54"/><path d="M214 96c-16-24 16-36 0-66"/></g>
+        <path d="M60 112H340C338 228 280 288 200 288S62 228 60 112Z" fill="#fff" stroke="#c3cac0" stroke-width="3"/><g clip-path="url(#brewBowl)"><g class="fill"><path d="M-80 0Q-45-9-10 0T60 0T130 0T200 0T270 0T340 0T410 0V180H-80Z" fill="${tea}"/></g></g><path d="M152 286h96l8 26H144Z" fill="#d5d9cd"/></svg></div>
+      <h2 tabindex="-1" id="tHead">${L("AI가 찻집을 고르고 있어요", "AI is choosing teahouses")}</h2><p class="say" role="status">${L("30초쯤 걸릴 수 있어요. 60초가 지나면 기본 추천을 보여 드려요.", "This can take about 30 seconds. After 60 seconds you will see the standard picks.")}</p>
+      <div class="go"><button class="btn" id="tSkip" type="button">${L("기다리지 않고 기본 추천 보기", "Skip and see standard picks")}</button></div>`;
+    $("tSkip").onclick = () => { aiTurn++; ai = null; showToday(true); };
   } else if (advised) {
-    if (!late) $("tSay").textContent = L("오늘 문 여는 찻집 가운데 고른 답과 가장 잘 맞는 세 곳이에요.", "These three match your answers best among the teahouses open today.");
-    const r = advise(), line = h => r.why(h) && L("고른 답과 맞는 점: ", "Matches: ") + r.why(h);
+    if (!late) $("tSay").textContent = L("오늘 문 여는 찻집 가운데 고른 답과 가장 잘 맞는 곳이에요.", "These match your answers best among the teahouses open today.");
+    const byAI = ai?.best, r = advise(), lack = r.lack(byAI || r.best, byAI), said = h => byAI && ai.reason[h.id]; if (byAI) r.best = byAI;
+    const line = h => said(h) ? L("AI가 고른 까닭: ", "Why AI picked it: ") + esc(said(h)) : r.why(h) && L("고른 답과 맞는 점: ", "Matches: ") + r.why(h);
+    if (byAI) $("tSay").textContent = L("AI가 고른 답과 바라는 점을 읽고 고른 곳이에요.", "AI read your answers and wishes and picked these.");
     $("tBody").innerHTML = `<h2 tabindex="-1" id="tHead">${late ? L("내일은 여기 어때요", "How about here tomorrow?") : L("오늘은 여기 어때요", "How about here today?")}</h2>
-      ${r.exact ? "" : `<p class="say">${L("풍경, 차, 지역이 모두 맞는 곳은 없어서 가장 가까운 곳으로 골랐어요.", "No open teahouse matches your view, tea and area all together, so these are the closest.")}</p>`}
-      <div class="picks">${r.best.map((h, i) => card(h, r.state(h), line(h), !i, i + 1)).join("")}</div>
+      ${byAI && ai.message ? `<p class="say">${esc(ai.message)}</p>` : ai === "fail" ? `<p class="say">${L("AI가 답하지 못해서 기본 추천을 보여 드려요.", "AI did not answer, so here are the standard picks.")}</p>` : ""}
+      ${lack && `<p class="say">${lack}</p>`}
+      <div class="picks">${r.best.map((h, i) => pick(h, r.state(h), line(h), i, kmFrom(h))).join("")}</div>
       <div class="go"><button class="btn main" id="tSend" type="button">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="tHome" type="button">${L("첫 화면으로 가기", "Go to home")}</button><button class="btn" id="tClear" type="button">${L("처음부터 다시", "Start over")}</button></div><p class="told" id="tTold" role="status"></p>`;
     mini = r.best; drawMini();
     $("tSend").onclick = () => send($("tTitle").textContent, `${$("tDate").textContent} ${$("tTitle").textContent}\n` + r.best.map((h, i) => `${i + 1}. ${h.name} (${REGION[h.region]})`).join("\n"), "#today-" + r.best.map(h => h.id).join("-"), $("tTold"));
-    $("tHome").onclick = () => { advised = false; answers = []; location.hash = ""; };
-    $("tClear").onclick = () => { advised = false; answers = []; showToday(true); };
+    $("tHome").onclick = () => { advised = false; answers = []; aiNote = ""; location.hash = ""; };
+    $("tClear").onclick = () => { advised = false; answers = []; aiNote = ""; showToday(true); };
   } else {
     $("tBody").innerHTML = `<form id="tForm">${TODAY.map((q, i) => `<fieldset id="tQ${i}"><legend>${i + 1}. ${todayText(i)}</legend><div class="pills">${q[2].map((o, n) => `<label><input type="radio" name="t${i}" value="${n}"${answers[i] === n ? " checked" : ""}><span>${todayText(i, n)}</span></label>`).join("")}</div></fieldset>`).join("")}
+      ${AI ? `<fieldset><legend>${L("더 바라는 점 (안 적어도 돼요)", "Anything else? (optional)")}</legend><textarea id="tNote" maxlength="200" rows="2" placeholder="${L("예) 부모님이 계단을 힘들어하세요", "e.g. My parents find stairs hard")}">${esc(aiNote)}</textarea></fieldset>` : ""}
       <p class="miss" id="tMiss" role="alert"></p><button class="btn main" id="tGo">${L("추천 받기", "Get my picks")}</button></form>`;
-    $("tForm").onchange = e => { answers[+e.target.name.slice(1)] = +e.target.value; $("tMiss").textContent = ""; };
+    if (AI) $("tNote").oninput = e => { aiNote = e.target.value; };
+    $("tForm").onchange = e => { if (e.target.type !== "radio") return; answers[+e.target.name.slice(1)] = +e.target.value; $("tMiss").textContent = ""; };
     $("tForm").onsubmit = e => {
       e.preventDefault();
       const left = TODAY.map((q, i) => i).filter(i => answers[i] === undefined);
@@ -486,7 +541,7 @@ function showToday(focus) {
         $("tMiss").textContent = L(`아직 답하지 않은 질문이 있어요: ${left.map(i => i + 1 + "번").join(", ")}`, `Please answer question ${left.map(i => i + 1).join(", ")}.`);
         $("tQ" + left[0]).querySelector("input").focus(); return;
       }
-      advised = true; showToday(true);
+      advised = true; ai = null; if (AI) askAI(); showToday(true);
     };
   }
   if (focus) { scrollTo(0, 0); (advised ? $("tHead") : $("tTitle")).focus({ preventScroll: true }); }

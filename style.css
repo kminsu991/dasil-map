@@ -169,4 +169,16 @@ legend{font:700 21px/1.4 var(--serif);padding:0;margin-bottom:10px}
   dl div{grid-template-columns:78px minmax(0,1fr)}
   .brand{font-size:21px}nav{gap:0}nav a{padding:10px 6px;font-size:15px;white-space:nowrap}#lang{margin-left:6px;padding:0 9px;font-size:15px}.top{padding:0 14px}.brand{white-space:nowrap}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#tNote{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;resize:vertical}
+.reach{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 0 18px;margin-left:112px;font-size:15px;color:var(--soft)}
+.reach .btn{min-height:44px;padding:0 16px;color:var(--ink)}
+.pick-row:first-child .reach{margin-left:0}
+.brew svg{display:block;width:170px;margin:0 0 10px}
+.brew .fill{transform:translateY(150px);animation:pour 40s cubic-bezier(.1,.6,.3,1) both}
+.brew .fill path{animation:ripple 2.4s linear infinite}
+.brew .mist path{animation:mist 2.6s ease-in-out infinite alternate}.brew .mist path+path{animation-delay:-1.3s}
+@keyframes pour{from{transform:translateY(276px)}to{transform:translateY(136px)}}
+@keyframes ripple{to{transform:translateX(70px)}}
+@keyframes mist{from{opacity:.15;transform:translateY(8px)}to{opacity:.75;transform:translateY(-4px)}}
+@media(max-width:480px){.pick-row+.pick-row .reach{margin-left:106px}}
