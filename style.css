@@ -235,25 +235,3 @@ header.top .install{white-space:nowrap}
 @media(max-width:860px){#mine{grid-template-columns:minmax(0,1fr);min-height:0}}
 .ncount{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:#22282a;font-size:13px;font-weight:700;text-align:center;line-height:22px}
 @media(max-width:480px){.wideonly{display:none}.top{padding:0 10px}.brand{font-size:19px}nav a{padding:10px 5px;font-size:14px}#lang{margin-left:4px;padding:0 8px;font-size:14px}.ncount{min-width:18px;line-height:18px;padding:0 4px;font-size:12px}}
-/* 로그인과 고르는 창 */
-#login{min-height:calc(100vh - 60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-.mwho{margin-top:16px;padding:14px 16px;border:1px solid #ffffff33;border-radius:8px}
-.mwho p{margin:0}.mwho .mfile{margin-top:12px}
-.ltabs{display:flex;gap:8px;margin-bottom:20px}
-.ltabs button{min-height:44px;padding:0 18px;border:1px solid var(--sea);border-radius:999px;background:var(--sheet);color:var(--sea);font:inherit;font-weight:600;cursor:pointer}
-.ltabs button[aria-selected=true]{background:var(--sea);color:#fff}
-.lform{display:flex;flex-direction:column;gap:8px;max-width:420px}
-.lform label{font-weight:600;margin-top:8px}
-.lform input{height:48px;padding:0 14px;border:1px solid #8d9894;border-radius:6px;background:var(--sheet);font:inherit}
-.lform .btn{margin-top:12px;cursor:pointer}
-.lmsg{min-height:1.5em;color:#9c3b1f;font-weight:600}
-#lGuest{border:0;background:none;padding:10px 0;color:var(--sea);text-decoration:underline;font:inherit;cursor:pointer}
-#choose{max-width:min(560px,92vw);border:0;border-radius:12px;padding:28px;background:var(--sheet)}
-#choose::backdrop{background:#14262acc}
-#choose h2{font-size:24px;margin-bottom:16px}
-.cpick{display:flex;flex-direction:column;gap:12px}
-.cbtn{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px 20px;border:1px solid var(--sea);border-radius:10px;background:none;font:inherit;cursor:pointer}
-.cbtn b{font-size:19px;color:var(--sea)}.cbtn span{color:var(--soft)}
-.cbtn:hover,.cbtn:focus-visible{background:#2c4a4d14}
-@media(max-width:860px){#login{grid-template-columns:minmax(0,1fr);min-height:0}}
-#lPw2Row:not([hidden]){display:flex;flex-direction:column;gap:8px}.mwho{margin-bottom:14px}
