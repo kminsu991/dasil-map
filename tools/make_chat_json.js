@@ -5,7 +5,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const files = [...html.matchAll(/<script src="((?:data[^"]*|regions)\.js)"><\/script>/g)].map(m => m[1]);
+const files = [...html.matchAll(/<script src="((?:data[^"?]*|regions)\.js)(?:\?v=[^"]*)?"><\/script>/g)].map(m => m[1]);
 const box = { self: {} }; box.self = box; vm.createContext(box);
 for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), box, { filename: f });
 vm.runInContext("this.H = HOUSES; this.P = PROVS;", box);
