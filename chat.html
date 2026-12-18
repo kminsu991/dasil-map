@@ -166,7 +166,23 @@ function course(answer, kind = "ai") { // kind: ai, rule (규칙 코스), find (
 }
 const lockCards = () => document.querySelectorAll(".acts button").forEach(b => b.disabled = true);
 
+/* Claude 미리보기로 열면 질문을 미리보기 저장소(db)의 chat 모음에 적고, 하위 에이전트가 같은 문서에 답(text)을 적어요.
+   문서 모양: { question, history, now, status: "wait" | "done", text, at } */
+let DB = null;
+async function askDb(question) {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), ref = DB.doc("chat/" + id);
+  await ref.set({ question, history: turns.slice(-12), now: clock(), status: "wait", at: Date.now() });
+  return new Promise((ok, no) => {
+    let stop = null;
+    const late = setTimeout(() => { if (stop) stop(); no(new Error("late")); }, AI_WAIT);
+    stop = ref.onSnapshot(snap => {
+      const d = snap.exists && snap.data(), text = d && d.status === "done" ? String(d.text || "").trim() : "";
+      if (text) { clearTimeout(late); if (stop) stop(); ok(text.slice(0, 1500)); }
+    }, () => {});
+  });
+}
 async function ask(question) {
+  if (DB) return askDb(question);
   const res = await fetch("/api/chat", { method: "POST", body: JSON.stringify({ question, history: turns.slice(-12), now: clock() }) });
   if (!res.ok) throw new Error("down");
   const { id } = await res.json(), start = Date.now();
@@ -355,7 +371,10 @@ async function loadData() {
 
 let AI_ON = ON;
 add("bot", "안녕하세요, 차 추천 도우미예요. 궁금한 찻집을 물어보세요.");
-loadData().then(() => {
+const useDb = window.claude && typeof window.claude.use === "function" // Claude 미리보기에서만 있어요. 6초 안에 안 되면 규칙 도우미로
+  ? Promise.race([window.claude.use("db").catch(() => null), new Promise(r => setTimeout(() => r(null), 6000))]) : Promise.resolve(null);
+Promise.all([loadData(), useDb]).then(([, d]) => {
+  if (d) { DB = d; AI_ON = true; }
   if (AI_ON) quick(["예약 없이 갈 수 있는 한옥 찻집 있어요?", "서울 찻집 코스 짜 주세요"]);
   else { add("bot", "찻집 이름을 쓰거나, 아래에서 골라 주세요. 정해진 질문으로 찻집과 코스를 골라 드려요."); quick(START); }
 }).catch(() => { add("bot", "찻집 정보를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.", "note"); q.disabled = true; send.disabled = true; });
