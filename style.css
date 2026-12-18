@@ -202,3 +202,12 @@ legend{font:700 21px/1.4 var(--serif);padding:0;margin-bottom:10px}
 .else{margin-top:12px}
 .else .link{min-height:40px;margin:4px 6px 0 0;padding:0 14px;border:1px solid var(--sea);border-radius:999px;background:var(--sheet);color:var(--sea);font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:860px){.chat-fab{min-height:44px;padding:0 16px;font-size:15px}}
+/* 앱으로 설치 (install.js) */
+header.top .install{min-height:36px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);font:600 14px/1 var(--sans);cursor:pointer}
+header.top .install[hidden]{display:none}
+.install-tip{max-width:min(420px,calc(100vw - 40px));padding:22px;border:0;border-radius:16px;box-shadow:0 10px 34px #0005;background:var(--sheet);color:var(--ink);line-height:1.7}
+.install-tip::backdrop{background:#0006}
+.install-tip button{margin-top:14px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--deep);color:var(--paper);font-weight:600}
+.install.side{margin:10px 0 0 8px;min-height:40px;padding:0 16px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);font:600 15px/1 var(--sans);vertical-align:middle;cursor:pointer}
+.install.side[hidden]{display:none}
+header.top .install{white-space:nowrap}
