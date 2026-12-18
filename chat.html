@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>차 추천 도우미 · 다실 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* 차 추천 도우미 대화창. 내 컴퓨터의 테스트 서버(http://localhost:8123)로 열 때만 AI가 답합니다.
+   AI가 읽는 자료: AI 추천 시험/테스트 서버/teahouses.json, AI가 지킬 규칙: AI 추천 시험/챗봇 규칙.txt */
+body{display:flex;flex-direction:column;height:100dvh}
+.chat-head{flex:none;padding:16px max(20px,calc((100% - 760px)/2)) 14px;background:var(--sea);color:var(--paper)}
+.chat-head h1{font-size:clamp(24px,3vw,32px)}
+.chat-head p{margin-top:4px;color:#d5dfdc;font-size:15px}
+/* 대화는 화면 아래쪽부터 쌓여요 */
+#log{flex:1;overflow-y:auto;padding:20px max(16px,calc((100% - 760px)/2)) 12px;display:flex;flex-direction:column;gap:12px}
+#log>:first-child{margin-top:auto}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row.me{justify-content:flex-end}
+.ava{flex:none;width:36px;height:36px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+.bub{max-width:min(78%,560px);padding:11px 15px;border-radius:18px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot .bub{background:var(--sheet);border:1px solid var(--line);border-bottom-left-radius:6px}
+.me .bub{background:var(--sea);color:var(--paper);border-bottom-right-radius:6px}
+.note .bub{background:#fbefe9;border-color:#ecc9b9;color:#7a3a1f}
+.think .bub{color:var(--soft)}
+.think .ava svg{animation:steam 1.6s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-2px)}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-left:46px}
+.quick button{min-height:40px;padding:0 14px;border:1px solid var(--sea);border-radius:999px;background:var(--sheet);color:var(--sea);font-weight:500}
+.quick button:hover{background:#e6ece9}
+.quick button[aria-pressed=true]{background:var(--sea);color:var(--paper)}
+#f{flex:none;display:flex;gap:8px;padding:12px max(16px,calc((100% - 760px)/2)) calc(12px + env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid var(--line)}
+#q{flex:1;min-width:0;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+#q:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px #2c465033}
+#q:disabled{opacity:.6}
+#send{flex:none;min-width:84px;min-height:48px;border:0;border-radius:999px;background:var(--deep);color:var(--paper);font-weight:600}
+#send:disabled{background:#9aa8a6;cursor:not-allowed}
+/* 코스 카드 */
+.course{flex:1;max-width:min(100%,560px);background:var(--sheet);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;padding:14px}
+.course.done{border-color:var(--ok)}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600;color:var(--deep)}
+.sum .tag{padding:2px 9px;border-radius:999px;background:var(--deep);color:var(--paper);font-size:13px;font-weight:500}
+.sum .chosen{margin-left:auto;color:var(--ok);font-size:14px}
+.course ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ccard{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.ccard .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:600}
+.ccard h3{font-size:19px}
+.ccard .meta{margin-top:2px;color:var(--soft);font-size:14px}
+.ease{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:500;background:#e5ecdc;color:var(--ok)}
+.ease.book{background:#f6ead0;color:#7a5410}
+.ccard .why{margin-top:6px;font-size:15px}
+.memo{margin-top:10px;font-size:14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sea);background:var(--sheet);color:var(--sea);font-weight:600}
+.acts .main{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+.acts button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.think .ava svg{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">다실 지도</a>
+  <nav><a href="index.html">찻집 찾기</a><a href="index.html#quiz">나의 차 유형</a></nav>
+</header>
+<div class="chat-head">
+  <h1>차 추천 도우미</h1>
+  <p id="sub">다실 지도에 저장된 찻집 정보로만 답해요.</p>
+</div>
+
+<main id="log" aria-live="polite"></main>
+
+<form id="f" autocomplete="off">
+  <input id="q" type="text" maxlength="200" placeholder="예) 부산에 바다 보이는 찻집 있어요?" aria-label="찻집에 대해 물어보세요">
+  <button id="send" type="submit">보내기</button>
+</form>
+
+<script>
+const $ = id => document.getElementById(id);
+const log = $("log"), q = $("q"), send = $("send");
+const ON = location.origin === "http://localhost:8123"; // 테스트 서버로 열었을 때만 AI가 답할 수 있어요
+const AI_WAIT = 90000;  // AI 답을 이만큼 기다려요. 넘으면 다시 물어봐 달라고 해요
+const turns = [];       // 바로 앞 대화. 코스 조건을 기억하도록 마지막 12개를 함께 보내요
+let busy = false, LIST = [], PMAP = {}; // 찻집 목록, 시·도 (loadData가 채워요)
+const CUP = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h15v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z" fill="#e0ab35"/><path d="M18 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#e0ab35" stroke-width="2"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 2c-1 1.5 1 2.5 0 4.5" fill="none" stroke="#f3f4ef" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+
+function add(who, text, cls = "") {
+  const row = document.createElement("div");
+  row.className = "row " + who + (cls ? " " + cls : "");
+  if (who === "bot") row.innerHTML = '<div class="ava">' + CUP + "</div>";
+  const b = document.createElement("div"); b.className = "bub"; b.textContent = text; // 받은 글은 글자 그대로 보여 줘요
+  row.appendChild(b); log.appendChild(row); log.scrollTop = log.scrollHeight;
+  return row;
+}
+/* 답 단추. 누르면 그 글을 보낸 것처럼 해요 */
+function quick(list) {
+  const box = document.createElement("div"); box.className = "quick";
+  for (const t of list) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    b.onclick = () => { box.remove(); talk(t); }; box.appendChild(b);
+  }
+  log.appendChild(box); log.scrollTop = log.scrollHeight;
+  return box;
+}
+/* 되묻는 질문 끝의 (보기 / 보기)를 단추로 보여 줘요. 질문이 둘이면 하나씩 고른 뒤 함께 보내요 */
+function choices(answer) {
+  const groups = answer.split("\n").map(l => l.match(/\(([^()]*\/[^()]*)\)[?.]?\s*$/)).filter(Boolean).map(m => m[1].split("/").map(s => s.trim()).filter(Boolean));
+  if (!groups.length) return false;
+  if (groups.length === 1) { quick(groups[0]); return true; }
+  const picked = [];
+  groups.forEach((g, gi) => {
+    const box = quick(g);
+    [...box.children].forEach(b => b.onclick = () => {
+      [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); picked[gi] = b.textContent;
+      if (groups.every((_, i) => picked[i])) { document.querySelectorAll(".quick").forEach(x => x.remove()); talk(picked.join(", ")); }
+    });
+  });
+  return true;
+}
+function clock() {
+  const d = new Date(Date.now() + 9 * 3600e3); // 한국 시각
+  return { date: d.toISOString().slice(0, 10), time: d.toISOString().slice(11, 16), weekday: "일월화수목금토"[d.getUTCDay()] + "요일" };
+}
+/* 코스 답(코스|시·도|이동수단|시간|동행 / 1|이름|이유 / 메모|글)을 카드로 보여 줘요.
+   지역, 여는 시간, 예약, 주차는 AI가 아니라 찻집 자료(data*.js)에서 가져와요. */
+function ease(h) {
+  if (!h) return "";
+  const park = { yes: " · 주차 가능", near: " · 주변 주차" }[h.park] || "";
+  return h.book ? `<span class="ease book">예약하고 가요${park}</span>` : `<span class="ease">예약 없이 바로 가요${park}</span>`;
+}
+const where = h => { const p = PMAP[h.prov]; return p ? p.ko + " " + ((p.areas?.[h.region] || [])[0] || "") : ""; };
+function course(answer) {
+  const lines = answer.split("\n").map(l => l.trim()).filter(Boolean);
+  if (!/^코스\s*\|/.test(lines[0] || "")) return false;
+  const cond = lines[0].split("|").slice(1).map(s => s.trim()).filter(Boolean);
+  const stops = lines.filter(l => /^\d+\s*\|/.test(l)).map(l => l.split("|").map(s => s.trim()));
+  const memo = lines.filter(l => /^메모\s*\|/.test(l)).map(l => l.split("|").slice(1).join(" ").trim());
+  if (!stops.length) return false;
+  const row = document.createElement("div"); row.className = "row bot";
+  row.innerHTML = `<div class="ava">${CUP}</div><section class="course" aria-label="추천 코스">
+    <p class="sum"><span>내 조건</span>${cond.map(c => `<span class="tag">${esc(c)}</span>`).join("")}<span class="chosen" hidden>정한 코스</span></p>
+    <ol>${stops.map(([n, name, why]) => { const h = LIST.find(x => x.name === name);
+      return `<li class="ccard"><span class="no" aria-label="${esc(n)}번째">${esc(n)}</span><div>
+        <h3>${esc(name)}</h3>${h ? `<p class="meta">${esc(where(h))} · ${h.hours.join("~")}</p>` : ""}${ease(h)}
+        ${why ? `<p class="why">${esc(why)}</p>` : ""}</div></li>`; }).join("")}</ol>
+    ${memo.map(m => `<p class="memo">${esc(m)}</p>`).join("")}
+    <div class="acts"><button type="button" class="main">이 코스로 정하기</button><button type="button">조건 바꾸기</button></div></section>`;
+  const [pick, change] = row.querySelectorAll(".acts button"), box = row.querySelector(".course");
+  pick.onclick = () => {
+    if (busy) return;
+    box.classList.add("done"); row.querySelector(".chosen").hidden = false; lockCards();
+    const names = stops.map(s => s[1]), say = "좋아요. " + names.map((n, i) => (i ? "다음 " : names.length > 1 ? "먼저 " : "") + n).join(", ") + (names.length > 1 ? " 순서로 가요." : "에 가요.");
+    add("me", "이 코스로 정할게요"); add("bot", say);
+    turns.push({ role: "user", text: "이 코스로 정하기" }, { role: "bot", text: say });
+  };
+  change.onclick = () => talk("조건 바꾸기");
+  log.appendChild(row); log.scrollTop = log.scrollHeight;
+  return true;
+}
+const lockCards = () => document.querySelectorAll(".acts button").forEach(b => b.disabled = true);
+
+async function ask(question) {
+  const res = await fetch("/api/chat", { method: "POST", body: JSON.stringify({ question, history: turns.slice(-12), now: clock() }) });
+  if (!res.ok) throw new Error("down");
+  const { id } = await res.json(), start = Date.now();
+  while (Date.now() - start < AI_WAIT) {
+    await new Promise(r => setTimeout(r, 700));
+    const r = await fetch("/api/chat/" + id);
+    if (r.status === 202) continue;
+    if (!r.ok) throw new Error("down");
+    const text = String((await r.json()).text || "").trim();
+    if (!text) throw new Error("empty");
+    return text.slice(0, 1500);
+  }
+  throw new Error("late");
+}
+async function talk(question) {
+  if (!question || busy || !ON) return;
+  document.querySelectorAll(".quick").forEach(x => x.remove()); lockCards();
+  busy = true; send.disabled = true; q.value = "";
+  add("me", question);
+  const wait = add("bot", "생각하는 중…", "think");
+  try {
+    const answer = await ask(question);
+    wait.remove(); if (!course(answer)) add("bot", answer);
+    turns.push({ role: "user", text: question }, { role: "bot", text: answer });
+    if (!/^코스\s*\|/.test(answer) && !choices(answer) && /(알려\s?드릴까요\??|recommend\?)\s*$/i.test(answer)) quick(["네, 알려 주세요", "괜찮아요"]);
+  } catch (e) {
+    wait.remove(); turns.push({ role: "user", text: question });
+    add("bot", "지금은 답하지 못했어요. 잠시 뒤에 다시 물어봐 주세요.", "note");
+  } finally { busy = false; send.disabled = false; q.focus(); }
+}
+
+/* 찻집 자료는 index.html이 읽는 data*.js와 regions.js를 그대로 읽어요. 지역을 더해도 여기는 고칠 필요가 없어요 */
+async function loadData() {
+  const html = await (await fetch("index.html")).text();
+  const list = [...html.matchAll(/<script src="((?:data[^"]*|regions)\.js)"><\/script>/g)].map(m => m[1]);
+  self.self = self;
+  for (const src of list) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  LIST = window.eval("HOUSES"); PMAP = Object.fromEntries(window.eval("PROVS").map(p => [p.id, p]));
+  $("sub").textContent = `다실 지도에 저장된 찻집 ${LIST.length}곳의 정보로만 답해요.`;
+}
+
+add("bot", "안녕하세요, 차 추천 도우미예요. 궁금한 찻집을 물어보세요.");
+if (ON) {
+  quick(["예약 없이 갈 수 있는 한옥 찻집 있어요?", "서울 찻집 코스 짜 주세요"]);
+  loadData().catch(() => {});
+  q.focus();
+} else {
+  add("bot", "이 대화창은 시험 중이에요. 내 컴퓨터의 테스트 서버(http://localhost:8123/chat.html)로 열었을 때만 답할 수 있어요.", "note");
+  q.disabled = true; send.disabled = true;
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); talk(q.value.trim()); });
+</script>
+</body>
+</html>

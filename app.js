@@ -605,6 +605,8 @@ const sentPicks = () => location.hash.split("-").slice(1, 4).map(id => HOUSES.fi
 /* AI 추천 (시험 중). 내 컴퓨터의 테스트 서버로 열 때만 켜지고, 공개된 웹에서는 위의 점수 방식 그대로입니다.
    보내는 것: 고른 답, 더 바라는 점, 지금 갈 수 있는 찻집 id. 받는 것: { message, picks: [{ id, reason }] } */
 const AI = location.origin === "http://localhost:8123" && "/api/";
+/* 차 추천 도우미(chat.html) 단추. AI가 답하는 테스트 서버에서만 보이고, 공개된 웹에는 나오지 않아요 */
+if (AI) document.body.insertAdjacentHTML("beforeend", '<a class="chat-fab" href="chat.html" data-en="Tea helper (Korean)">차 추천 도우미</a>');
 let ai = null, aiNote = "", aiTurn = 0; // ai : null 안 씀 / "wait" 기다리는 중 / "fail" 실패 / { message, best, reason } 받음
 async function askAI() {
   const turn = ++aiTurn, from = advise(), started = Date.now(), sleep = t => new Promise(r => setTimeout(r, t)); ai = "wait";
@@ -759,6 +761,7 @@ function setProv(id) { cur = id; clearAll(); fillAreas(); drawBase(); setIntro()
 function route() {
   const page = { "#quiz": "quiz", "#today": "today" }[location.hash.split("-")[0]] || "finder";
   for (const id of ["finder", "quiz", "today"]) $(id).hidden = id !== page;
+  const fab = document.querySelector(".chat-fab"); if (fab) fab.hidden = page !== "finder"; // 질문 단추를 가리지 않게 첫 화면에만
   for (const [nav, id] of [["navFind", "finder"], ["navQuiz", "quiz"]]) id === page ? $(nav).setAttribute("aria-current", "page") : $(nav).removeAttribute("aria-current");
   scrollTo(0, 0);
   if (page === "quiz") {
