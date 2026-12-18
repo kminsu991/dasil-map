@@ -53,10 +53,10 @@ const PROVS = [
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["세종시청", "Sejong City Hall", 36.4800, 127.2890], ["세종 고속시외버스터미널", "Sejong Express Bus Terminal", 36.4920, 127.2580], ["조치원역", "Jochiwon Station", 36.6010, 127.2960]] },
   { id:"gyeonggi", code:"31", ko:"경기", en:"Gyeonggi", at:[37.45, 127.1], K:.793, checked:"2026년 12월 17일",
-    areas:{ suwon:["수원·동탄", "Suwon · Dongtan"], seongnam:["성남·분당", "Seongnam · Bundang"], yongin:["용인·이천·안성", "Yongin · Icheon · Anseong"], paju:["파주·고양·연천", "Paju · Goyang · Yeoncheon"], northeast:["포천·의정부·남양주", "Pocheon · Uijeongbu · Namyangju"] },
-    today:[["남쪽 (수원·성남·용인)", "South (Suwon, Seongnam, Yongin)", "suwon", "seongnam", "yongin"], ["서북쪽 (파주·고양)", "Northwest (Paju, Goyang)", "paju"], ["동북쪽 (포천·의정부·남양주)", "Northeast (Pocheon, Uijeongbu, Namyangju)", "northeast"]],
+    areas:{ suwon:["수원·동탄", "Suwon · Dongtan"], seongnam:["성남·분당·과천", "Seongnam · Bundang · Gwacheon"], yongin:["용인·이천·안성", "Yongin · Icheon · Anseong"], paju:["파주·고양·김포·연천", "Paju · Goyang · Gimpo · Yeoncheon"], northeast:["포천·의정부·남양주", "Pocheon · Uijeongbu · Namyangju"], east:["양평·가평·광주·하남", "Yangpyeong · Gapyeong · Gwangju · Hanam"] },
+    today:[["남쪽 (수원·성남·과천·용인)", "South (Suwon, Seongnam, Gwacheon, Yongin)", "suwon", "seongnam", "yongin"], ["서북쪽 (파주·고양·김포)", "Northwest (Paju, Goyang, Gimpo)", "paju"], ["동북쪽 (포천·의정부·남양주)", "Northeast (Pocheon, Uijeongbu, Namyangju)", "northeast"], ["동쪽 (양평·가평·광주·하남)", "East (Yangpyeong, Gapyeong, Gwangju, Hanam)", "east"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
-    starts:[["수원역", "Suwon Station", 37.2660, 127.0001], ["판교역", "Pangyo Station", 37.3948, 127.1112], ["헤이리마을", "Heyri Village", 37.7890, 126.6970], ["의정부역", "Uijeongbu Station", 37.7386, 127.0459], ["이천 시내", "Icheon downtown", 37.2720, 127.4350]] },
+    starts:[["수원역", "Suwon Station", 37.2660, 127.0001], ["판교역", "Pangyo Station", 37.3948, 127.1112], ["헤이리마을", "Heyri Village", 37.7890, 126.6970], ["의정부역", "Uijeongbu Station", 37.7386, 127.0459], ["이천 시내", "Icheon downtown", 37.2720, 127.4350], ["양평역", "Yangpyeong Station", 37.4925, 127.4918]] },
   { id:"gangwon", code:"32", ko:"강원", en:"Gangwon", at:[37.75, 128.3], K:.79, checked:"2026년 12월 17일",
     areas:{ gangneung:["강릉·동해", "Gangneung · Donghae"], sokcho:["속초·양양", "Sokcho · Yangyang"], odae:["평창 오대산·영월", "Odaesan, Pyeongchang · Yeongwol"], chuncheon:["춘천", "Chuncheon"], wonju:["원주", "Wonju"] },
     today:[["동해안 (강릉·속초·양양·동해)", "East coast (Gangneung, Sokcho, Yangyang, Donghae)", "gangneung", "sokcho"], ["산 (오대산·영월)", "Mountains (Odaesan, Yeongwol)", "odae"], ["서쪽 (춘천·원주)", "West (Chuncheon, Wonju)", "chuncheon", "wonju"]],
