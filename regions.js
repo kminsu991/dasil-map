@@ -80,9 +80,9 @@ const PROVS = [
   /* 2026년 7월 1일 전남과 광주가 합쳐 전남광주통합특별시가 되었습니다. 지도는 전남(36) 모양에 광주의 구 경계를 함께 그립니다. */
   { id:"jeonnam", code:"36", ko:"전남광주", en:"Jeonnam-Gwangju", at:[34.85, 126.95], K:.82, checked:"2026년 12월 17일",
     areas:{ gwangju:["광주", "Gwangju"], boseong:["보성", "Boseong"], southwest:["강진·해남·진도", "Gangjin · Haenam · Jindo"], damyang:["담양·장성", "Damyang · Jangseong"],
-      gurye:["구례", "Gurye"], suncheon:["순천", "Suncheon"], yeosu:["여수", "Yeosu"], najumuan:["나주·무안", "Naju · Muan"] },
-    today:[["광주와 가까운 곳 (광주·담양·장성·나주·무안)", "Near Gwangju (Gwangju, Damyang, Jangseong, Naju, Muan)", "gwangju", "damyang", "najumuan"],
-      ["남쪽 (보성·강진·해남·진도)", "South (Boseong, Gangjin, Haenam, Jindo)", "boseong", "southwest"], ["동쪽 (순천·여수·구례)", "East (Suncheon, Yeosu, Gurye)", "suncheon", "yeosu", "gurye"]],
+      gurye:["구례", "Gurye"], suncheon:["순천·광양", "Suncheon · Gwangyang"], yeosu:["여수", "Yeosu"], najumuan:["나주·무안·목포", "Naju · Muan · Mokpo"] },
+    today:[["광주와 가까운 곳 (광주·담양·장성·나주·무안·목포)", "Near Gwangju (Gwangju, Damyang, Jangseong, Naju, Muan, Mokpo)", "gwangju", "damyang", "najumuan"],
+      ["남쪽 (보성·강진·해남·진도)", "South (Boseong, Gangjin, Haenam, Jindo)", "boseong", "southwest"], ["동쪽 (순천·광양·여수·구례)", "East (Suncheon, Gwangyang, Yeosu, Gurye)", "suncheon", "yeosu", "gurye"]],
     starts:[["광주 시내", "Central Gwangju", 35.1466, 126.9188], ["광주송정역", "Gwangju Songjeong Station", 35.1379, 126.793], ["목포", "Mokpo", 34.7915, 126.3866],
       ["보성읍", "Boseong town", 34.7713, 127.08], ["해남읍", "Haenam town", 34.5733, 126.599], ["순천역", "Suncheon Station", 34.9454, 127.5033], ["여수엑스포역", "Yeosu Expo Station", 34.7529, 127.7473]] },
   { id:"gyeongbuk", code:"37", ko:"경북", en:"Gyeongbuk", at:[36.35, 128.75], K:.81, checked:"2026년 12월 17일",

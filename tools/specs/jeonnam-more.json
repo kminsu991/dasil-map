@@ -1,0 +1,485 @@
+{
+"prov": "jeonnam",
+"provKo": "전남광주",
+"provEn": "Jeonnam-Gwangju",
+"checked": "2026년 12월 18일",
+"houses": [
+{
+"id": "ultari",
+"area": "gwangju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Ultari",
+"desc": [
+"광주 동구의 깔끔한 한방 카페. 14가지 한약재와 견과류를 30시간 넘게 달인 쌍화탕과 대추차, 더덕즙을 착한 값에 내요.",
+"A neat herbal cafe in Dong-gu, Gwangju. Ssanghwa tang simmered over 30 hours from 14 herbs and nuts, jujube tea and deodeok juice at fair prices."
+],
+"menu": [
+[
+"쌍화탕 8,000원",
+"Ssanghwa tang ₩8,000"
+],
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"더덕즙 6,000원",
+"Deodeok juice ₩6,000"
+]
+],
+"raw": {
+"rid": "NvDhNgFAxoyh",
+"name": "울타리",
+"addr": "전남광주 동구 필문대로205번길 19-24",
+"tel": "062-226-3535",
+"lat": 35.1531259,
+"lng": 126.9331957,
+"week": "일:10:30-22:00 월:10:00-22:00 화:10:00-22:00 수:10:00-22:00 목:10:00-22:00 금:10:00-22:00 토:10:30-22:00",
+"tags": "깔끔한, 저렴, 테이크아웃",
+"mood": "가성비좋은 1지역주민이찾는 1"
+}
+},
+{
+"id": "wihyang",
+"area": "gwangju",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Wihyang",
+"desc": [
+"무등산 증심사 가는 길 의재로의 차분한 찻집. 보이 숙차와 동방미인, 백목단, 보이 밀크티를 내요.",
+"A calm teahouse on Uijae-ro on the way to Jeungsimsa, Mudeungsan. Ripe pu-erh, Oriental Beauty, Bai Mu Dan and pu-erh milk tea."
+],
+"menu": [
+[
+"동방미인 6,000원",
+"Oriental Beauty ₩6,000"
+],
+[
+"에시앙 보이 밀크티 4,000원",
+"Pu-erh milk tea ₩4,000"
+],
+[
+"보이차 (숙차) 티백 15,000원",
+"Ripe pu-erh tea bags ₩15,000"
+]
+],
+"raw": {
+"rid": "df4QFZ7z75jy",
+"name": "위향",
+"addr": "전남광주 동구 의재로 149-8",
+"tel": "0507-1412-0013",
+"lat": 35.1327143,
+"lng": 126.9441799,
+"week": "일:X 월:12:00-18:00(L17:00) 화:12:00-18:00(L17:00) 수:12:00-18:00(L17:00) 목:12:00-18:00(L17:00) 금:12:00-18:00 토:13:30-17:00(L16:00)",
+"tags": "차분한, 분위기좋은",
+"mood": ""
+}
+},
+{
+"id": "gangmada",
+"area": "suncheon",
+"tea": [
+"green",
+"hanbang"
+],
+"mood": [
+"view",
+"garden"
+],
+"scene": "garden",
+"nameEn": "Gangmada Tteuneun Dal",
+"desc": [
+"순천 낙안면의 경치 좋은 정원 찻집. 금둔사 스님이 키우고 덖은 자생차 '천강월'과 대추차, 쌍화차를 좌식 자리에서 마셔요.",
+"A garden teahouse with a lovely view in Nagan-myeon, Suncheon. Cheongangwol wild tea grown and pan-roasted by a Geumdunsa monk, plus jujube and ssanghwa tea at floor seats."
+],
+"menu": [
+[
+"금둔사 천강월 잎차 7,000원",
+"Geumdunsa Cheongangwol leaf tea ₩7,000"
+],
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+]
+],
+"raw": {
+"rid": "cMOHjfERNs06",
+"name": "강마다뜨는달",
+"addr": "전남광주 순천시 낙안면 조정래길 1002",
+"tel": "0507-1431-9212",
+"lat": 34.9248636,
+"lng": 127.3389961,
+"week": "일:X 월:X 화:11:00-17:00 수:11:00-17:00 목:11:00-17:00 금:11:00-17:00 토:11:00-17:00",
+"tags": "경관/야경이좋은, 예쁜, 좌식테이블, 정원, 무료주차",
+"mood": "경관/야경이좋은 2조용한 1"
+}
+},
+{
+"id": "haruys",
+"area": "yeosu",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "sea",
+"sea": true,
+"nameEn": "Haru",
+"desc": [
+"여수 돌산 강남해안로의 한방 카페. 녹용을 넣은 쌍화탕과 쌍화차를 좌식 자리와 야외 테라스에서 늦게까지 마셔요.",
+"An herbal cafe on Gangnam Coastal Road, Dolsan, Yeosu. Ssanghwa tang with deer antler and ssanghwa tea, at floor seats or on the outdoor terrace, open late."
+],
+"menu": [
+[
+"녹용 쌍화탕 12,000원",
+"Deer antler ssanghwa tang ₩12,000"
+],
+[
+"쌍화차 10,000원",
+"Ssanghwa tea ₩10,000"
+],
+[
+"옛날팥빙수 10,000원",
+"Old-style red bean shaved ice ₩10,000"
+]
+],
+"raw": {
+"rid": "t6SVx3rJbYK7",
+"name": "하루",
+"addr": "전남광주 여수시 돌산읍 강남해안로 61",
+"tel": "010-8878-2905",
+"lat": 34.7201381,
+"lng": 127.7459063,
+"week": "일:09:00-23:00 월:09:00-23:00 화:09:00-23:00 수:09:00-23:00 목:09:00-23:00 금:09:00-23:00 토:09:00-23:00",
+"tags": "여유로운, 모던한분위기, 야외테라스, 좌식",
+"mood": ""
+}
+},
+{
+"id": "sinoyu",
+"area": "damyang",
+"tea": [
+"herb",
+"green"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Sinoyu",
+"desc": [
+"담양 무정면의 한적한 찻집. 담양 대나무잎과 감국, 생강을 섞은 고비차와 작설차를 반쯤 발효한 담빛향을 내요.",
+"A quiet teahouse in Mujeong-myeon, Damyang. Gobi tea blended from Damyang bamboo leaves, chrysanthemum and ginger, and Dambithyang, a half-fermented jakseol tea."
+],
+"menu": [
+[
+"고비차 6,500원",
+"Gobi tea ₩6,500"
+],
+[
+"담빛향 6,500원",
+"Dambithyang ₩6,500"
+]
+],
+"raw": {
+"rid": "AukOLtvRerrx",
+"name": "시노유",
+"addr": "전남광주 담양군 무정면 무정로 716-5",
+"tel": "010-3617-1028",
+"lat": 35.2846888,
+"lng": 127.0466257,
+"week": "일:10:00-19:00 월:X 화:X 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:10:00-19:00",
+"tags": "예쁜, 한적한, 야외테라스, 좌식, 무료주차",
+"mood": "예쁜 2조용한 1"
+}
+},
+{
+"id": "myeonggaeun",
+"area": "damyang",
+"tea": [
+"herb",
+"green",
+"dark"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Myeonggaeun",
+"desc": [
+"담양 가사문학면의 한적한 전통찻집. 백련에 연잎차를 진하게 우리는 연꽃차와 백련잎차, 녹차, 보이차를 내요.",
+"A quiet traditional teahouse in Gasamunhak-myeon, Damyang. Lotus flower tea brewed strong in a white lotus, white lotus leaf tea, green tea and pu-erh."
+],
+"menu": [
+[
+"연꽃차 20,000원",
+"Lotus flower tea ₩20,000"
+],
+[
+"백련잎차 7,000원",
+"White lotus leaf tea ₩7,000"
+],
+[
+"녹차 7,000원",
+"Green tea ₩7,000"
+],
+[
+"보이차 8,000원",
+"Pu-erh ₩8,000"
+]
+],
+"raw": {
+"rid": "rGLQiPKLlBuy",
+"name": "명가은",
+"addr": "전남광주 담양군 가사문학면 반석길 48-8",
+"tel": "0507-1393-3513",
+"lat": 35.1767524,
+"lng": 127.019765,
+"week": "일:10:00-18:00 월:X 화:11:00-18:00 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:10:00-18:00",
+"tags": "예쁜, 한적한, 좌식테이블, 테라스, 무료주차",
+"mood": "예쁜 2경관/야경이좋은 2조용한 1"
+}
+},
+{
+"id": "daedeok",
+"area": "damyang",
+"tea": [
+"green",
+"dark",
+"herb"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Daedeok-ui Ohu",
+"desc": [
+"담양 대덕면의 한적한 찻집. 녹차나 말차를 한입 다식과 함께 내고, 황차·청차·발효차·보이차와 구증구포 구기자차도 있어요.",
+"A quiet teahouse in Daedeok-myeon, Damyang. Green tea or matcha with a bite of tea sweets, yellow, oolong, fermented and pu-erh teas, and nine-times-steamed goji tea."
+],
+"menu": [
+[
+"녹차와 한입다식 10,000원",
+"Green tea with sweets ₩10,000"
+],
+[
+"말차와 한입다식 10,000원",
+"Matcha with sweets ₩10,000"
+],
+[
+"황차·청차·발효차·보이차 8,000원",
+"Yellow, oolong, fermented or pu-erh tea ₩8,000"
+],
+[
+"구증구포 구기자차 10,000원",
+"Nine-times-steamed goji tea ₩10,000"
+]
+],
+"raw": {
+"rid": "eBtG47bKFWXz",
+"name": "대덕의오후",
+"addr": "전남광주 담양군 대덕면 창평현로 910-6",
+"tel": "0507-1390-6171",
+"lat": 35.2482647,
+"lng": 127.0368798,
+"week": "일:12:00-18:00 월:12:00-18:00 화:12:00-18:00 수:12:00-18:00 목:12:00-18:00 금:12:00-18:00 토:12:00-18:00",
+"tags": "여유로운, 한적한, 좌식",
+"mood": ""
+}
+},
+{
+"id": "ongi",
+"area": "najumuan",
+"tea": [
+"green",
+"black",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Ongi Tea House",
+"desc": [
+"나주 빛가람 혁신도시의 차분한 티하우스. 백차·녹차·황차·청차·홍차·흑차 여섯 가지 차를 달마다 바꿔 내고, 수제 밀크티도 있어요.",
+"A calm tea house in Naju. Six tea types (white, green, yellow, oolong, black, dark) change monthly, plus homemade milk teas."
+],
+"menu": [
+[
+"이달의 6대다류 (가격 확인 필요)",
+"This month's six tea types (price to be confirmed)"
+],
+[
+"수제 밀크티 (가격 확인 필요)",
+"Homemade milk tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "sqsYFWWEXgNS",
+"name": "온기 티하우스",
+"addr": "전남광주 나주시 배멧1길 30-1",
+"tel": "0507-1350-2458",
+"lat": 35.0195953,
+"lng": 126.7921045,
+"week": "일:X 월:12:00-23:00 화:12:00-23:00 수:12:00-23:00 목:12:00-23:00 금:12:00-23:00 토:13:00-22:00",
+"tags": "분위기좋은, 차분한, 바자리, 제로웨이스트",
+"mood": "조용한 1예쁜 1깔끔한 1"
+}
+},
+{
+"id": "momenthn",
+"area": "southwest",
+"tea": [
+"green",
+"herb"
+],
+"mood": [
+"field"
+],
+"scene": "field",
+"nameEn": "Moment Haenam",
+"desc": [
+"해남 북일면의 찻집. 설아다원의 우전·세작 녹차와 발효차 '하루후', 유기농 쑥차와 목련꽃차를 내요.",
+"A teahouse in Bugil-myeon, Haenam. Seolah Dawon ujeon and sejak green tea, Haruhu fermented tea, organic mugwort and magnolia tea."
+],
+"menu": [
+[
+"설아다원 우전 녹차 12,000원",
+"Seolah Dawon ujeon green tea ₩12,000"
+],
+[
+"설아다원 세작 녹차 10,000원",
+"Seolah Dawon sejak green tea ₩10,000"
+],
+[
+"발효차 하루후 10,000원",
+"Haruhu fermented tea ₩10,000"
+],
+[
+"유기농 쑥차 10,000원",
+"Organic mugwort tea ₩10,000"
+]
+],
+"raw": {
+"rid": "VfDzbYcFlnyb",
+"name": "모먼트해남",
+"addr": "전남광주 해남군 북일면 삼성길 153-21",
+"tel": "0507-1422-9205",
+"lat": 34.4680703,
+"lng": 126.6598552,
+"week": "일:12:00-18:00 월:X 화:X 수:X 목:12:00-18:00 금:12:00-18:00 토:12:00-18:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "dahyangga",
+"area": "suncheon",
+"tea": [
+"green",
+"herb"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Dahyangga",
+"desc": [
+"광양 구봉산 전망대 가는 길의 전통찻집. 녹차와 황차(발효차), 산뽕잎차, 수제 대추차를 착한 값에 내요.",
+"A traditional teahouse on the road to the Gubongsan observatory, Gwangyang. Green tea, yellow (fermented) tea, mulberry leaf tea and homemade jujube tea at fair prices."
+],
+"menu": [
+[
+"녹차 5,000원",
+"Green tea ₩5,000"
+],
+[
+"황차 (발효차) 5,000원",
+"Yellow tea (fermented) ₩5,000"
+],
+[
+"산뽕잎차 5,000원",
+"Mulberry leaf tea ₩5,000"
+],
+[
+"수제 대추차 7,000원",
+"Homemade jujube tea ₩7,000"
+]
+],
+"raw": {
+"rid": "Y6QbfUCr1dSc",
+"name": "다향가",
+"addr": "전남광주 광양시 용장길 287",
+"tel": "061-795-1085",
+"lat": 34.940755,
+"lng": 127.6511964,
+"week": "일:11:00-17:00 월:X 화:11:00-17:00 수:11:00-17:00 목:11:00-17:00 금:11:00-17:00 토:11:00-17:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "sandeulsori",
+"area": "najumuan",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Sandeulsori Teahouse",
+"desc": [
+"목포의 전통찻집. 좌식 자리에서 쌍화차와 경옥고차, 솔잎차, 탱자차를 늦게까지 마셔요.",
+"A traditional teahouse in Mokpo. Ssanghwa tea, gyeongokgo tea, pine needle tea and trifoliate orange tea at floor seats, open late."
+],
+"menu": [
+[
+"쌍화차 9,000원",
+"Ssanghwa tea ₩9,000"
+],
+[
+"경옥고차 10,000원",
+"Gyeongokgo tea ₩10,000"
+],
+[
+"솔잎차 6,000원",
+"Pine needle tea ₩6,000"
+],
+[
+"탱자차 6,000원",
+"Trifoliate orange tea ₩6,000"
+]
+],
+"raw": {
+"rid": "TlxdSU4cQF9V",
+"name": "산들소리찻집",
+"addr": "전남광주 목포시 후광대로105번안길 2",
+"tel": "0507-1424-9400",
+"lat": 34.8128679,
+"lng": 126.442845,
+"week": "일:09:30-22:30 월:09:30-22:30 화:09:30-22:30 수:09:30-22:30 목:09:30-22:30 금:09:30-22:30 토:09:30-22:30",
+"tags": "예약, 예쁜, 좌식",
+"mood": "고급스러운 1격식있는 1"
+}
+}
+]
+}
