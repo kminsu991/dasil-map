@@ -65,7 +65,13 @@ const on = new Set();
 const fill = (el, obj) => { const v = el.value; el.innerHTML = `<option value="">${L("전체", "All")}</option>` + Object.entries(obj).map(([k, v]) => `<option value="${k}">${Array.isArray(v) ? v[0] : v}</option>`).join(""); el.value = v; };
 const cupIcon = c => `<svg class="ico" viewBox="-15 -13 30 25" aria-hidden="true">${cupShape(c, "#fff", 2.4)}</svg>`;
 /* 전국에서는 시·도를, 시·도 안에서는 그 안의 지역을 고름 */
-const fillAreas = () => fill($("fRegion"), cur ? Object.fromEntries(Object.entries(PROV[cur].areas).map(([k, v]) => [k, L(...v)])) : Object.fromEntries(LIVE.map(p => [p.id, provName(p.id)])));
+const fillAreas = () => { fill($("fRegion"), cur ? Object.fromEntries(Object.entries(PROV[cur].areas).map(([k, v]) => [k, L(...v)])) : Object.fromEntries(LIVE.map(p => [p.id, provName(p.id)]))); fillKinds(); };
+/* 분위기와 차 종류는 지금 보는 곳에 한 곳이라도 있는 보기만 보여 줘요 (예: 서울에는 '차밭'이 없어요) */
+function fillKinds() {
+  const here = HOUSES.filter(inView), has = key => k => here.some(h => h[key].includes(k));
+  fill($("fMood"), Object.fromEntries(Object.entries(MOOD).filter(([k]) => has("mood")(k))));
+  fill($("fTea"), Object.fromEntries(Object.entries(TEA).filter(([k]) => has("tea")(k))));
+}
 const inView = h => !cur || h.prov === cur;
 
 let shown = HOUSES;
@@ -79,13 +85,26 @@ function filter() {
 function card(h, s = status(h), why = "", wide = false, num = 0) {
   return `<button class="card${wide ? " wide" : ""}" data-id="${h.id}">${picture(h, wide)}<div><h2>${num ? `<span class="num">${num}</span>` : ""}${h.name}</h2><p class="where">${whereText(h)}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}</p>${why ? `<p class="why">${why}</p>` : ""}</div></button>`;
 }
+/* 지금 시·도에서 검색 결과가 없으면 다른 시·도에 있는지 알려 줘요 */
+function elsewhere() {
+  const q = $("q").value.trim().toLowerCase().replace(/\s/g, "");
+  if (!cur || !q) return "";
+  const by = {};
+  for (const h of HOUSES) if (h.prov !== cur && words[h.id].toLowerCase().replace(/\s/g, "").includes(q)) by[h.prov] = (by[h.prov] || 0) + 1;
+  const list = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  return list.length ? `<p class="else">${L("다른 지역에 있어요:", "Found in other regions:")} ${list.map(([p, n]) => `<button type="button" class="link" data-go="${p}">${provName(p)} ${L(n + "곳", n)}</button>`).join(" ")}</p>` : "";
+}
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  const qv = $("q").value; history.pushState(null, "", "#" + b.dataset.go); route(); $("q").value = qv; render(true);
+});
 function render(fit) {
   shown = filter().sort(openFirst); // 오늘 여는 곳부터
   const any = $("q").value || $("fRegion").value || $("fMood").value || $("fTea").value || on.size;
   $("count").textContent = any ? L(`조건에 맞는 찻집 ${shown.length}곳`, `${shown.length} ${shown.length === 1 ? "teahouse matches" : "teahouses match"}`) : L(`찻집 ${shown.length}곳`, `${shown.length} teahouses`);
   $("reset").hidden = !any;
   $("list").innerHTML = shown.length ? shown.map(h => `<li>${card(h)}</li>`).join("")
-    : `<li class="empty"><h2>${L("맞는 찻집이 없어요", "No teahouses match")}</h2><p>${L("조건을 하나 빼거나 지역을 넓혀 보세요.", "Try removing a filter or choosing a wider area.")}</p></li>`;
+    : `<li class="empty"><h2>${L("맞는 찻집이 없어요", "No teahouses match")}</h2><p>${L("조건을 하나 빼거나 지역을 넓혀 보세요.", "Try removing a filter or choosing a wider area.")}</p>${elsewhere()}</li>`;
   if (fit) cur && any && shown.length ? fitTo(shown) : view = { ...FULL };
   drawPins();
 }
@@ -500,7 +519,8 @@ function showQuiz(focus) {
     $("ask").innerHTML = `<p class="step">${L(`나의 차 유형 찾기, ${ASK.length}개 중 ${i + 1}번째 질문`, `Find your tea type, question ${i + 1} of ${ASK.length}`)}</p><h1 tabindex="-1">${L(ASK[i][0], EN.ASK[i][0])}</h1><div class="opts">${ASK[i][1].map((o, n) => `<button data-n="${n}">${L(o[0], EN.ASK[i][1][n])}</button>`).join("")}</div>${i ? `<button class="back" id="qBack">${L("이전 질문", "Previous question")}</button>` : ""}`;
   } else {
     const t = TYPES[best], rank = h => CHIPS.reduce((a, c) => a + (want.has(c[0]) && c[2](h) ? 2 : 0), 0) + (h.tea[0] === best ? 1 : 0) + (h.quiet === "busy" ? -2 : 0);
-    const three = HOUSES.filter(h => (!qProv || h.prov === qProv) && h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a)).slice(0, 3);
+    const day = now().date, sorted = HOUSES.filter(h => (!qProv || h.prov === qProv) && h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a) || luck(a.id, day) - luck(b.id, day));
+    const three = qProv ? sorted.slice(0, 3) : sorted.filter((h, i, a) => a.findIndex(x => x.prov === h.prov) === i).slice(0, 3); // 전국이면 서로 다른 시·도에서 한 곳씩
     $("ask").innerHTML = `<p class="step">${L("당신은", "You are")}</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="qSave">${L("결과 저장", "Save result")}</button></div><p class="told" id="told" role="status"></p><h2>${L("이런 찻집은 어때요", "Teahouses for you")}</h2>
       <fieldset class="where-pick"><legend>${L("어느 지역에서 볼까요?", "Which region?")}</legend>${provPills("qp", qProv, true)}</fieldset>
       <div class="picks">${three.length ? three.map(h => card(h)).join("") : `<p class="say">${L("이 지역에는 아직 이 차를 내는 찻집이 없어요.", "No teahouse in this region serves this tea yet.")}</p>`}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
@@ -533,7 +553,8 @@ function opts(i) {
   const p = PROV[tProv] || {};
   if (i === 3) return (p.today || []).map(a => [a[0], a[1], inArea(...a.slice(2))]).concat([["상관없어요", "Anywhere"]]);
   if (i === 5) return (p.starts || []).map(s => [s[0], s[1], null, s[2], s[3]]).concat([["아직 몰라요", "Not sure yet"]]);
-  return TODAY[i][2].map((o, n) => [o[0], EN.TODAY[i][1][n], o[1]]);
+  const here = HOUSES.filter(h => h.prov === tProv); // 이 시·도에 한 곳도 없는 보기(예: 서울의 차밭)는 빼요
+  return TODAY[i][2].map((o, n) => [o[0], EN.TODAY[i][1][n], o[1]]).filter(o => !o[2] || !tProv || here.some(o[2]));
 }
 /* 출발하는 동네의 가운데에서 찻집까지 직선으로 잰 거리(km). 출발지를 모르면 0 */
 const START = 5, kmFrom = h => {
@@ -734,7 +755,7 @@ function applyLang() {
   for (const k in TEA) TEA[k][0] = L(teaKo, EN.TEA)[k];
   CHIPS.forEach((c, i) => c[1] = L(chipKo[i], EN.CHIPS[c[0]]));
   for (const h of HOUSES) Object.assign(h, L(h.ko, EN.HOUSES[h.id]));
-  fillAreas(); fill($("fMood"), MOOD); fill($("fTea"), TEA);
+  fillAreas();
   $("chips").innerHTML = CHIPS.map(c => `<button type="button" id="c-${c[0]}" data-k="${c[0]}" aria-pressed="${on.has(c[0])}">${c[1]}</button>`).join("");
   $("legend").innerHTML = Object.values(TEA).map(t => `<span>${cupIcon(t[1])}${t[0]}</span>`).join("") + `<span>${cupIcon("#66757a")}${L("차 종류 확인 필요", "Tea type unconfirmed")}</span>`;
   $("lang").textContent = L("English", "한국어");
@@ -774,8 +795,9 @@ function route() {
     if (then === "save" && picks.length === ASK.length) $("qSave").click();
   } else if (page === "today") showToday();
   else {
-    const id = location.hash.slice(1), want = LIVE.some(p => p.id === id) ? id : null;
+    const [id, house] = location.hash.slice(1).split("."), want = LIVE.some(p => p.id === id) ? id : null; // #seoul.sicha 처럼 찻집 id를 붙이면 그 찻집 상세가 열려요
     if (want !== cur || !ready) { ready = true; setProv(want); }
+    if (house && HOUSES.some(h => h.id === house && h.prov === want)) setTimeout(() => openDetail(house), 0);
     if (wantTea) { clearAll(); $("fTea").value = wantTea; wantTea = null; render(true); }
     drawPins();
   }

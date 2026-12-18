@@ -157,7 +157,7 @@ def main(spec_path, out_path):
         qn, pn = h.get("quietNote", qn), h.get("parkNote", pn)
         hn = h.get("hoursNote", lonote)
         addr = re.sub(r"^[가-힣]+(특별시|광역시|특별자치시|특별자치도|도)\s|^전남광주\s", "", r["addr"]).strip()
-        addr = pk + " " + addr
+        if not addr.startswith(pk + " "): addr = pk + " " + addr  # "인천 영종구…"처럼 짧은 이름으로 시작하면 두 번 붙이지 않음
         o = {"id": h["id"], "prov": S["prov"], "name": r["name"], "region": h["area"], "lat": r["lat"], "lng": r["lng"], "addr": addr, "tel": r.get("tel") or "",
              "hours": hours, "closed": closed}
         if exc: o["except"] = {str(k): v for k, v in exc.items()}

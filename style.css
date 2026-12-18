@@ -152,7 +152,8 @@ legend{font:700 21px/1.4 var(--serif);padding:0;margin-bottom:10px}
   .mapbox{flex:none;aspect-ratio:1.7;margin-bottom:52px}.zoom{bottom:-48px}
   .jump{display:block;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--paper);color:#22282a;font-weight:600}
   #toList{position:absolute;left:20px;bottom:-48px}
-  #toMap{background:var(--gold);position:fixed;left:50%;bottom:18px;transform:translateX(-50%);border-radius:22px;box-shadow:0 2px 10px #0004;visibility:hidden}
+  #toMap{background:var(--gold);position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));border-radius:22px;box-shadow:0 2px 10px #0004;visibility:hidden} /* 오른쪽의 차 추천 도우미 단추와 겹치지 않게 왼쪽에 */
+  #list{padding-bottom:76px} /* 아래쪽 단추가 마지막 찻집을 가리지 않게 */
   #toMap.show{visibility:visible}
   #count{scroll-margin-top:12px}
   .intro{padding-top:18px}.intro br{display:none}.intro h1{font-size:clamp(20px,5.9vw,30px)}.intro p{margin-top:4px}
@@ -198,3 +199,6 @@ legend{font:700 21px/1.4 var(--serif);padding:0;margin-bottom:10px}
 @media(max-width:860px){#finder.all .mapbox{aspect-ratio:1}}
 .chat-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;box-shadow:0 4px 14px #0003}
 .chat-fab[hidden]{display:none}
+.else{margin-top:12px}
+.else .link{min-height:40px;margin:4px 6px 0 0;padding:0 14px;border:1px solid var(--sea);border-radius:999px;background:var(--sheet);color:var(--sea);font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:860px){.chat-fab{min-height:44px;padding:0 16px;font-size:15px}}
