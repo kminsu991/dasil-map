@@ -73,10 +73,10 @@ const PROVS = [
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["천안역", "Cheonan Station", 36.8100, 127.1460], ["천안아산역 (KTX)", "Cheonan-Asan Station (KTX)", 36.7944, 127.1046], ["공주 시내 (공산성)", "Central Gongju (Gongsanseong)", 36.4620, 127.1250], ["부여 시내", "Central Buyeo", 36.2750, 126.9100], ["서산 터미널", "Seosan Bus Terminal", 36.7800, 126.4600]] },
   { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1], K:.81, checked:"2026년 12월 17일",
-    areas:{ hanok:["전주 한옥마을", "Jeonju Hanok Village"], jeonju:["전주 시내", "Jeonju city"], gunsan:["군산·익산·김제", "Gunsan · Iksan · Gimje"], jeongeup:["정읍·부안", "Jeongeup · Buan"] },
-    today:[["전주 (한옥마을·시내)", "Jeonju (Hanok Village, city)", "hanok", "jeonju"], ["북서쪽 (군산·익산·김제)", "Northwest (Gunsan, Iksan, Gimje)", "gunsan"], ["남서쪽 (정읍·부안)", "Southwest (Jeongeup, Buan)", "jeongeup"]],
+    areas:{ hanok:["전주 한옥마을", "Jeonju Hanok Village"], jeonju:["전주 시내", "Jeonju city"], gunsan:["군산·익산·김제", "Gunsan · Iksan · Gimje"], jeongeup:["정읍·부안·고창", "Jeongeup · Buan · Gochang"], east:["남원·완주", "Namwon · Wanju"] },
+    today:[["전주 (한옥마을·시내)", "Jeonju (Hanok Village, city)", "hanok", "jeonju"], ["북서쪽 (군산·익산·김제)", "Northwest (Gunsan, Iksan, Gimje)", "gunsan"], ["남서쪽 (정읍·부안·고창)", "Southwest (Jeongeup, Buan, Gochang)", "jeongeup"], ["남동쪽 (남원·완주)", "Southeast (Namwon, Wanju)", "east"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
-    starts:[["전주역", "Jeonju Station", 35.8499, 127.1617], ["전주 한옥마을", "Jeonju Hanok Village", 35.8150, 127.1530], ["익산역", "Iksan Station", 35.9401, 126.9461], ["군산 시내", "Central Gunsan", 35.9870, 126.7110], ["정읍역", "Jeongeup Station", 35.5763, 126.8434]] },
+    starts:[["전주역", "Jeonju Station", 35.8499, 127.1617], ["전주 한옥마을", "Jeonju Hanok Village", 35.8150, 127.1530], ["익산역", "Iksan Station", 35.9401, 126.9461], ["군산 시내", "Central Gunsan", 35.9870, 126.7110], ["정읍역", "Jeongeup Station", 35.5763, 126.8434], ["남원 시내", "Central Namwon", 35.4164, 127.3904]] },
   /* 2026년 7월 1일 전남과 광주가 합쳐 전남광주통합특별시가 되었습니다. 지도는 전남(36) 모양에 광주의 구 경계를 함께 그립니다. */
   { id:"jeonnam", code:"36", ko:"전남광주", en:"Jeonnam-Gwangju", at:[34.85, 126.95], K:.82, checked:"2026년 12월 17일",
     areas:{ gwangju:["광주", "Gwangju"], boseong:["보성", "Boseong"], southwest:["강진·해남·진도", "Gangjin · Haenam · Jindo"], damyang:["담양·장성", "Damyang · Jangseong"],
