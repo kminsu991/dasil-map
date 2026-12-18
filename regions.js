@@ -43,13 +43,13 @@ const PROVS = [
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["대전역", "Daejeon Station", 36.3323, 127.4342], ["서대전역", "Seodaejeon Station", 36.3223, 127.4038], ["둔산동 (시청)", "Dunsan-dong (City Hall)", 36.3504, 127.3845], ["유성온천역", "Yuseong Spa Station", 36.3538, 127.3418]] },
   { id:"ulsan", code:"26", ko:"울산", en:"Ulsan", at:[35.55, 129.25], K:.814, checked:"2026년 12월 17일",
-    areas:{ taehwa:["태화강 국가정원", "Taehwagang National Garden"], city:["중구·남구 시내", "Jung-gu · Nam-gu"], north:["북구", "Buk-gu"], ulju:["울주·언양", "Ulju · Eonyang"] },
-    today:[["태화강 국가정원", "Taehwagang National Garden", "taehwa"], ["시내 (중구·남구·북구)", "City (Jung-gu, Nam-gu, Buk-gu)", "city", "north"], ["서쪽 (울주·언양)", "West (Ulju, Eonyang)", "ulju"]],
+    areas:{ taehwa:["태화강 국가정원", "Taehwagang National Garden"], city:["중구·남구·동구 시내", "Jung-gu · Nam-gu · Dong-gu"], north:["북구", "Buk-gu"], ulju:["울주·언양", "Ulju · Eonyang"] },
+    today:[["태화강 국가정원", "Taehwagang National Garden", "taehwa"], ["시내 (중구·남구·동구·북구)", "City (Jung-gu, Nam-gu, Dong-gu, Buk-gu)", "city", "north"], ["서쪽 (울주·언양)", "West (Ulju, Eonyang)", "ulju"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["울산역 (KTX)", "Ulsan Station (KTX)", 35.5513, 129.1387], ["태화강역", "Taehwagang Station", 35.5389, 129.3536], ["삼산동", "Samsan-dong", 35.5394, 129.3378], ["성남동", "Seongnam-dong", 35.5547, 129.3217], ["언양", "Eonyang", 35.5640, 129.1190]] },
   { id:"sejong", code:"29", ko:"세종", en:"Sejong", at:[36.56, 127.26], K:.805, checked:"2026년 12월 17일",
-    areas:{ city:["세종 신도심", "Central Sejong"], outer:["장군·금남 (외곽)", "Janggun · Geumnam (outskirts)"] },
-    today:[["신도심", "Central Sejong", "city"], ["외곽 (장군면·금남면)", "Outskirts (Janggun, Geumnam)", "outer"]],
+    areas:{ city:["세종 신도심", "Central Sejong"], outer:["외곽 (장군·금남·전의·부강)", "Outskirts (Janggun, Geumnam, Jeonui, Bugang)"] },
+    today:[["신도심", "Central Sejong", "city"], ["외곽 (장군·금남·전의·부강)", "Outskirts (Janggun, Geumnam, Jeonui, Bugang)", "outer"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["세종시청", "Sejong City Hall", 36.4800, 127.2890], ["세종 고속시외버스터미널", "Sejong Express Bus Terminal", 36.4920, 127.2580], ["조치원역", "Jochiwon Station", 36.6010, 127.2960]] },
   { id:"gyeonggi", code:"31", ko:"경기", en:"Gyeonggi", at:[37.45, 127.1], K:.793, checked:"2026년 12월 17일",

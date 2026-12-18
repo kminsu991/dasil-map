@@ -1,57 +1,1022 @@
-{ "prov": "ulsan", "provKo": "울산", "provEn": "Ulsan", "checked": "2026년 12월 17일",
+{
+"prov": "ulsan",
+"provKo": "울산",
+"provEn": "Ulsan",
+"checked": "2026년 12월 17일",
 "houses": [
-{ "id":"hyangni", "area":"taehwa", "tea":["hanbang"], "mood":["garden"], "scene":"garden", "nameEn":"Hyangni Dawon",
-  "desc":["태화강 국가정원 길의 전통찻집. 정원 옆 좌식 자리에서 쌍화차와 대추차를 늦게까지 내요.","A traditional teahouse on the Taehwagang National Garden road. Ssanghwa and jujube tea until late, on floor seats by the garden."],
-  "menu":[["쌍화차 (가격 확인 필요)","Ssanghwa tea (price to be confirmed)"],["대추차 (가격 확인 필요)","Jujube tea (price to be confirmed)"]],
-  "raw":{"rid":"w6kn2Ekyik3k","name":"향리다원","addr":"울산광역시 중구 태화강국가정원길 65","tel":"052-222-9831","lat":35.5533419,"lng":129.2828353,"week":"일:11:30-22:30 월:11:30-22:30 화:11:30-22:30 수:11:30-22:30 목:11:30-22:30 금:11:30-22:30 토:11:30-22:30","tags":"지역주민이찾는, 분위기좋은, 정원, 좌식","mood":"지역주민이찾는 2경관/야경이좋은 1조용한 1"} },
-{ "id":"sosowon", "area":"taehwa", "tea":["hanbang"], "mood":["garden"], "scene":"garden", "nameEn":"Sosowon",
-  "desc":["태화강 국가정원 길의 한방찻집. 칸막이 자리에서 쌍화차와 대추차, 여름에는 콩고물빙수를 내요.","A herbal teahouse on the Taehwagang National Garden road. Ssanghwa and jujube tea in booths, with soybean powder shaved ice in summer."],
-  "menu":[["쌍화차 9,500원","Ssanghwa tea ₩9,500"],["대추차 8,500원","Jujube tea ₩8,500"],["콩고물빙수 1인 (5~9월) 9,000원","Soybean powder shaved ice for one (May–Sep) ₩9,000"]],
-  "parkNote":["가게 앞에 4대쯤 세울 수 있고, 공영주차장에 세우면 할인권을 준다는 후기가 있어요.","About 4 cars fit in front. Reviews say they give a discount ticket for the public car park."],
-  "raw":{"rid":"zmvRfXNbh44M","name":"소소원","addr":"울산광역시 중구 태화강국가정원길 45","tel":"052-222-3775","lat":35.5539833,"lng":129.2807967,"week":"일:11:00-22:30(L21:30) 월:X 화:11:00-22:30(L21:30) 수:11:00-22:30(L21:30) 목:11:00-22:30 금:11:00-22:30(L21:30) 토:11:00-22:30(L21:30)","tags":"푸짐한, 차분한, 정원, 칸막이, 무료주차","mood":"예쁜 2고급스러운 2깔끔한 2푸짐한 2숨은맛집 2"} },
-{ "id":"nakwon", "area":"taehwa", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Nakwon",
-  "desc":["태화강 국가정원 근처의 운치 있는 전통찻집. 직접 삶아 거른 대추차와 황제보원탕을 내요.","An atmospheric traditional teahouse near Taehwagang National Garden. Jujube tea boiled and strained in-house, and emperor's tonic tea."],
-  "menu":[["대추차 6,000원","Jujube tea ₩6,000"],["황제보원탕 7,000원","Emperor's tonic tea ₩7,000"],["과일빙수 (2인) 13,000원","Fruit shaved ice for two ₩13,000"]],
-  "raw":{"rid":"zhl5pIjYNIq4","name":"낙원","addr":"울산광역시 중구 태화강국가정원길 99-1","tel":"052-222-9733","lat":35.5521855,"lng":129.2862844,"week":"일:11:30-22:00 월:11:30-22:00 화:11:30-22:00 수:11:30-22:00 목:11:30-22:00 금:11:30-22:00 토:11:30-22:00","tags":"차분한, 깔끔한, 좌식테이블","mood":"숨은맛집 1고급스러운 1"} },
-{ "id":"darak", "area":"taehwa", "tea":["hanbang"], "mood":["garden"], "scene":"garden", "nameEn":"Darak",
-  "desc":["태화강 국가정원 길의 전통찻집. 24시간 달인 쌍화차와 두서면에서 기른 팥으로 쑨 팥빙수를 내요.","A traditional teahouse on the Taehwagang National Garden road. Ssanghwa tea brewed for 24 hours and shaved ice with red beans grown in Duseo-myeon."],
-  "menu":[["24시간 진쌍화차 8,500원","24-hour ssanghwa tea ₩8,500"],["수제 대추차 8,000원","Homemade jujube tea ₩8,000"],["두서면 팥빙수 9,000원","Duseo red bean shaved ice ₩9,000"]],
-  "parkNote":["건너편 공영주차장에 세우라는 후기가 있어요.","Reviews say to use the public car park across the road."],
-  "raw":{"rid":"TeFIrg1J72Js","name":"다락","addr":"울산광역시 중구 태화강국가정원길 79","tel":"0507-1387-0225","lat":35.5528463,"lng":129.2843263,"week":"일:11:00-23:00(L22:00) 월:11:00-23:00(L22:00) 화:X 수:11:00-23:00(L22:00) 목:11:00-23:00 금:11:00-23:00(L22:00) 토:11:00-23:00(L22:00)","tags":"지역주민이찾는, 조용한분위기, 좌식테이블, 정원","mood":"지역주민이찾는 2조용한 2"} },
-{ "id":"dahyangulsan", "area":"taehwa", "tea":["hanbang","herb"], "mood":["garden"], "scene":"garden", "nameEn":"Dahyang",
-  "desc":["태화강 국가정원 근처의 전통찻집. 쌍화차, 연잎차, 꽃차까지 전통차 종류가 많아요.","A traditional teahouse near Taehwagang National Garden with a long list, from ssanghwa to lotus leaf and flower teas."],
-  "menu":[["쌍화차 7,000원","Ssanghwa tea ₩7,000"],["대추차 6,000원","Jujube tea ₩6,000"],["특미 단팥죽 7,000원","Special red bean porridge ₩7,000"]],
-  "raw":{"rid":"2QY7BY0jMJYl","name":"다향","addr":"울산광역시 중구 태화강국가정원길 131","tel":"0507-1332-1325","lat":35.5508877,"lng":129.2894163,"week":"일:11:00-23:00 월:11:00-23:00 화:11:00-23:00 수:11:00-23:00 목:11:00-23:00 금:11:00-23:00 토:11:00-23:00","tags":"지역주민이찾는, 아늑한, 정원, 좌식","mood":"지역주민이찾는 2서민적인 1"} },
-{ "id":"teayu", "area":"city", "tea":["black","herb"], "mood":["neat"], "scene":"table", "nameEn":"Tea U",
-  "desc":["울산 중구의 작은 찻집. 마리아주 프레르 홍차와 로네펠트 허브티를 내요.","A small teahouse in Jung-gu, Ulsan. Mariage Frères black teas and Ronnefeldt herbal teas."],
-  "menu":[["마리아주 프레르 홍차 6,000원","Mariage Frères black tea ₩6,000"],["다만 프레르 홍차 6,000원","Dammann Frères black tea ₩6,000"],["로네펠트 허브티 5,500원","Ronnefeldt herbal tea ₩5,500"]],
-  "raw":{"rid":"7ba1JWSpso9i","name":"티유","addr":"울산광역시 중구 종가로 313","tel":"010-5734-1162","lat":35.5648576,"lng":129.31092,"week":"일:X 월:12:00-20:00(L19:30) 화:12:00-20:00(L19:30) 수:X 목:12:00-20:00 금:12:00-20:00(L19:30) 토:12:00-20:00(L19:30)","tags":"","mood":"숨은맛집 1고급스러운 1"} },
-{ "id":"chadam", "area":"city", "tea":["hanbang","herb"], "mood":["neat"], "scene":"table", "nameEn":"Chadam",
-  "desc":["울산 문화의거리의 전통찻집. 칸막이 자리에서 진한 쌍화차와 십전대보차를 마셔요.","A traditional teahouse on Ulsan's Culture Street. Thick ssanghwa tea and sipjeon daebo tea in booths."],
-  "menu":[["쌍화차 8,500원","Ssanghwa tea ₩8,500"],["십전대보차 9,000원","Sipjeon daebo tea ₩9,000"],["과일차 (오미자, 모과, 오디) 5,500원","Fruit tea (omija, quince, mulberry) ₩5,500"]],
-  "raw":{"rid":"kF2OvV6PPHeX","name":"차담","addr":"울산광역시 중구 문화의거리 24","tel":"0507-1417-6547","lat":35.556472,"lng":129.3217423,"week":"일:X 월:11:30-22:00 화:11:30-22:00 수:11:30-22:00 목:11:30-22:00 금:11:30-22:00 토:11:30-22:00","tags":"예쁜, 깔끔한, 좌식, 칸막이","mood":"예쁜 2고급스러운 1"} },
-{ "id":"damso", "area":"city", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Damso Traditional Teahouse",
-  "desc":["무거동의 전통찻집. 개별 방에서 쌍화대추차를 마시면 간식도 함께 나와요.","A traditional teahouse in Mugeo-dong. Ssanghwa jujube tea in private rooms, served with snacks."],
-  "menu":[["쌍화대추차 8,000원","Ssanghwa jujube tea ₩8,000"],["쌍화차 7,000원","Ssanghwa tea ₩7,000"],["대추고리 7,000원","Jujube rings ₩7,000"]],
-  "raw":{"rid":"sCtJjzXjoPlc","name":"전통찻집 담소","addr":"울산광역시 남구 문수로75번길 4-14","tel":"0507-1408-6856","lat":35.538908,"lng":129.2631052,"week":"일:X 월:12:00-22:00(L21:15) 화:12:00-22:00(L21:15) 수:12:00-22:00(L21:15) 목:12:00-22:00 금:12:00-22:00(L21:15) 토:12:00-22:00(L21:15)","tags":"분위기좋은, 차분한, 개별룸, 좌식","mood":"캐주얼한 1"} },
-{ "id":"deulkkot", "area":"city", "tea":["dark","hanbang","herb"], "mood":["neat"], "scene":"table", "nameEn":"Deulkkot Chatjip",
-  "desc":["울산 남구의 아늑한 찻집. 보이차와 오룡차, 약차, 꽃차를 다기에 우려 계속 마실 수 있게 내요.","A cozy teahouse in Nam-gu, Ulsan. Pu-erh, oolong, herbal and flower teas served in teaware so you can keep steeping."],
-  "menu":[["효소차 (생강, 매실, 오미자 등) 4,000원","Fruit syrup tea (ginger, plum, omija) ₩4,000"],["발효차 (보이차, 홍차, 오룡차, 가격 확인 필요)","Fermented tea (pu-erh, black, oolong; price to be confirmed)"],["약차 (쌍화차, 대추차 등, 가격 확인 필요)","Herbal tea (ssanghwa, jujube; price to be confirmed)"]],
-  "raw":{"rid":"os8N2VG0GWv7","name":"들꽃찻집","addr":"울산광역시 남구 두왕로48번길 5-28","tel":"052-265-6727","lat":35.5089115,"lng":129.309478,"week":"일:10:30-22:00 월:10:30-22:00 화:10:30-22:00 수:10:30-22:00 목:10:30-22:00 금:10:30-22:00 토:10:30-22:00","tags":"분위기좋은, 아늑한분위기","mood":"지역주민이찾는 1숨은맛집 1"} },
-{ "id":"yunseul", "area":"north", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Yunseul Traditional Teahouse",
-  "desc":["울산 북구의 전통찻집. 직접 끓인 대추고로 만든 대추라떼와 콩깨라떼가 인기예요.","A traditional teahouse in Buk-gu, Ulsan. Popular for its jujube latte made with house-simmered jujube paste, and a black bean sesame latte."],
-  "menu":[["대추라떼 6,500원","Jujube latte ₩6,500"],["콩깨라떼 6,500원","Black bean and sesame latte ₩6,500"],["뱅쇼 6,500원","Vin chaud ₩6,500"]],
-  "raw":{"rid":"7yPeOCxYY7aq","name":"전통찻집 윤슬","addr":"울산 북구 화산2길 20","tel":"0507-1484-1331","lat":35.5989506,"lng":129.3717622,"week":"일:11:00-22:00(L21:30) 월:11:00-22:00(L21:30) 화:11:00-22:00(L21:30) 수:11:00-22:00(L21:30) 목:11:00-22:00 금:11:00-22:00(L21:30) 토:11:00-22:00(L21:30)","tags":"서민적인, 조용한분위기, 테이크아웃, 무료주차","mood":"서민적인 4지역주민이찾는 3고급스러운 2격식있는 2조용한 2깔끔한 2"} },
-{ "id":"buniassi", "area":"north", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Buni Assi",
-  "desc":["화봉동의 전통차 카페. 대추차와 함께 미니 붕어빵이나 십원빵을 즐겨요.","A traditional tea cafe in Hwabong-dong. Jujube tea with mini fish-shaped buns or ten-won bread."],
-  "menu":[["대추차 7,000원","Jujube tea ₩7,000"],["미니붕어빵 3,000원","Mini fish-shaped buns ₩3,000"],["십원빵 3,000원","Ten-won bread ₩3,000"]],
-  "raw":{"rid":"CeoNhBUnN0nl","name":"전통찻집 분이아씨","addr":"울산광역시 북구 화동15길 58","tel":"0507-1477-8114","lat":35.5927752,"lng":129.3698096,"week":"일:X 월:11:30-21:30 화:11:30-21:30 수:11:30-21:30 목:11:30-21:30 금:11:30-21:30 토:11:30-21:30","tags":"예쁜, 아기","mood":"가성비좋은 1예쁜 1"} },
-{ "id":"wangbangyo", "area":"ulju", "tea":["green","hanbang"], "mood":["garden","view"], "scene":"garden", "nameEn":"Wangbangyo",
-  "desc":["울주 삼동면의 정원 찻집. 경치 좋은 곳에서 1인 차 한상과 생강차, 말차라떼를 즐겨요.","A garden teahouse in Samdong-myeon, Ulju. A tea table for one, ginger tea and matcha latte in a scenic spot."],
-  "menu":[["1인 차한상 11,000원","Tea table for one ₩11,000"],["생강차 7,000원","Ginger tea ₩7,000"],["말차라떼 7,500원","Matcha latte ₩7,500"]],
-  "raw":{"rid":"8bji1A3pjwGl","name":"왕방요","addr":"울산광역시 울주군 삼동면 출강왕방길 124","tel":"0507-1322-9824","lat":35.5145017,"lng":129.1598161,"week":"일:11:00-20:00(L19:00) 월:11:00-18:00(L17:00) 화:11:00-18:00(L17:00) 수:11:00-18:00(L17:00) 목:11:00-18:00 금:11:00-18:00(L17:00) 토:11:00-20:00(L19:00)","tags":"경관/야경이좋은, 여유로운, 정원, 야외자리, 무료주차","mood":"조용한 4경관/야경이좋은 4숨은맛집 3깔끔한 3격식있는 2고급스러운 2시끌벅적한 1"} },
-{ "id":"gogodang", "area":"ulju", "tea":["dark","herb"], "mood":["garden","view"], "scene":"field", "nameEn":"Gogodang Tea House",
-  "desc":["언양 상북면의 논밭이 보이는 티하우스. 동방미인, 동정오룡 같은 대만 청차와 냉침차를 내요.","A tea house in Sangbuk-myeon, Eonyang, looking over the fields. Taiwanese oolongs such as Oriental Beauty and Dongding, and cold-brewed tea."],
-  "menu":[["프리미엄 추천 (동방미인, 동정오룡, 백차) 15,000원","Premium pick (Oriental Beauty, Dongding oolong, white tea) ₩15,000"],["고산오룡 12,000원","High-mountain oolong ₩12,000"],["피치우롱 냉침차 9,000원","Peach oolong cold brew ₩9,000"]],
-  "raw":{"rid":"lMhL4gM3It72","name":"고고당 티하우스","addr":"울산광역시 울주군 상북면 능산길 43-1","tel":"052-264-5388","lat":35.5793347,"lng":129.1053477,"week":"일:11:00-19:00 월:11:00-18:00 화:11:00-18:00 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-19:00","tags":"고급스러운, 차분한, 좌식테이블, 정원, 무료주차","mood":"고급스러운 6경관/야경이좋은 5깔끔한 4예쁜 4조용한 3숨은맛집 3"} }
-]}
+{
+"id": "hyangni",
+"area": "taehwa",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Hyangni Dawon",
+"desc": [
+"태화강 국가정원 길의 전통찻집. 정원 옆 좌식 자리에서 쌍화차와 대추차를 늦게까지 내요.",
+"A traditional teahouse on the Taehwagang National Garden road. Ssanghwa and jujube tea until late, on floor seats by the garden."
+],
+"menu": [
+[
+"쌍화차 (가격 확인 필요)",
+"Ssanghwa tea (price to be confirmed)"
+],
+[
+"대추차 (가격 확인 필요)",
+"Jujube tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "w6kn2Ekyik3k",
+"name": "향리다원",
+"addr": "울산광역시 중구 태화강국가정원길 65",
+"tel": "052-222-9831",
+"lat": 35.5533419,
+"lng": 129.2828353,
+"week": "일:11:30-22:30 월:11:30-22:30 화:11:30-22:30 수:11:30-22:30 목:11:30-22:30 금:11:30-22:30 토:11:30-22:30",
+"tags": "지역주민이찾는, 분위기좋은, 정원, 좌식",
+"mood": "지역주민이찾는 2경관/야경이좋은 1조용한 1"
+}
+},
+{
+"id": "sosowon",
+"area": "taehwa",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Sosowon",
+"desc": [
+"태화강 국가정원 길의 한방찻집. 칸막이 자리에서 쌍화차와 대추차, 여름에는 콩고물빙수를 내요.",
+"A herbal teahouse on the Taehwagang National Garden road. Ssanghwa and jujube tea in booths, with soybean powder shaved ice in summer."
+],
+"menu": [
+[
+"쌍화차 9,500원",
+"Ssanghwa tea ₩9,500"
+],
+[
+"대추차 8,500원",
+"Jujube tea ₩8,500"
+],
+[
+"콩고물빙수 1인 (5~9월) 9,000원",
+"Soybean powder shaved ice for one (May–Sep) ₩9,000"
+]
+],
+"parkNote": [
+"가게 앞에 4대쯤 세울 수 있고, 공영주차장에 세우면 할인권을 준다는 후기가 있어요.",
+"About 4 cars fit in front. Reviews say they give a discount ticket for the public car park."
+],
+"raw": {
+"rid": "zmvRfXNbh44M",
+"name": "소소원",
+"addr": "울산광역시 중구 태화강국가정원길 45",
+"tel": "052-222-3775",
+"lat": 35.5539833,
+"lng": 129.2807967,
+"week": "일:11:00-22:30(L21:30) 월:X 화:11:00-22:30(L21:30) 수:11:00-22:30(L21:30) 목:11:00-22:30 금:11:00-22:30(L21:30) 토:11:00-22:30(L21:30)",
+"tags": "푸짐한, 차분한, 정원, 칸막이, 무료주차",
+"mood": "예쁜 2고급스러운 2깔끔한 2푸짐한 2숨은맛집 2"
+}
+},
+{
+"id": "nakwon",
+"area": "taehwa",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Nakwon",
+"desc": [
+"태화강 국가정원 근처의 운치 있는 전통찻집. 직접 삶아 거른 대추차와 황제보원탕을 내요.",
+"An atmospheric traditional teahouse near Taehwagang National Garden. Jujube tea boiled and strained in-house, and emperor's tonic tea."
+],
+"menu": [
+[
+"대추차 6,000원",
+"Jujube tea ₩6,000"
+],
+[
+"황제보원탕 7,000원",
+"Emperor's tonic tea ₩7,000"
+],
+[
+"과일빙수 (2인) 13,000원",
+"Fruit shaved ice for two ₩13,000"
+]
+],
+"raw": {
+"rid": "zhl5pIjYNIq4",
+"name": "낙원",
+"addr": "울산광역시 중구 태화강국가정원길 99-1",
+"tel": "052-222-9733",
+"lat": 35.5521855,
+"lng": 129.2862844,
+"week": "일:11:30-22:00 월:11:30-22:00 화:11:30-22:00 수:11:30-22:00 목:11:30-22:00 금:11:30-22:00 토:11:30-22:00",
+"tags": "차분한, 깔끔한, 좌식테이블",
+"mood": "숨은맛집 1고급스러운 1"
+}
+},
+{
+"id": "darak",
+"area": "taehwa",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Darak",
+"desc": [
+"태화강 국가정원 길의 전통찻집. 24시간 달인 쌍화차와 두서면에서 기른 팥으로 쑨 팥빙수를 내요.",
+"A traditional teahouse on the Taehwagang National Garden road. Ssanghwa tea brewed for 24 hours and shaved ice with red beans grown in Duseo-myeon."
+],
+"menu": [
+[
+"24시간 진쌍화차 8,500원",
+"24-hour ssanghwa tea ₩8,500"
+],
+[
+"수제 대추차 8,000원",
+"Homemade jujube tea ₩8,000"
+],
+[
+"두서면 팥빙수 9,000원",
+"Duseo red bean shaved ice ₩9,000"
+]
+],
+"parkNote": [
+"건너편 공영주차장에 세우라는 후기가 있어요.",
+"Reviews say to use the public car park across the road."
+],
+"raw": {
+"rid": "TeFIrg1J72Js",
+"name": "다락",
+"addr": "울산광역시 중구 태화강국가정원길 79",
+"tel": "0507-1387-0225",
+"lat": 35.5528463,
+"lng": 129.2843263,
+"week": "일:11:00-23:00(L22:00) 월:11:00-23:00(L22:00) 화:X 수:11:00-23:00(L22:00) 목:11:00-23:00 금:11:00-23:00(L22:00) 토:11:00-23:00(L22:00)",
+"tags": "지역주민이찾는, 조용한분위기, 좌식테이블, 정원",
+"mood": "지역주민이찾는 2조용한 2"
+}
+},
+{
+"id": "dahyangulsan",
+"area": "taehwa",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Dahyang",
+"desc": [
+"태화강 국가정원 근처의 전통찻집. 쌍화차, 연잎차, 꽃차까지 전통차 종류가 많아요.",
+"A traditional teahouse near Taehwagang National Garden with a long list, from ssanghwa to lotus leaf and flower teas."
+],
+"menu": [
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+],
+[
+"대추차 6,000원",
+"Jujube tea ₩6,000"
+],
+[
+"특미 단팥죽 7,000원",
+"Special red bean porridge ₩7,000"
+]
+],
+"raw": {
+"rid": "2QY7BY0jMJYl",
+"name": "다향",
+"addr": "울산광역시 중구 태화강국가정원길 131",
+"tel": "0507-1332-1325",
+"lat": 35.5508877,
+"lng": 129.2894163,
+"week": "일:11:00-23:00 월:11:00-23:00 화:11:00-23:00 수:11:00-23:00 목:11:00-23:00 금:11:00-23:00 토:11:00-23:00",
+"tags": "지역주민이찾는, 아늑한, 정원, 좌식",
+"mood": "지역주민이찾는 2서민적인 1"
+}
+},
+{
+"id": "teayu",
+"area": "city",
+"tea": [
+"black",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Tea U",
+"desc": [
+"울산 중구의 작은 찻집. 마리아주 프레르 홍차와 로네펠트 허브티를 내요.",
+"A small teahouse in Jung-gu, Ulsan. Mariage Frères black teas and Ronnefeldt herbal teas."
+],
+"menu": [
+[
+"마리아주 프레르 홍차 6,000원",
+"Mariage Frères black tea ₩6,000"
+],
+[
+"다만 프레르 홍차 6,000원",
+"Dammann Frères black tea ₩6,000"
+],
+[
+"로네펠트 허브티 5,500원",
+"Ronnefeldt herbal tea ₩5,500"
+]
+],
+"raw": {
+"rid": "7ba1JWSpso9i",
+"name": "티유",
+"addr": "울산광역시 중구 종가로 313",
+"tel": "010-5734-1162",
+"lat": 35.5648576,
+"lng": 129.31092,
+"week": "일:X 월:12:00-20:00(L19:30) 화:12:00-20:00(L19:30) 수:X 목:12:00-20:00 금:12:00-20:00(L19:30) 토:12:00-20:00(L19:30)",
+"tags": "",
+"mood": "숨은맛집 1고급스러운 1"
+}
+},
+{
+"id": "chadam",
+"area": "city",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Chadam",
+"desc": [
+"울산 문화의거리의 전통찻집. 칸막이 자리에서 진한 쌍화차와 십전대보차를 마셔요.",
+"A traditional teahouse on Ulsan's Culture Street. Thick ssanghwa tea and sipjeon daebo tea in booths."
+],
+"menu": [
+[
+"쌍화차 8,500원",
+"Ssanghwa tea ₩8,500"
+],
+[
+"십전대보차 9,000원",
+"Sipjeon daebo tea ₩9,000"
+],
+[
+"과일차 (오미자, 모과, 오디) 5,500원",
+"Fruit tea (omija, quince, mulberry) ₩5,500"
+]
+],
+"raw": {
+"rid": "kF2OvV6PPHeX",
+"name": "차담",
+"addr": "울산광역시 중구 문화의거리 24",
+"tel": "0507-1417-6547",
+"lat": 35.556472,
+"lng": 129.3217423,
+"week": "일:X 월:11:30-22:00 화:11:30-22:00 수:11:30-22:00 목:11:30-22:00 금:11:30-22:00 토:11:30-22:00",
+"tags": "예쁜, 깔끔한, 좌식, 칸막이",
+"mood": "예쁜 2고급스러운 1"
+}
+},
+{
+"id": "damso",
+"area": "city",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Damso Traditional Teahouse",
+"desc": [
+"무거동의 전통찻집. 개별 방에서 쌍화대추차를 마시면 간식도 함께 나와요.",
+"A traditional teahouse in Mugeo-dong. Ssanghwa jujube tea in private rooms, served with snacks."
+],
+"menu": [
+[
+"쌍화대추차 8,000원",
+"Ssanghwa jujube tea ₩8,000"
+],
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+],
+[
+"대추고리 7,000원",
+"Jujube rings ₩7,000"
+]
+],
+"raw": {
+"rid": "sCtJjzXjoPlc",
+"name": "전통찻집 담소",
+"addr": "울산광역시 남구 문수로75번길 4-14",
+"tel": "0507-1408-6856",
+"lat": 35.538908,
+"lng": 129.2631052,
+"week": "일:X 월:12:00-22:00(L21:15) 화:12:00-22:00(L21:15) 수:12:00-22:00(L21:15) 목:12:00-22:00 금:12:00-22:00(L21:15) 토:12:00-22:00(L21:15)",
+"tags": "분위기좋은, 차분한, 개별룸, 좌식",
+"mood": "캐주얼한 1"
+}
+},
+{
+"id": "deulkkot",
+"area": "city",
+"tea": [
+"dark",
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Deulkkot Chatjip",
+"desc": [
+"울산 남구의 아늑한 찻집. 보이차와 오룡차, 약차, 꽃차를 다기에 우려 계속 마실 수 있게 내요.",
+"A cozy teahouse in Nam-gu, Ulsan. Pu-erh, oolong, herbal and flower teas served in teaware so you can keep steeping."
+],
+"menu": [
+[
+"효소차 (생강, 매실, 오미자 등) 4,000원",
+"Fruit syrup tea (ginger, plum, omija) ₩4,000"
+],
+[
+"발효차 (보이차, 홍차, 오룡차, 가격 확인 필요)",
+"Fermented tea (pu-erh, black, oolong; price to be confirmed)"
+],
+[
+"약차 (쌍화차, 대추차 등, 가격 확인 필요)",
+"Herbal tea (ssanghwa, jujube; price to be confirmed)"
+]
+],
+"raw": {
+"rid": "os8N2VG0GWv7",
+"name": "들꽃찻집",
+"addr": "울산광역시 남구 두왕로48번길 5-28",
+"tel": "052-265-6727",
+"lat": 35.5089115,
+"lng": 129.309478,
+"week": "일:10:30-22:00 월:10:30-22:00 화:10:30-22:00 수:10:30-22:00 목:10:30-22:00 금:10:30-22:00 토:10:30-22:00",
+"tags": "분위기좋은, 아늑한분위기",
+"mood": "지역주민이찾는 1숨은맛집 1"
+}
+},
+{
+"id": "yunseul",
+"area": "north",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Yunseul Traditional Teahouse",
+"desc": [
+"울산 북구의 전통찻집. 직접 끓인 대추고로 만든 대추라떼와 콩깨라떼가 인기예요.",
+"A traditional teahouse in Buk-gu, Ulsan. Popular for its jujube latte made with house-simmered jujube paste, and a black bean sesame latte."
+],
+"menu": [
+[
+"대추라떼 6,500원",
+"Jujube latte ₩6,500"
+],
+[
+"콩깨라떼 6,500원",
+"Black bean and sesame latte ₩6,500"
+],
+[
+"뱅쇼 6,500원",
+"Vin chaud ₩6,500"
+]
+],
+"raw": {
+"rid": "7yPeOCxYY7aq",
+"name": "전통찻집 윤슬",
+"addr": "울산 북구 화산2길 20",
+"tel": "0507-1484-1331",
+"lat": 35.5989506,
+"lng": 129.3717622,
+"week": "일:11:00-22:00(L21:30) 월:11:00-22:00(L21:30) 화:11:00-22:00(L21:30) 수:11:00-22:00(L21:30) 목:11:00-22:00 금:11:00-22:00(L21:30) 토:11:00-22:00(L21:30)",
+"tags": "서민적인, 조용한분위기, 테이크아웃, 무료주차",
+"mood": "서민적인 4지역주민이찾는 3고급스러운 2격식있는 2조용한 2깔끔한 2"
+}
+},
+{
+"id": "buniassi",
+"area": "north",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Buni Assi",
+"desc": [
+"화봉동의 전통차 카페. 대추차와 함께 미니 붕어빵이나 십원빵을 즐겨요.",
+"A traditional tea cafe in Hwabong-dong. Jujube tea with mini fish-shaped buns or ten-won bread."
+],
+"menu": [
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"미니붕어빵 3,000원",
+"Mini fish-shaped buns ₩3,000"
+],
+[
+"십원빵 3,000원",
+"Ten-won bread ₩3,000"
+]
+],
+"raw": {
+"rid": "CeoNhBUnN0nl",
+"name": "전통찻집 분이아씨",
+"addr": "울산광역시 북구 화동15길 58",
+"tel": "0507-1477-8114",
+"lat": 35.5927752,
+"lng": 129.3698096,
+"week": "일:X 월:11:30-21:30 화:11:30-21:30 수:11:30-21:30 목:11:30-21:30 금:11:30-21:30 토:11:30-21:30",
+"tags": "예쁜, 아기",
+"mood": "가성비좋은 1예쁜 1"
+}
+},
+{
+"id": "wangbangyo",
+"area": "ulju",
+"tea": [
+"green",
+"hanbang"
+],
+"mood": [
+"garden",
+"view"
+],
+"scene": "garden",
+"nameEn": "Wangbangyo",
+"desc": [
+"울주 삼동면의 정원 찻집. 경치 좋은 곳에서 1인 차 한상과 생강차, 말차라떼를 즐겨요.",
+"A garden teahouse in Samdong-myeon, Ulju. A tea table for one, ginger tea and matcha latte in a scenic spot."
+],
+"menu": [
+[
+"1인 차한상 11,000원",
+"Tea table for one ₩11,000"
+],
+[
+"생강차 7,000원",
+"Ginger tea ₩7,000"
+],
+[
+"말차라떼 7,500원",
+"Matcha latte ₩7,500"
+]
+],
+"raw": {
+"rid": "8bji1A3pjwGl",
+"name": "왕방요",
+"addr": "울산광역시 울주군 삼동면 출강왕방길 124",
+"tel": "0507-1322-9824",
+"lat": 35.5145017,
+"lng": 129.1598161,
+"week": "일:11:00-20:00(L19:00) 월:11:00-18:00(L17:00) 화:11:00-18:00(L17:00) 수:11:00-18:00(L17:00) 목:11:00-18:00 금:11:00-18:00(L17:00) 토:11:00-20:00(L19:00)",
+"tags": "경관/야경이좋은, 여유로운, 정원, 야외자리, 무료주차",
+"mood": "조용한 4경관/야경이좋은 4숨은맛집 3깔끔한 3격식있는 2고급스러운 2시끌벅적한 1"
+}
+},
+{
+"id": "gogodang",
+"area": "ulju",
+"tea": [
+"dark",
+"herb"
+],
+"mood": [
+"garden",
+"view"
+],
+"scene": "field",
+"nameEn": "Gogodang Tea House",
+"desc": [
+"언양 상북면의 논밭이 보이는 티하우스. 동방미인, 동정오룡 같은 대만 청차와 냉침차를 내요.",
+"A tea house in Sangbuk-myeon, Eonyang, looking over the fields. Taiwanese oolongs such as Oriental Beauty and Dongding, and cold-brewed tea."
+],
+"menu": [
+[
+"프리미엄 추천 (동방미인, 동정오룡, 백차) 15,000원",
+"Premium pick (Oriental Beauty, Dongding oolong, white tea) ₩15,000"
+],
+[
+"고산오룡 12,000원",
+"High-mountain oolong ₩12,000"
+],
+[
+"피치우롱 냉침차 9,000원",
+"Peach oolong cold brew ₩9,000"
+]
+],
+"raw": {
+"rid": "lMhL4gM3It72",
+"name": "고고당 티하우스",
+"addr": "울산광역시 울주군 상북면 능산길 43-1",
+"tel": "052-264-5388",
+"lat": 35.5793347,
+"lng": 129.1053477,
+"week": "일:11:00-19:00 월:11:00-18:00 화:11:00-18:00 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-19:00",
+"tags": "고급스러운, 차분한, 좌식테이블, 정원, 무료주차",
+"mood": "고급스러운 6경관/야경이좋은 5깔끔한 4예쁜 4조용한 3숨은맛집 3"
+}
+},
+{
+"id": "olleus",
+"area": "ulju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Olle",
+"desc": [
+"문수산 자락의 전통찻집. 개별 방에서 직접 끓인 수제 대추차를 마셔요.",
+"A traditional teahouse at the foot of Munsusan. Homemade jujube tea in private rooms."
+],
+"menu": [
+[
+"수제 대추차 7,500원",
+"Homemade jujube tea ₩7,500"
+]
+],
+"raw": {
+"rid": "escci7VPbRU1",
+"name": "올레",
+"addr": "울산 울주군 청량읍 율리영해1길 115",
+"tel": "052-225-7942",
+"lat": 35.5298721,
+"lng": 129.232601,
+"week": "일:10:00-22:00 월:10:00-22:00 화:10:00-22:00 수:10:00-22:00 목:10:00-22:00 금:10:00-22:00 토:10:00-22:00",
+"tags": "분위기좋은, 조용한, 개별룸",
+"mood": "이국적/이색적 1경관/야경이좋은 1"
+}
+},
+{
+"id": "natdal",
+"area": "ulju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Natdal Cafe",
+"desc": [
+"범서읍 구영리의 조용한 전통차 카페. 수제 쌍화차와 수제 대추차를 내요.",
+"A quiet traditional tea cafe in Guyeong-ri, Beomseo-eup. Homemade ssanghwa and jujube tea."
+],
+"menu": [
+[
+"수제 쌍화차 7,500원",
+"Homemade ssanghwa tea ₩7,500"
+],
+[
+"수제 대추차 7,000원",
+"Homemade jujube tea ₩7,000"
+]
+],
+"raw": {
+"rid": "tQDFLF70trnJ",
+"name": "낮달 카페",
+"addr": "울산 울주군 범서읍 구영로 216-3",
+"tel": "052-246-2001",
+"lat": 35.5655278,
+"lng": 129.248473,
+"week": "일:10:00-21:00 월:10:00-21:00 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:10:00-21:00",
+"tags": "조용한, 아늑한, 무료주차",
+"mood": "조용한 2깔끔한 1"
+}
+},
+{
+"id": "guyurim",
+"area": "north",
+"tea": [
+"hanbang"
+],
+"mood": [
+"hanok",
+"view"
+],
+"scene": "hanok",
+"nameEn": "Guyurim",
+"desc": [
+"북구 동해안로의 한옥 카페. 한약재로 달인 쌍화차와 수제 대추차를 정원에서 즐겨요.",
+"A hanok cafe on the east coast road in Buk-gu. Ssanghwa tea brewed from medicinal herbs and homemade jujube tea in the garden."
+],
+"menu": [
+[
+"한방쌍화차 8,000원",
+"Herbal ssanghwa tea ₩8,000"
+],
+[
+"수제대추차 8,000원",
+"Homemade jujube tea ₩8,000"
+],
+[
+"인삼라떼 7,500원",
+"Ginseng latte ₩7,500"
+]
+],
+"raw": {
+"rid": "u08dTb1ndAu5",
+"name": "구유림",
+"addr": "울산광역시 북구 동해안로 1335",
+"tel": "0507-1407-0900",
+"lat": 35.6100991,
+"lng": 129.4559605,
+"week": "일:10:00-22:00(L21:30) 월:10:00-22:00(L21:30) 화:10:00-22:00(L21:30) 수:10:00-22:00(L21:30) 목:10:00-22:00(L21:30) 금:10:00-22:00 토:10:00-22:00(L21:30)",
+"tags": "경관/야경이좋은, 여유로운, 야외테라스, 정원, 무료주차",
+"mood": "경관/야경이좋은 7예쁜 5시끌벅적한 2지역주민이찾는 2"
+}
+},
+{
+"id": "ogyejeol",
+"area": "ulju",
+"tea": [
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Cafe Ogyejeol",
+"desc": [
+"두동면의 정원 카페. 오계절 꽃차와 보리수티, 직접 담근 청으로 만든 레몬생강티를 내요.",
+"A garden cafe in Dudong-myeon. House flower tea, silverberry tea and lemon ginger tea from homemade syrup."
+],
+"menu": [
+[
+"오계절 꽃차 7,000원",
+"Ogyejeol flower tea ₩7,000"
+],
+[
+"보리수티 6,000원",
+"Silverberry tea ₩6,000"
+],
+[
+"레몬생강티 6,000원",
+"Lemon ginger tea ₩6,000"
+]
+],
+"raw": {
+"rid": "8vLSuz8ub2nd",
+"name": "카페 오계절",
+"addr": "울산광역시 울주군 두동면 박제상로 294-108",
+"tel": "0507-1410-2859",
+"lat": 35.6648883,
+"lng": 129.2373771,
+"week": "일:10:30-19:00(L18:00) 월:X 화:10:30-19:00(L18:00) 수:10:30-19:00(L18:00) 목:10:30-19:00(L18:00) 금:10:30-19:00 토:10:30-19:00(L18:00)",
+"tags": "격식있는, 예쁜, 테라스, 정원, 무료주차",
+"mood": "격식있는 3조용한 3고급스러운 2"
+}
+},
+{
+"id": "sage",
+"area": "ulju",
+"tea": [
+"green",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Sage",
+"desc": [
+"상북면의 넓은 티하우스. 제주 유기농 세작 녹차와 말차 라떼, 자두 홍차 에이드를 내요.",
+"A roomy tea house in Sangbuk-myeon. Jeju organic sejak green tea, matcha latte and plum black tea ade."
+],
+"menu": [
+[
+"세작 8,000원",
+"Sejak green tea ₩8,000"
+],
+[
+"말차라떼 7,000원",
+"Matcha latte ₩7,000"
+],
+[
+"자두블랙티에이드 7,500원",
+"Plum black tea ade ₩7,500"
+]
+],
+"raw": {
+"rid": "Nfl7bYeFqv7f",
+"name": "세이지",
+"addr": "울산광역시 울주군 상북면 능산길 68",
+"tel": "0507-1463-3277",
+"lat": 35.58148,
+"lng": 129.1069458,
+"week": "일:10:30-21:00(L20:30) 월:X 화:10:30-21:00(L20:30) 수:10:30-21:00(L20:30) 목:10:30-21:00(L20:30) 금:10:30-21:00 토:10:30-21:00(L20:30)",
+"tags": "조용한, 차분한, 편한의자, 무료주차",
+"mood": "조용한 3고급스러운 1"
+}
+},
+{
+"id": "yundam",
+"area": "city",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Yundam",
+"desc": [
+"남구 삼산동의 깔끔한 티하우스. 금준미와 대홍포 같은 잎차, 우롱 밀크티를 바 자리에서 마셔요.",
+"A neat tea house in Samsan-dong, Nam-gu. Leaf teas like Jin Jun Mei and Da Hong Pao, and oolong milk tea at the bar."
+],
+"menu": [
+[
+"금준미 9,000원",
+"Jin Jun Mei ₩9,000"
+],
+[
+"대홍포 8,000원",
+"Da Hong Pao ₩8,000"
+],
+[
+"우롱밀크티 6,800원",
+"Oolong milk tea ₩6,800"
+]
+],
+"raw": {
+"rid": "xbwO7n8IiAbv",
+"name": "윤담",
+"addr": "울산광역시 남구 월평로 213",
+"tel": "0507-1320-7902",
+"lat": 35.5465379,
+"lng": 129.3282422,
+"week": "일:X 월:X 화:12:00-19:00 수:10:30-19:00 목:10:30-19:00 금:10:30-19:00 토:11:00-18:00",
+"tags": "깔끔한, 조용한분위기, 정원, 바테이블",
+"mood": "깔끔한 3격식있는 1"
+}
+},
+{
+"id": "kkotteul",
+"area": "ulju",
+"tea": [
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Cafe Kkotteul",
+"desc": [
+"범서읍 숲속의 정원 카페. 계절마다 꽃을 따서 여러 번 덖은 꽃차를 내요.",
+"A garden cafe in the woods of Beomseo-eup. Flower tea from seasonal blossoms roasted several times."
+],
+"menu": [
+[
+"꽃차 7,000원",
+"Flower tea ₩7,000"
+]
+],
+"raw": {
+"rid": "KG6qqLxVfIsc",
+"name": "카페 꽃뜰",
+"addr": "울산 울주군 범서읍 척과로 237",
+"tel": "0507-1311-8705",
+"lat": 35.6254252,
+"lng": 129.2640247,
+"week": "일:14:00-19:00 월:X 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "예쁜, 숲속, 정원",
+"mood": ""
+}
+},
+{
+"id": "kkotchastory",
+"area": "city",
+"tea": [
+"herb",
+"green"
+],
+"mood": [
+"garden"
+],
+"scene": "table",
+"nameEn": "Kkotcha Story",
+"desc": [
+"동구의 꽃차 찻집. 꽃차와 잎차를 늦게까지 내요.",
+"A flower tea house in Dong-gu. Flower tea and leaf tea, open late."
+],
+"menu": [
+[
+"꽃차 5,000원",
+"Flower tea ₩5,000"
+],
+[
+"잎차 5,000원",
+"Leaf tea ₩5,000"
+]
+],
+"raw": {
+"rid": "FiNVIvfoKMU0",
+"name": "꽃차스토리",
+"addr": "울산광역시 동구 동진로 15",
+"tel": "052-252-2505",
+"lat": 35.4867765,
+"lng": 129.427032,
+"week": "일:10:00-23:00 월:10:00-23:00 화:10:00-23:00 수:10:00-23:00 목:10:00-23:00 금:10:00-23:00 토:10:00-23:00",
+"tags": "예쁜, 깨끗, 정원",
+"mood": ""
+}
+},
+{
+"id": "giwajip",
+"area": "ulju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"hanok"
+],
+"scene": "hanok",
+"nameEn": "Eonyang Giwajip Dabang",
+"desc": [
+"언양 읍내의 기와집 다방. 쌍화차와 생강차를 조용히 마셔요.",
+"A tile-roofed teahouse in central Eonyang. Ssanghwa and ginger tea in a quiet room."
+],
+"menu": [
+[
+"기와집다방 쌍화차 7,000원",
+"Giwajip ssanghwa tea ₩7,000"
+],
+[
+"유자에이드 6,000원",
+"Citron ade ₩6,000"
+]
+],
+"raw": {
+"rid": "IuvqDSr0egEM",
+"name": "언양기와집다방",
+"addr": "울산광역시 울주군 언양읍 남문길 27",
+"tel": "0507-1326-5706",
+"lat": 35.5652219,
+"lng": 129.1224203,
+"week": "일:11:30-19:00 월:11:30-19:00 화:11:30-19:00 수:11:30-19:00 목:11:30-19:00 금:11:30-19:00 토:11:30-19:00",
+"tags": "가성비좋은, 기와집",
+"mood": "가성비좋은 2"
+}
+},
+{
+"id": "oejindaso",
+"area": "ulju",
+"tea": [
+"green",
+"dark",
+"black",
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "table",
+"nameEn": "Oejin Daso",
+"desc": [
+"삼동면의 한적한 전통차 찻집. 녹차, 청차, 흑차, 보이차, 홍차, 꽃차와 직접 만든 차를 골라 마셔요.",
+"A quiet traditional tea house in Samdong-myeon. Choose green, oolong, dark, pu-erh, black, flower or house-made teas."
+],
+"menu": [
+[
+"녹차, 청차, 흑차 (가격 확인 필요)",
+"Green, oolong, dark tea (price to be confirmed)"
+],
+[
+"보이차, 홍차 (가격 확인 필요)",
+"Pu-erh, black tea (price to be confirmed)"
+],
+[
+"수제차, 화차 (가격 확인 필요)",
+"House-made and flower tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "0CRfw4sZFVE6",
+"name": "외진다소",
+"addr": "울산광역시 울주군 삼동면 금곡길 231-4",
+"tel": "052-264-9850",
+"lat": 35.4950633,
+"lng": 129.1415301,
+"week": "일:11:00-19:00 월:X 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "daunjae",
+"area": "ulju",
+"tea": [
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Tea House Daunjae",
+"book": true,
+"cls": [
+"계절마다 찻자리를 열고 다도 체험을 할 수 있다고 나와 있어요.",
+"Holds seasonal tea gatherings and tea ceremony sessions."
+],
+"desc": [
+"청량읍의 티하우스. 좌식 자리에서 계절 찻자리를 열고, 예약해서 가요.",
+"A tea house in Cheongnyang-eup. Seasonal tea sessions on floor seats, by reservation."
+],
+"menu": [
+[
+"계절 찻자리 (가격 확인 필요)",
+"Seasonal tea session (price to be confirmed)"
+]
+],
+"hoursNote": [
+"오후 5시에 닫아요.",
+"Closes at 5 pm."
+],
+"raw": {
+"rid": "o0lhBVbmZlJg",
+"name": "티하우스 다운재",
+"addr": "울산광역시 울주군 청량읍 담안길 38",
+"tel": "052-260-5872",
+"lat": 35.5167638,
+"lng": 129.2297564,
+"week": "일:X 월:X 화:11:00-17:00 수:11:00-17:00 목:11:00-17:00 금:11:00-17:00 토:11:00-17:00",
+"tags": "예약, 예쁜, 좌식, 다도체험",
+"mood": ""
+}
+},
+{
+"id": "goheonsanbang",
+"area": "ulju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Goheon Sanbang",
+"desc": [
+"상북면 고헌산 아래의 전통찻집. 전통차에 양갱을 곁들여요.",
+"A traditional teahouse below Goheonsan in Sangbuk-myeon. Traditional tea with yanggaeng."
+],
+"menu": [
+[
+"전통차 (가격 확인 필요)",
+"Traditional tea (price to be confirmed)"
+],
+[
+"양갱 (가격 확인 필요)",
+"Yanggaeng (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "flUSTv6K83Q6",
+"name": "고헌산방",
+"addr": "울산광역시 울주군 상북면 신기길 50",
+"tel": "052-221-1230",
+"lat": 35.6179292,
+"lng": 129.0738824,
+"week": "일:11:30-18:00 월:11:30-18:00 화:11:30-18:00 수:11:30-18:00 목:11:30-18:00 금:11:30-18:00 토:11:30-18:00",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

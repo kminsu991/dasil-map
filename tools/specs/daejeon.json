@@ -607,6 +607,388 @@
 "tags": "유럽풍, 예약가능",
 "mood": "숨은맛집 1고급스러운 1"
 }
+},
+{
+"id": "dain",
+"area": "yuseong",
+"tea": [
+"green",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dain",
+"desc": [
+"반석동의 차분한 찻집. 지리산 우전 녹차와 백모단 백차, 목련 한 송이를 띄우는 꽃차를 내요.",
+"A calm teahouse in Banseok-dong. Jirisan ujeon green tea, Bai Mudan white tea, and a whole magnolia blossom tea."
+],
+"menu": [
+[
+"지리산 우전 녹차 15,000원",
+"Jirisan ujeon green tea ₩15,000"
+],
+[
+"백모단 백차 10,000원",
+"Bai Mudan white tea ₩10,000"
+],
+[
+"한송이 목련꽃차 8,000원",
+"Whole magnolia flower tea ₩8,000"
+]
+],
+"raw": {
+"rid": "VGvZ9US2y2c1",
+"name": "다인",
+"addr": "대전 유성구 지족로349번길 28",
+"tel": "0507-1364-9130",
+"lat": 36.3880448,
+"lng": 127.3160938,
+"week": "일:12:00-22:00 월:X 화:17:00-22:00 수:12:00-22:00 목:12:00-22:00 금:12:00-22:00 토:12:00-22:00",
+"tags": "차분한, 깔끔한, 테이크아웃",
+"mood": ""
+}
+},
+{
+"id": "chareulpumda",
+"area": "yuseong",
+"tea": [
+"dark",
+"black",
+"herb"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Chareul Pumda",
+"desc": [
+"유성 복용동의 하천이 보이는 찻집. 여섯 가지 차를 차례로 맛보는 차마카세와 2001년 보이차를 내요.",
+"A teahouse by the stream in Bogyong-dong, Yuseong. A six-tea tasting course and 2001 pu-erh."
+],
+"menu": [
+[
+"차마카세 (6대 다류) 35,000원",
+"Tea tasting course (six tea types) ₩35,000"
+],
+[
+"보이차 (2001년) 8,000원",
+"Pu-erh (2001) ₩8,000"
+],
+[
+"홍차 (전홍, 기문, 아쌈) 8,000원",
+"Black tea (Dianhong, Keemun, Assam) ₩8,000"
+]
+],
+"raw": {
+"rid": "QaYwJcmhP89V",
+"name": "차를품다",
+"addr": "대전광역시 유성구 복용남로 25",
+"tel": "042-822-3939",
+"lat": 36.3425139,
+"lng": 127.3095935,
+"week": "일:X 월:X 화:11:30-19:00 수:11:30-19:00 목:11:30-19:00 금:11:30-19:00 토:11:30-19:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "arieum",
+"area": "yuseong",
+"tea": [
+"green",
+"black",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Arieum Tea Bar",
+"cls": [
+"다도 체험이 가능한 곳으로 소개돼 있어요.",
+"Listed as a place where you can try a tea ceremony."
+],
+"desc": [
+"유성 문지동의 한국차 티바. 하동 세작 녹차와 함평 황차, 악양 우롱차 같은 우리 차를 내요.",
+"A Korean tea bar in Munji-dong, Yuseong. Korean teas such as Hadong sejak green tea, Hampyeong yellow tea and Agyang oolong."
+],
+"menu": [
+[
+"하동 세작 녹차 9,500원",
+"Hadong sejak green tea ₩9,500"
+],
+[
+"함평 서호 황차 12,500원",
+"Hampyeong Seoho yellow tea ₩12,500"
+],
+[
+"죽로 홍차 10,300원",
+"Jukro black tea ₩10,300"
+]
+],
+"hoursNote": [
+"금·토·일요일에만 열어요.",
+"Open Friday to Sunday only."
+],
+"raw": {
+"rid": "Vmi56661GuWg",
+"name": "아리음티바",
+"addr": "대전광역시 유성구 문지로 323-15",
+"tel": "0507-1334-5498",
+"lat": 36.3956441,
+"lng": 127.4061375,
+"week": "일:12:00-18:00 월:X 화:X 수:X 목:X 금:12:00-18:00 토:12:00-18:00",
+"tags": "여유로운, 다도체험, 예약가능",
+"mood": ""
+}
+},
+{
+"id": "kkotnarae",
+"area": "yuseong",
+"tea": [
+"black",
+"herb"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Kkotnarae Herb",
+"desc": [
+"어은동의 유럽풍 허브·홍차 가게. 블렌딩 대회 금상을 받은 홍차와 마살라 차이, 꽃차 라떼를 내요.",
+"A European-style herb and black tea shop in Eoeun-dong. An award-winning black tea blend, masala chai and flower tea latte."
+],
+"menu": [
+[
+"스위트러브 (블렌딩 홍차) 7,000원",
+"Sweet Love (blended black tea) ₩7,000"
+],
+[
+"마살라차이 8,000원",
+"Masala chai ₩8,000"
+],
+[
+"꽃차라떼 8,000원",
+"Flower tea latte ₩8,000"
+]
+],
+"raw": {
+"rid": "Yxq8uuTNFx50",
+"name": "꽃나래허브",
+"addr": "대전광역시 유성구 어은로 42",
+"tel": "042-864-1153",
+"lat": 36.3622007,
+"lng": 127.3577,
+"week": "일:11:00-21:30 월:X 화:11:00-21:00 수:11:00-21:00 목:11:00-21:00 금:11:00-21:00 토:11:00-21:30",
+"tags": "유럽",
+"mood": ""
+}
+},
+{
+"id": "matchadj",
+"area": "yuseong",
+"tea": [
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Matcha (Shinsegae Daejeon)",
+"desc": [
+"대전 신세계 백화점 안의 말차 가게. 말차 밀크티와 볶은 녹차 밀크티, 쑥 밀크티를 내요.",
+"A matcha shop inside Shinsegae Department Store, Daejeon. Matcha milk tea, roasted green tea milk tea and mugwort milk tea."
+],
+"menu": [
+[
+"말차 밀크티 7,000원",
+"Matcha milk tea ₩7,000"
+],
+[
+"볶은 녹차 밀크티 6,500원",
+"Roasted green tea milk tea ₩6,500"
+],
+[
+"쑥 밀크티 6,000원",
+"Mugwort milk tea ₩6,000"
+]
+],
+"raw": {
+"rid": "NhCAgpSSNXOz",
+"name": "맷차 신세계백화점Art&Science점",
+"addr": "대전광역시 유성구 엑스포로 1",
+"tel": "042-607-8531",
+"lat": 36.3750313,
+"lng": 127.3820968,
+"week": "일:10:30-21:30 월:10:30-21:30 화:10:30-21:30 수:10:30-21:30 목:10:30-21:30 금:10:30-21:30 토:10:30-21:30",
+"tags": "깔끔한, 시끌벅적한, 테이크아웃, 무료주차",
+"mood": "깔끔한 5시끌벅적한 4캐주얼한 3예쁜 1"
+}
+},
+{
+"id": "subussi",
+"area": "west",
+"tea": [
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Daejeon Saram Subussi",
+"book": true,
+"desc": [
+"서구 변동 주택가의 애프터눈 찻집. 홍차와 디저트를 차례로 내는 홍차 오마카세가 대표예요.",
+"An afternoon tea house in a quiet Byeon-dong neighborhood. Its signature is a black tea tasting course with desserts."
+],
+"menu": [
+[
+"수부씨 정찬 (홍차 오마카세) 30,000원",
+"Subussi set (black tea tasting course) ₩30,000"
+],
+[
+"마카롱 세트 10,000원",
+"Macaron set ₩10,000"
+]
+],
+"hoursNote": [
+"목·금·토·일요일에만 열어요.",
+"Open Thursday to Sunday only."
+],
+"raw": {
+"rid": "CNE1SVtk2yQm",
+"name": "대전사람 수부씨",
+"addr": "대전광역시 서구 변정4길 30",
+"tel": "0507-1397-1390",
+"lat": 36.3222075,
+"lng": 127.38393,
+"week": "일:10:00-19:00(L17:30) 월:X 화:X 수:X 목:10:00-19:00(L17:30) 금:10:00-19:00 토:10:00-19:00(L17:30)",
+"tags": "예쁜, 테라스, 예약필수",
+"mood": "예쁜 4조용한 3깔끔한 2격식있는 2"
+}
+},
+{
+"id": "carpemis",
+"area": "oldtown",
+"tea": [
+"black"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Carpemis",
+"desc": [
+"태평동의 앤티크한 유럽풍 카페. 웨딩 임페리얼 같은 홍차와 애프터눈티 세트를 늦게까지 내요.",
+"An antique European-style cafe in Taepyeong-dong. Black teas like Wedding Imperial and an afternoon tea set, open late."
+],
+"menu": [
+[
+"웨딩 임페리얼 홍차 10,000원",
+"Wedding Imperial black tea ₩10,000"
+],
+[
+"애프터눈티 세트 25,000원",
+"Afternoon tea set ₩25,000"
+]
+],
+"raw": {
+"rid": "KlFsgjNKhcYJ",
+"name": "카르페미스",
+"addr": "대전광역시 중구 태평로14번길 21-10",
+"tel": "070-7780-0060",
+"lat": 36.3185009,
+"lng": 127.3931262,
+"week": "일:12:00-21:30 월:10:30-22:30 화:10:30-22:30 수:10:30-22:30 목:10:30-23:00 금:10:30-23:00 토:10:30-23:00",
+"tags": "유럽풍, 엔틱한, 테라스",
+"mood": "숨은맛집 1예쁜 1"
+}
+},
+{
+"id": "gongbangswim",
+"area": "oldtown",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Gongbang Cafe Swim",
+"desc": [
+"중구 부사동의 공방 카페. 직접 달인 달지 않은 쌍화차와 블렌딩차, 오란다를 내요.",
+"A craft-studio cafe in Busa-dong, Jung-gu. House-brewed, not-too-sweet ssanghwa tea, blended tea and oranda sweets."
+],
+"menu": [
+[
+"쌍화차 6,000원",
+"Ssanghwa tea ₩6,000"
+],
+[
+"블랜딩차 5,500원",
+"Blended tea ₩5,500"
+],
+[
+"오란다·쌀강정 1,500원",
+"Oranda and rice crisps ₩1,500"
+]
+],
+"raw": {
+"rid": "uCUGj7N3DXxL",
+"name": "공방카페 쉼",
+"addr": "대전광역시 중구 보문로 59",
+"tel": "0507-1362-5332",
+"lat": 36.3129792,
+"lng": 127.4343885,
+"week": "일:X 월:11:00-22:00 화:11:00-22:00 수:11:00-22:00 목:11:00-22:00 금:11:00-22:00 토:11:00-22:00",
+"tags": "독특한, 깨끗, 테라스",
+"mood": ""
+}
+},
+{
+"id": "jungangdabang",
+"area": "oldtown",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Jungang Dabang",
+"desc": [
+"대전역 근처의 옛날 다방. 칸막이 자리에서 수국차와 꿀대추차, 생강차를 마셔요.",
+"An old-style coffee house near Daejeon Station. Hydrangea tea, honey jujube tea and ginger tea in partitioned booths."
+],
+"menu": [
+[
+"수국차 3,000원",
+"Hydrangea tea ₩3,000"
+],
+[
+"꿀대추 4,000원",
+"Honey jujube tea ₩4,000"
+],
+[
+"생강차 3,000원",
+"Ginger tea ₩3,000"
+]
+],
+"raw": {
+"rid": "jeuebafBxGQ6",
+"name": "중앙다방",
+"addr": "대전광역시 동구 대전로797번길 33",
+"tel": "042-255-4485",
+"lat": 36.3300118,
+"lng": 127.4311763,
+"week": "일:09:00-19:00 월:09:00-19:00 화:09:00-19:00 수:09:00-19:00 목:09:00-19:00 금:09:00-19:00 토:09:00-19:00",
+"tags": "빈티지, 7080, 칸막이",
+"mood": "서민적인 1숨은맛집 1"
+}
 }
 ]
 }
