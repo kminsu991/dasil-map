@@ -1,108 +1,1437 @@
-{ "prov": "gangwon", "provKo": "강원", "provEn": "Gangwon", "checked": "2026년 12월 17일",
+{
+"prov": "gangwon",
+"provKo": "강원",
+"provEn": "Gangwon",
+"checked": "2026년 12월 17일",
 "houses": [
-{ "id":"doyahouse", "area":"gangneung", "tea":["dark","black","green"], "mood":["neat"], "scene":"table", "nameEn":"Doya House",
-  "desc":["동해시의 차분한 티룸. 봉황단총과 백호은침 같은 잎차와 밀크티를 내요.","A calm tea room in Donghae. Leaf teas like Phoenix Dancong and Silver Needle, plus milk tea."],
-  "menu":[["봉황단총 (밀란향) 11,000원","Phoenix Dancong (honey orchid) ₩11,000"],["백호은침 12,500원","Silver Needle ₩12,500"],["멜로우 아우어 밀크티 7,000원","Mellow Hour milk tea ₩7,000"]],
-  "raw":{"rid":"V8WxTJrSnjFz","name":"도야하우스","addr":"강원특별자치도 동해시 발한로 223-1","tel":"0507-1339-3431","lat":37.5493547,"lng":129.1084393,"week":"일:10:30-19:00(L18:30) 월:10:30-19:00(L18:30) 화:10:30-19:00(L18:30) 수:X 목:10:30-19:00 금:10:30-19:00(L18:30) 토:10:30-19:00(L18:30)","tags":"고급스러운, 차분한, 테이크아웃, 반려동물동반","mood":"조용한 6고급스러운 6격식있는 4예쁜 3"} },
-{ "id":"simancha", "area":"gangneung", "tea":["green","dark"], "mood":["garden"], "scene":"garden", "nameEn":"Simancha",
-  "desc":["강릉 시내의 조용한 찻집. 호지차 빙수와 밀키 우롱, 말차롤을 좌식 자리에서도 즐겨요.","A quiet teahouse in central Gangneung. Hojicha shaved ice, milky oolong and matcha roll, with floor seats too."],
-  "menu":[["호지차 빙수 17,000원","Hojicha shaved ice ₩17,000"],["밀키우롱 8,500원","Milky oolong ₩8,500"],["말차롤 7,500원","Matcha roll ₩7,500"]],
-  "raw":{"rid":"FMbjFm8009l5","name":"시만차","addr":"강원도 강릉시 임영로 192","tel":"0507-1425-0131","lat":37.7582604,"lng":128.8918962,"week":"일:11:00-19:00(L18:30) 월:X 화:X 수:11:00-19:00(L18:30) 목:11:00-19:00 금:11:00-19:00(L18:30) 토:11:00-19:00(L18:30)","tags":"조용한, 차분한, 좌식테이블, 정원, 무료주차","mood":"조용한 10깔끔한 9예쁜 8고급스러운 6"} },
-{ "id":"ugagn", "area":"gangneung", "tea":["hanbang","dark"], "mood":["garden","view"], "scene":"garden", "nameEn":"Uga",
-  "desc":["강릉 사천면의 한적한 한방 찻집. 여러 한방차와 생차, 숙차 중에 고르는 보이차를 내요.","A quiet herbal tea house in Sacheon-myeon, Gangneung. Several herbal blends and pu-erh, raw or ripe."],
-  "menu":[["한방차 6,000원","Herbal tea ₩6,000"],["보이차 (생차, 숙차) 6,000원","Pu-erh (raw or ripe) ₩6,000"],["우가고 차 8,000원","Uga-go tea ₩8,000"]],
-  "raw":{"rid":"AbbcFZloJUXA","name":"우가","addr":"강원도 강릉시 사천면 산대월길 147-4","tel":"0507-1345-3508","lat":37.8163723,"lng":128.8713122,"week":"일:11:00-19:00(L18:30) 월:X 화:11:00-19:00(L18:30) 수:11:00-19:00(L18:30) 목:11:00-19:00 금:11:00-19:00(L18:30) 토:11:00-19:00(L18:30)","tags":"경관/야경이좋은, 한적한, 테라스, 정원, 무료주차","mood":"경관/야경이좋은 4조용한 3"} },
-{ "id":"matcharo", "area":"gangneung", "tea":["green"], "mood":["neat"], "scene":"table", "nameEn":"Matcharo",
-  "desc":["강릉 초당동의 말차 카페. 순수 말차와 말차크림라떼, 호지차라떼를 내요.","A matcha cafe in Chodang-dong, Gangneung. Pure matcha, matcha cream latte and hojicha latte."],
-  "menu":[["순수말차 (가격 확인 필요)","Pure matcha (price to be confirmed)"],["말차크림라떼 7,300원","Matcha cream latte ₩7,300"],["호지차라떼 6,300원","Hojicha latte ₩6,300"]],
-  "raw":{"rid":"rgxE6dA4jyJs","name":"말차로","addr":"강원특별자치도 강릉시 초당원길 46","tel":"010-5364-2185","lat":37.7856507,"lng":128.9151224,"week":"일:10:00-19:00(L18:45) 월:10:00-19:00(L18:45) 화:X 수:10:00-19:00(L18:45) 목:10:00-19:00 금:10:00-19:00(L18:45) 토:10:00-19:00(L18:45)","tags":"서민적인, 예쁜, 테라스, 테이크아웃, 무료주차","mood":"숨은맛집 4서민적인 2조용한 2"} },
-{ "id":"majung", "area":"gangneung", "tea":["green","dark","black"], "mood":["neat"], "scene":"table", "nameEn":"Majung",
-  "desc":["강릉 포남동의 차분한 찻집. 녹차, 백차, 청차, 황차, 홍차를 골라 마셔요.","A calm teahouse in Ponam-dong, Gangneung. Choose green, white, oolong, yellow or black tea."],
-  "menu":[["녹차 7,000원","Green tea ₩7,000"],["청차 7,000원","Oolong ₩7,000"],["황차 7,000원","Yellow tea ₩7,000"]],
-  "raw":{"rid":"1A9Aqd4fPdje","name":"마중","addr":"강원도 강릉시 하평길 5","tel":"0507-1364-9303","lat":37.7697312,"lng":128.9093306,"week":"일:12:00-21:00 월:12:00-21:00 화:12:00-21:00 수:12:00-21:00 목:12:00-21:00 금:12:00-21:00 토:12:00-21:00","tags":"분위기좋은, 차분한","mood":"고급스러운 1캐주얼한 1조용한 1"} },
-{ "id":"siganjeongwon", "area":"gangneung", "tea":["hanbang"], "mood":["garden"], "scene":"garden", "nameEn":"Siganui Jeongwon",
-  "desc":["주문진 산자락의 한적한 찻집. 9번 찌고 말린 숙지황으로 달인 쌍화탕과 경산 대추로 고은 대추탕을 내요.","A quiet teahouse in the hills of Jumunjin. Ssanghwa tang from nine-times steamed rehmannia, and jujube tang from Gyeongsan jujubes."],
-  "menu":[["쌍화탕 10,000원","Ssanghwa tang ₩10,000"],["대추탕 11,000원","Jujube tang ₩11,000"]],
-  "raw":{"rid":"6dFeyI1C6lbt","name":"시간의정원","addr":"강원도 강릉시 주문진읍 신리천로 606-29","tel":"033-661-8837","lat":37.8851618,"lng":128.7682352,"week":"일:11:30-17:00 월:X 화:12:00-17:00 수:12:00-17:00 목:12:00-17:00 금:12:00-17:00 토:11:30-17:00","tags":"한적한, 힐링카페, 테라스, 테이크아웃","mood":"숨은맛집 1"} },
-{ "id":"daraeheon", "area":"sokcho", "tea":["hanbang","herb"], "mood":["hanok","view"], "scene":"sea", "sea":true, "nameEn":"Naksan Daraeheon",
-  "desc":["낙산사 안의 한옥 찻집. 바다를 보며 야생다래차와 쌍화차, 조선생강차를 마셔요.","A hanok teahouse inside Naksansa Temple. Wild kiwiberry tea, ssanghwa and ginger tea with a sea view."],
-  "menu":[["야생다래차 7,000원","Wild kiwiberry tea ₩7,000"],["쌍화차 7,000원","Ssanghwa tea ₩7,000"],["조선생강차 7,000원","Joseon ginger tea ₩7,000"]],
-  "raw":{"rid":"aTxVfC8G8OnR","name":"낙산다래헌","addr":"강원도 양양군 강현면 낙산사로 100","tel":"0507-1488-1137","lat":38.1245725,"lng":128.6301736,"week":"일:09:00-18:00(L17:00) 월:09:00-18:00(L17:00) 화:09:00-17:00(L16:00) 수:09:00-17:00(L16:00) 목:09:00-17:00 금:09:00-18:00(L17:00) 토:09:00-18:00(L17:00)","tags":"경관/야경이좋은, 오션뷰, 테라스, 무료주차","mood":"경관/야경이좋은 8서민적인 3"} },
-{ "id":"dolmuji", "area":"sokcho", "tea":["hanbang"], "mood":["hanok"], "scene":"hanok", "nameEn":"Dolmuji Teahouse",
-  "desc":["양양 구룡령 길의 전통찻집. 곱돌에 담은 대추차와 궁중쌍화차를 내요.","A traditional teahouse on the Guryongnyeong road, Yangyang. Jujube tea in a stone bowl and royal ssanghwa tea."],
-  "menu":[["곱돌대추차 10,000원","Stone bowl jujube tea ₩10,000"],["궁중쌍화차 8,000원","Royal ssanghwa tea ₩8,000"],["오미자 6,000원","Omija ₩6,000"]],
-  "raw":{"rid":"dJ9nfcdYwZ8V","name":"돌무지전통찻집","addr":"강원도 양양군 서면 구룡령로 2433-5","tel":"0507-1388-6624","lat":38.0132516,"lng":128.5421498,"week":"일:10:00-18:00 월:10:00-18:00 화:10:00-18:00 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00","tags":"","mood":""} },
-{ "id":"teahouse19", "area":"sokcho", "tea":["dark"], "mood":["neat"], "scene":"table", "nameEn":"Tea House 19",
-  "desc":["양양 서면의 조용한 티하우스. 오늘의 숙성차와, 팽주와 이야기하며 쉬어 가는 맡김 찻자리가 있어요.","A quiet tea house in Seo-myeon, Yangyang. An aged tea of the day, and a hosted tea session with the tea master."],
-  "menu":[["오늘의 숙성차 10,000원","Aged tea of the day ₩10,000"],["맡김찻자리 (120분 내외) 40,000원","Hosted tea session (about 120 min) ₩40,000"],["꿀콩 가래떡구이 7,000원","Grilled rice cake with honey and bean powder ₩7,000"]],
-  "cls":["팽주와 함께하는 맡김 찻자리가 있어요.","Offers a hosted tea session with the tea master."],
-  "raw":{"rid":"aHuPB2O2IRHw","name":"티하우스19","addr":"강원특별자치도 양양군 서면 논화길 19","tel":"0507-1419-1632","lat":38.0619467,"lng":128.5733907,"week":"일:10:00-20:30(L20:00) 월:10:00-20:30(L20:00) 화:10:00-20:30(L20:00) 수:10:00-20:30(L20:00) 목:X 금:10:00-20:30(L20:00) 토:10:00-20:30(L20:00)","tags":"편안한, 조용한","mood":""} },
-{ "id":"seolhyang", "area":"sokcho", "tea":["hanbang"], "mood":["view"], "scene":"table", "nameEn":"Seolhyang",
-  "desc":["설악산 입구의 전통찻집. 야외 자리에서 울산바위를 보며 수제 생맥산차와 십전대보차를 마셔요.","A traditional teahouse at the entrance to Seoraksan. Homemade saengmaeksan and sipjeon daebo tea outdoors with a view of Ulsanbawi."],
-  "menu":[["수제 생맥산차 10,000원","Homemade saengmaeksan tea ₩10,000"],["수제 십전대보차 10,000원","Homemade sipjeon daebo tea ₩10,000"],["수제 대추차 10,000원","Homemade jujube tea ₩10,000"]],
-  "raw":{"rid":"44LEX0a22zZQ","name":"설향","addr":"강원특별자치도 속초시 설악산로 1123","tel":"010-5375-3348","lat":38.1747553,"lng":128.4853756,"week":"일:07:00-18:00 월:07:00-18:00 화:07:00-18:00 수:07:00-18:00 목:07:00-18:00 금:07:00-18:00 토:07:00-18:00","tags":"경관/야경이좋은, 여유로운, 테라스, 야외테라스","mood":"경관/야경이좋은 2"} },
-{ "id":"tteulansc", "area":"sokcho", "tea":["herb"], "mood":["hanok","garden"], "scene":"hanok", "nameEn":"Hanok Cafe Tteulan",
-  "desc":["속초 신흥동의 한적한 한옥 카페. 제주 비트를 덖은 비트허브차와 메리골드 꽃차, 곶감호두말이를 내요.","A quiet hanok cafe in Sinheung-dong, Sokcho. Roasted Jeju beet herbal tea, marigold flower tea and dried persimmon walnut rolls."],
-  "menu":[["비트허브차 (가격 확인 필요)","Beet herbal tea (price to be confirmed)"],["메리골드 꽃차 (가격 확인 필요)","Marigold flower tea (price to be confirmed)"],["곶감호두말이 (가격 확인 필요)","Dried persimmon walnut roll (price to be confirmed)"]],
-  "raw":{"rid":"Z3XPEwMhDkLd","name":"한옥 카페 뜰안","addr":"강원도 속초시 신흥2길 22","tel":"033-632-1001","lat":38.2015154,"lng":128.5364911,"week":"일:10:00-18:00 월:10:00-18:00 화:10:00-18:00 수:10:00-18:00 목:X 금:X 토:10:00-18:00","tags":"한적한, 여유로운, 정원, 무료주차","mood":"숨은맛집 2예쁜 1"} },
-{ "id":"mancheondong", "area":"sokcho", "tea":["hanbang","dark"], "mood":["neat"], "scene":"table", "nameEn":"Mancheondong",
-  "desc":["속초 시내의 전통찻집. 보이차와 생칡즙차, 배약도라지차를 내요.","A traditional teahouse in central Sokcho. Pu-erh, fresh arrowroot tea and pear balloon flower tea."],
-  "menu":[["보이차 5,000원","Pu-erh tea ₩5,000"],["생칡즙차 5,000원","Fresh arrowroot tea ₩5,000"],["배약도라지차 5,000원","Pear balloon flower tea ₩5,000"]],
-  "raw":{"rid":"8ejQelmC5pfo","name":"만천동","addr":"강원특별자치도 속초시 만천7길 9","tel":"0507-1443-3204","lat":38.1999257,"lng":128.5771942,"week":"일:11:00-21:30 월:11:00-21:30 화:11:00-21:30 수:11:00-21:30 목:11:00-21:30 금:11:00-21:30 토:11:00-21:30","tags":"아늑한, 예쁜, 테이크아웃","mood":""} },
-{ "id":"wooritea", "area":"sokcho", "tea":["green"], "mood":["view"], "scene":"sea", "sea":true, "nameEn":"Uri",
-  "desc":["속초의 바다가 보이는 티하우스. 강원 고성에서 난 햇녹차와 황차를 내요.","A sea-view tea house in Sokcho. New-season green tea and yellow tea grown in Goseong, Gangwon."],
-  "menu":[["강원 고성 첫물차 2025 8,000원","Goseong first-flush green tea 2025 ₩8,000"],["강원 고성 황차 2024 8,000원","Goseong yellow tea 2024 ₩8,000"]],
-  "raw":{"rid":"hIf27LJS6SKp","name":"우리","addr":"강원특별자치도 속초시 설악산로 6","tel":"0507-1419-9744","lat":38.1635539,"lng":128.6067476,"week":"일:10:00-18:00(L17:30) 월:10:00-18:00(L17:30) 화:X 수:10:00-18:00(L17:30) 목:X 금:10:00-18:00(L17:30) 토:10:00-18:00(L17:30)","tags":"차분한, 조용한분위기, 바다가보이는, 반려동물동반","mood":""} },
-{ "id":"cheongryu", "area":"odae", "tea":["hanbang"], "mood":["hanok","view"], "scene":"hanok", "nameEn":"Cheongryu Dawon",
-  "desc":["오대산 월정사 안의 전통찻집. 한옥 느낌의 넓은 자리에서 쌍화차와 생강차를 마셔요.","A traditional teahouse inside Woljeongsa Temple, Odaesan. Ssanghwa and ginger tea in a roomy hanok-style hall."],
-  "menu":[["쌍화차 6,000원","Ssanghwa tea ₩6,000"],["생강차 6,000원","Ginger tea ₩6,000"],["대추차 6,000원","Jujube tea ₩6,000"]],
-  "raw":{"rid":"XgaLablDJp4b","name":"청류다원","addr":"강원도 평창군 진부면 오대산로 374-8","tel":"033-339-6800","lat":37.7311763,"lng":128.5925375,"week":"일:09:00-18:00 월:09:00-18:00 화:09:00-18:00 수:09:00-18:00 목:09:00-18:00 금:09:00-18:00 토:09:00-18:00","tags":"경관/야경이좋은, 넓은, 테라스, 야외테라스","mood":"조용한 5경관/야경이좋은 5예쁜 3"} },
-{ "id":"nandana", "area":"odae", "tea":["hanbang","herb"], "mood":["view"], "scene":"garden", "nameEn":"Nandana",
-  "desc":["월정사와 전나무숲 근처의 찻집. 대추차, 쌍화차, 오미자차를 고즈넉하게 마셔요.","A teahouse near Woljeongsa and its fir forest. Jujube, ssanghwa and omija tea in a calm setting."],
-  "menu":[["대추차 6,000원","Jujube tea ₩6,000"],["쌍화차 6,000원","Ssanghwa tea ₩6,000"],["오미자차 6,000원","Omija tea ₩6,000"]],
-  "hoursNote":["오후 5시에 닫아요.","Closes at 5 pm."],
-  "raw":{"rid":"aavv8klDlSA8","name":"난다나","addr":"강원도 평창군 진부면 오대산로 374-8","tel":"033-339-6647","lat":37.7311763,"lng":128.5925375,"week":"일:09:00-17:00 월:09:00-17:00 화:09:00-17:00 수:09:00-17:00 목:09:00-17:00 금:09:00-17:00 토:09:00-17:00","tags":"경관/야경이좋은, 한적한, 테라스, 무료주차","mood":"경관/야경이좋은 8조용한 5예쁜 3"} },
-{ "id":"sesimdawon", "area":"odae", "tea":["herb"], "mood":["view"], "scene":"table", "nameEn":"Sesim Dawon",
-  "desc":["영월 보덕사 길의 찻집. 경치를 보며 유자차와 생강차, 여름에는 수제 팥빙수를 즐겨요.","A teahouse on the Bodeoksa road, Yeongwol. Citron and ginger tea with a view, and homemade red bean shaved ice in summer."],
-  "menu":[["유자차 4,500원","Citron tea ₩4,500"],["생강차 4,500원","Ginger tea ₩4,500"],["옛날 팥빙수 (여름) 5,500원","Old-style red bean shaved ice (summer) ₩5,500"]],
-  "hoursNote":["오후 5시에 닫아요.","Closes at 5 pm."],
-  "raw":{"rid":"SbekOO2iAXUf","name":"세심다원","addr":"강원 영월군 영월읍 보덕사길 34","tel":"0507-1494-1524","lat":37.197537,"lng":128.4562123,"week":"일:11:00-17:00 월:X 화:11:00-17:00 수:11:00-17:00 목:11:00-17:00 금:11:00-17:00 토:11:00-17:00","tags":"경관/야경이좋은, 분위기좋은, 좌식테이블, 테라스, 무료주차","mood":"경관/야경이좋은 5조용한 4지역주민이찾는 3"} },
-{ "id":"gungcc", "area":"chuncheon", "tea":["hanbang"], "mood":["view"], "scene":"table", "nameEn":"Hanbang Cafe Gung",
-  "desc":["춘천 구봉산 자락의 넓은 한방 카페. 송로버섯차와 쌍화차, 십전대보차를 좌식 자리에서도 마셔요.","A roomy herbal cafe on Gubongsan, Chuncheon. Truffle mushroom tea, ssanghwa and sipjeon daebo tea, with floor seats too."],
-  "menu":[["송로버섯차 13,000원","Truffle mushroom tea ₩13,000"],["쌍화차 10,500원","Ssanghwa tea ₩10,500"],["배 도라지차 9,500원","Pear balloon flower tea ₩9,500"]],
-  "raw":{"rid":"pidBrrXkEbvF","name":"한방카페 궁","addr":"강원특별자치도 춘천시 동면 순환대로 1154-144","tel":"0507-1362-2944","lat":37.8948971,"lng":127.7796507,"week":"일:11:00-17:30(L17:00) 월:11:00-22:00(L21:30) 화:11:00-22:00(L21:30) 수:11:00-22:00(L21:30) 목:11:00-22:00 금:11:00-22:00(L21:30) 토:11:00-22:00(L21:30)","tags":"넓은, 여유로운, 테라스, 좌식, 무료주차","mood":"지역주민이찾는 1"} },
-{ "id":"oeo", "area":"chuncheon", "tea":["green","black"], "mood":["neat"], "scene":"table", "nameEn":"oeo",
-  "desc":["춘천 시내의 작은 티룸. 차와 밀크티에 화과자를 곁들여요.","A small tea room in central Chuncheon. Tea and milk tea with Japanese wagashi sweets."],
-  "menu":[["차 7,000원","Tea ₩7,000"],["밀크티 7,000원","Milk tea ₩7,000"],["화과자 5,500원","Wagashi ₩5,500"]],
-  "raw":{"rid":"xhB8cFuknoHO","name":"oeo","addr":"강원특별자치도 춘천시 중앙로68번길 3-1","tel":"0507-1315-3415","lat":37.8794083,"lng":127.7260095,"week":"일:11:00-19:00 월:11:00-19:00 화:11:00-19:00 수:X 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00","tags":"차분한, 감각적인","mood":"예쁜 1깔끔한 1"} },
-{ "id":"heejaho", "area":"chuncheon", "tea":["dark"], "mood":["neat"], "scene":"table", "nameEn":"Heejaho Tea House",
-  "desc":["춘천의 보이차 찻집. 오늘의 첫 차와 취향을 찾는 차 고르기, 예약제 고수 보이차 자리가 있어요.","A pu-erh tea house in Chuncheon. A first tea of the day, a tea-tasting to find your taste, and reserved old-tree pu-erh sessions."],
-  "menu":[["오늘의 첫차 15,000원","First tea of the day ₩15,000"],["셀렉트 티 (차의 취향 찾기) 25,000원","Select tea (find your taste) ₩25,000"],["고수 보이차 (예약) 35,000원","Old-tree pu-erh (reservation) ₩35,000"]],
-  "cls":["차 강의(원데이 클래스)를 문의할 수 있다고 나와 있어요.","Listed as offering one-day tea classes on request."],
-  "raw":{"rid":"UUtEXtgjLNNl","name":"희자호차관","addr":"강원도 춘천시 우석로38번길 93","tel":"0507-1306-8171","lat":37.861852,"lng":127.7529157,"week":"일:12:00-19:00(L18:20) 월:12:00-19:00(L18:20) 화:X 수:X 목:12:00-19:00 금:12:00-19:00(L18:20) 토:12:00-19:00(L18:20)","tags":"","mood":"숨은맛집 1고급스러운 1"} },
-{ "id":"cheobangjeon", "area":"chuncheon", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Cafe Cheobangjeon",
-  "desc":["춘천 시내의 한방차 카페. 십전대보차와 생기맥차, 쌍화차를 좌식 자리에서도 마셔요.","An herbal tea cafe in central Chuncheon. Sipjeon daebo, saenggimaek and ssanghwa tea, with floor seats too."],
-  "menu":[["십전대보차 6,500원","Sipjeon daebo tea ₩6,500"],["생기맥차 6,500원","Saenggimaek tea ₩6,500"],["쌍화차 5,500원","Ssanghwa tea ₩5,500"]],
-  "raw":{"rid":"c7DifrtcI45h","name":"카페처방전","addr":"강원도 춘천시 중앙로77번길 23-4","tel":"033-251-8179","lat":37.8774328,"lng":127.7276465,"week":"일:13:00-19:00 월:10:00-21:30 화:10:00-21:30 수:10:00-21:30 목:10:00-21:30 금:10:00-21:30 토:10:00-21:30","tags":"깔끔한, 조용한분위기, 좌식테이블, 예약가능","mood":"이국적/이색적 1"} },
-{ "id":"chayemaeul", "area":"wonju", "tea":["green","black"], "mood":["neat"], "scene":"table", "nameEn":"Chaye Maeul Tea House",
-  "desc":["원주의 차 맛 체험관. 하동 녹차 같은 차를 한 잔씩 우리거나 여러 차를 모아 시음해요.","A tea tasting house in Wonju. Brew single teas like Hadong green tea, or taste several together."],
-  "menu":[["개별우림 하동녹차 (양갱 1개) 3,500원","Single brew Hadong green tea (with yanggaeng) ₩3,500"],["모둠우림 찻자리 (1인) 2,000원 + 시음차 별도","Assorted tasting setup ₩2,000 per person + tea extra"]],
-  "cls":["다도 체험이 가능한 곳으로 소개돼 있어요.","Listed as a place where you can try a tea ceremony."],
-  "raw":{"rid":"mPIQUCpxUC3b","name":"차예마을 티하우스 차맛체험관","addr":"강원특별자치도 원주시 지정면 상차면길 10-1","tel":"0507-1378-0490","lat":37.3689676,"lng":127.8932802,"week":"일:X 월:10:00-18:00 화:10:00-18:00 수:10:00-18:00 목:X 금:10:00-18:00 토:12:00-18:00","tags":"조용한, 예쁜, 다도체험","mood":"캐주얼한 1"} },
-{ "id":"manto", "area":"wonju", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Manto Cafe",
-  "desc":["원주 판부면의 넓은 한방 카페. 녹용대보차와 경옥차, 수정쌍화차를 내요.","A roomy herbal cafe in Panbu-myeon, Wonju. Deer antler tonic tea, gyeongok tea and crystal ssanghwa tea."],
-  "menu":[["녹용대보차 9,000원","Deer antler tonic tea ₩9,000"],["경옥차 8,000원","Gyeongok tea ₩8,000"],["쌍화차 7,000원","Ssanghwa tea ₩7,000"]],
-  "raw":{"rid":"5Wa7B3nS3Umd","name":"만토카페","addr":"강원도 원주시 판부면 서곡널다리길 8","tel":"0507-1473-0278","lat":37.3226492,"lng":127.9369836,"week":"일:12:00-22:00 월:12:00-22:00 화:12:00-22:00 수:12:00-22:00 목:12:00-22:00 금:12:00-22:00 토:12:00-22:00","tags":"넓은, 아늑한분위기","mood":"조용한 1깔끔한 1"} },
-{ "id":"anael", "area":"wonju", "tea":["black"], "mood":["neat"], "scene":"table", "nameEn":"Anael Tea House",
-  "desc":["원주의 홍차 전문 티하우스. 얼그레이 라벤더 밀크티와 밀크티 빙수, 마카롱을 내요.","A black tea house in Wonju. Earl Grey lavender milk tea, milk tea shaved ice and macarons."],
-  "menu":[["얼그레이 라벤더 밀크티 7,500원","Earl Grey lavender milk tea ₩7,500"],["홍차 7,000원","Black tea ₩7,000"],["밀크티빙수 16,000원","Milk tea shaved ice ₩16,000"]],
-  "raw":{"rid":"WZt1vSEB1POi","name":"아나엘티하우스","addr":"강원도 원주시 소방서길 5","tel":"0507-1403-1201","lat":37.3304932,"lng":127.9456821,"week":"일:X 월:X 화:12:00-21:00 수:12:00-21:00 목:12:00-21:00 금:12:00-21:00 토:12:00-21:00","tags":"예쁜, 분위기좋은, 테라스, 반려동물동반, 무료주차","mood":"예쁜 2조용한 2"} },
-{ "id":"dagamcha", "area":"wonju", "tea":["black","green"], "mood":["neat"], "scene":"table", "nameEn":"Dagam, Cha",
-  "desc":["원주 중앙시장 근처의 찻집. 계관홍 같은 차와 금귤정과, 흑임자 양갱을 내고 맡김 차림도 있어요.","A teahouse near Wonju Central Market. Teas like Jiguanhong with candied kumquat and black sesame yanggaeng, plus a set tasting."],
-  "menu":[["다감, 茶 맡김차림 25,000원","Dagam set tasting ₩25,000"],["계관홍 6,500원","Jiguanhong ₩6,500"],["흑임자 양갱 3,500원","Black sesame yanggaeng ₩3,500"]],
-  "raw":{"rid":"AZqbCmTOCpdY","name":"다감, 차","addr":"강원특별자치도 원주시 중앙시장길 6","tel":"0507-1463-0623","lat":37.3500139,"lng":127.9491964,"week":"일:14:00-20:00 월:X 화:14:00-20:00 수:14:00-20:00 목:14:00-20:00 금:14:00-20:00 토:14:00-20:00","tags":"분위기있는, 예쁜","mood":""} },
-{ "id":"thessanghwa", "area":"wonju", "tea":["hanbang"], "mood":["garden"], "scene":"garden", "nameEn":"The Ssanghwa Wonju",
-  "desc":["원주의 쌍화차 카페. 녹용쌍화, 홍삼쌍화와 황제차, 황후차 세트를 내요.","A ssanghwa tea cafe in Wonju. Deer antler or red ginseng ssanghwa, and an Emperor and Empress tea set."],
-  "menu":[["스페셜쌍화 (녹용, 홍삼) 9,000원","Special ssanghwa (deer antler or red ginseng) ₩9,000"],["황실세트 (황제차, 황후차) 12,000원","Royal set (Emperor and Empress tea) ₩12,000"]],
-  "raw":{"rid":"YOtJ1l6yRLB4","name":"더쌍화 원주시점","addr":"강원특별자치도 원주시 도말리길 39","tel":"033-763-0127","lat":37.3401007,"lng":127.956661,"week":"일:10:00-21:00 월:X 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:10:00-21:00","tags":"예쁜, 깔끔한, 정원","mood":""} }
-]}
+{
+"id": "doyahouse",
+"area": "gangneung",
+"tea": [
+"dark",
+"black",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Doya House",
+"desc": [
+"동해시의 차분한 티룸. 봉황단총과 백호은침 같은 잎차와 밀크티를 내요.",
+"A calm tea room in Donghae. Leaf teas like Phoenix Dancong and Silver Needle, plus milk tea."
+],
+"menu": [
+[
+"봉황단총 (밀란향) 11,000원",
+"Phoenix Dancong (honey orchid) ₩11,000"
+],
+[
+"백호은침 12,500원",
+"Silver Needle ₩12,500"
+],
+[
+"멜로우 아우어 밀크티 7,000원",
+"Mellow Hour milk tea ₩7,000"
+]
+],
+"raw": {
+"rid": "V8WxTJrSnjFz",
+"name": "도야하우스",
+"addr": "강원특별자치도 동해시 발한로 223-1",
+"tel": "0507-1339-3431",
+"lat": 37.5493547,
+"lng": 129.1084393,
+"week": "일:10:30-19:00(L18:30) 월:10:30-19:00(L18:30) 화:10:30-19:00(L18:30) 수:X 목:10:30-19:00 금:10:30-19:00(L18:30) 토:10:30-19:00(L18:30)",
+"tags": "고급스러운, 차분한, 테이크아웃, 반려동물동반",
+"mood": "조용한 6고급스러운 6격식있는 4예쁜 3"
+}
+},
+{
+"id": "simancha",
+"area": "gangneung",
+"tea": [
+"green",
+"dark"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Simancha",
+"desc": [
+"강릉 시내의 조용한 찻집. 호지차 빙수와 밀키 우롱, 말차롤을 좌식 자리에서도 즐겨요.",
+"A quiet teahouse in central Gangneung. Hojicha shaved ice, milky oolong and matcha roll, with floor seats too."
+],
+"menu": [
+[
+"호지차 빙수 17,000원",
+"Hojicha shaved ice ₩17,000"
+],
+[
+"밀키우롱 8,500원",
+"Milky oolong ₩8,500"
+],
+[
+"말차롤 7,500원",
+"Matcha roll ₩7,500"
+]
+],
+"raw": {
+"rid": "FMbjFm8009l5",
+"name": "시만차",
+"addr": "강원도 강릉시 임영로 192",
+"tel": "0507-1425-0131",
+"lat": 37.7582604,
+"lng": 128.8918962,
+"week": "일:11:00-19:00(L18:30) 월:X 화:X 수:11:00-19:00(L18:30) 목:11:00-19:00 금:11:00-19:00(L18:30) 토:11:00-19:00(L18:30)",
+"tags": "조용한, 차분한, 좌식테이블, 정원, 무료주차",
+"mood": "조용한 10깔끔한 9예쁜 8고급스러운 6"
+}
+},
+{
+"id": "ugagn",
+"area": "gangneung",
+"tea": [
+"hanbang",
+"dark"
+],
+"mood": [
+"garden",
+"view"
+],
+"scene": "garden",
+"nameEn": "Uga",
+"desc": [
+"강릉 사천면의 한적한 한방 찻집. 여러 한방차와 생차, 숙차 중에 고르는 보이차를 내요.",
+"A quiet herbal tea house in Sacheon-myeon, Gangneung. Several herbal blends and pu-erh, raw or ripe."
+],
+"menu": [
+[
+"한방차 6,000원",
+"Herbal tea ₩6,000"
+],
+[
+"보이차 (생차, 숙차) 6,000원",
+"Pu-erh (raw or ripe) ₩6,000"
+],
+[
+"우가고 차 8,000원",
+"Uga-go tea ₩8,000"
+]
+],
+"raw": {
+"rid": "AbbcFZloJUXA",
+"name": "우가",
+"addr": "강원도 강릉시 사천면 산대월길 147-4",
+"tel": "0507-1345-3508",
+"lat": 37.8163723,
+"lng": 128.8713122,
+"week": "일:11:00-19:00(L18:30) 월:X 화:11:00-19:00(L18:30) 수:11:00-19:00(L18:30) 목:11:00-19:00 금:11:00-19:00(L18:30) 토:11:00-19:00(L18:30)",
+"tags": "경관/야경이좋은, 한적한, 테라스, 정원, 무료주차",
+"mood": "경관/야경이좋은 4조용한 3"
+}
+},
+{
+"id": "matcharo",
+"area": "gangneung",
+"tea": [
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Matcharo",
+"desc": [
+"강릉 초당동의 말차 카페. 순수 말차와 말차크림라떼, 호지차라떼를 내요.",
+"A matcha cafe in Chodang-dong, Gangneung. Pure matcha, matcha cream latte and hojicha latte."
+],
+"menu": [
+[
+"순수말차 (가격 확인 필요)",
+"Pure matcha (price to be confirmed)"
+],
+[
+"말차크림라떼 7,300원",
+"Matcha cream latte ₩7,300"
+],
+[
+"호지차라떼 6,300원",
+"Hojicha latte ₩6,300"
+]
+],
+"raw": {
+"rid": "rgxE6dA4jyJs",
+"name": "말차로",
+"addr": "강원특별자치도 강릉시 초당원길 46",
+"tel": "010-5364-2185",
+"lat": 37.7856507,
+"lng": 128.9151224,
+"week": "일:10:00-19:00(L18:45) 월:10:00-19:00(L18:45) 화:X 수:10:00-19:00(L18:45) 목:10:00-19:00 금:10:00-19:00(L18:45) 토:10:00-19:00(L18:45)",
+"tags": "서민적인, 예쁜, 테라스, 테이크아웃, 무료주차",
+"mood": "숨은맛집 4서민적인 2조용한 2"
+}
+},
+{
+"id": "majung",
+"area": "gangneung",
+"tea": [
+"green",
+"dark",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Majung",
+"desc": [
+"강릉 포남동의 차분한 찻집. 녹차, 백차, 청차, 황차, 홍차를 골라 마셔요.",
+"A calm teahouse in Ponam-dong, Gangneung. Choose green, white, oolong, yellow or black tea."
+],
+"menu": [
+[
+"녹차 7,000원",
+"Green tea ₩7,000"
+],
+[
+"청차 7,000원",
+"Oolong ₩7,000"
+],
+[
+"황차 7,000원",
+"Yellow tea ₩7,000"
+]
+],
+"raw": {
+"rid": "1A9Aqd4fPdje",
+"name": "마중",
+"addr": "강원도 강릉시 하평길 5",
+"tel": "0507-1364-9303",
+"lat": 37.7697312,
+"lng": 128.9093306,
+"week": "일:12:00-21:00 월:12:00-21:00 화:12:00-21:00 수:12:00-21:00 목:12:00-21:00 금:12:00-21:00 토:12:00-21:00",
+"tags": "분위기좋은, 차분한",
+"mood": "고급스러운 1캐주얼한 1조용한 1"
+}
+},
+{
+"id": "siganjeongwon",
+"area": "gangneung",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Siganui Jeongwon",
+"desc": [
+"주문진 산자락의 한적한 찻집. 9번 찌고 말린 숙지황으로 달인 쌍화탕과 경산 대추로 고은 대추탕을 내요.",
+"A quiet teahouse in the hills of Jumunjin. Ssanghwa tang from nine-times steamed rehmannia, and jujube tang from Gyeongsan jujubes."
+],
+"menu": [
+[
+"쌍화탕 10,000원",
+"Ssanghwa tang ₩10,000"
+],
+[
+"대추탕 11,000원",
+"Jujube tang ₩11,000"
+]
+],
+"raw": {
+"rid": "6dFeyI1C6lbt",
+"name": "시간의정원",
+"addr": "강원도 강릉시 주문진읍 신리천로 606-29",
+"tel": "033-661-8837",
+"lat": 37.8851618,
+"lng": 128.7682352,
+"week": "일:11:30-17:00 월:X 화:12:00-17:00 수:12:00-17:00 목:12:00-17:00 금:12:00-17:00 토:11:30-17:00",
+"tags": "한적한, 힐링카페, 테라스, 테이크아웃",
+"mood": "숨은맛집 1"
+}
+},
+{
+"id": "daraeheon",
+"area": "sokcho",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"hanok",
+"view"
+],
+"scene": "sea",
+"sea": true,
+"nameEn": "Naksan Daraeheon",
+"desc": [
+"낙산사 안의 한옥 찻집. 바다를 보며 야생다래차와 쌍화차, 조선생강차를 마셔요.",
+"A hanok teahouse inside Naksansa Temple. Wild kiwiberry tea, ssanghwa and ginger tea with a sea view."
+],
+"menu": [
+[
+"야생다래차 7,000원",
+"Wild kiwiberry tea ₩7,000"
+],
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+],
+[
+"조선생강차 7,000원",
+"Joseon ginger tea ₩7,000"
+]
+],
+"raw": {
+"rid": "aTxVfC8G8OnR",
+"name": "낙산다래헌",
+"addr": "강원도 양양군 강현면 낙산사로 100",
+"tel": "0507-1488-1137",
+"lat": 38.1245725,
+"lng": 128.6301736,
+"week": "일:09:00-18:00(L17:00) 월:09:00-18:00(L17:00) 화:09:00-17:00(L16:00) 수:09:00-17:00(L16:00) 목:09:00-17:00 금:09:00-18:00(L17:00) 토:09:00-18:00(L17:00)",
+"tags": "경관/야경이좋은, 오션뷰, 테라스, 무료주차",
+"mood": "경관/야경이좋은 8서민적인 3"
+}
+},
+{
+"id": "dolmuji",
+"area": "sokcho",
+"tea": [
+"hanbang"
+],
+"mood": [
+"hanok"
+],
+"scene": "hanok",
+"nameEn": "Dolmuji Teahouse",
+"desc": [
+"양양 구룡령 길의 전통찻집. 곱돌에 담은 대추차와 궁중쌍화차를 내요.",
+"A traditional teahouse on the Guryongnyeong road, Yangyang. Jujube tea in a stone bowl and royal ssanghwa tea."
+],
+"menu": [
+[
+"곱돌대추차 10,000원",
+"Stone bowl jujube tea ₩10,000"
+],
+[
+"궁중쌍화차 8,000원",
+"Royal ssanghwa tea ₩8,000"
+],
+[
+"오미자 6,000원",
+"Omija ₩6,000"
+]
+],
+"raw": {
+"rid": "dJ9nfcdYwZ8V",
+"name": "돌무지전통찻집",
+"addr": "강원도 양양군 서면 구룡령로 2433-5",
+"tel": "0507-1388-6624",
+"lat": 38.0132516,
+"lng": 128.5421498,
+"week": "일:10:00-18:00 월:10:00-18:00 화:10:00-18:00 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "teahouse19",
+"area": "sokcho",
+"tea": [
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Tea House 19",
+"desc": [
+"양양 서면의 조용한 티하우스. 오늘의 숙성차와, 팽주와 이야기하며 쉬어 가는 맡김 찻자리가 있어요.",
+"A quiet tea house in Seo-myeon, Yangyang. An aged tea of the day, and a hosted tea session with the tea master."
+],
+"menu": [
+[
+"오늘의 숙성차 10,000원",
+"Aged tea of the day ₩10,000"
+],
+[
+"맡김찻자리 (120분 내외) 40,000원",
+"Hosted tea session (about 120 min) ₩40,000"
+],
+[
+"꿀콩 가래떡구이 7,000원",
+"Grilled rice cake with honey and bean powder ₩7,000"
+]
+],
+"cls": [
+"팽주와 함께하는 맡김 찻자리가 있어요.",
+"Offers a hosted tea session with the tea master."
+],
+"raw": {
+"rid": "aHuPB2O2IRHw",
+"name": "티하우스19",
+"addr": "강원특별자치도 양양군 서면 논화길 19",
+"tel": "0507-1419-1632",
+"lat": 38.0619467,
+"lng": 128.5733907,
+"week": "일:10:00-20:30(L20:00) 월:10:00-20:30(L20:00) 화:10:00-20:30(L20:00) 수:10:00-20:30(L20:00) 목:X 금:10:00-20:30(L20:00) 토:10:00-20:30(L20:00)",
+"tags": "편안한, 조용한",
+"mood": ""
+}
+},
+{
+"id": "seolhyang",
+"area": "sokcho",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Seolhyang",
+"desc": [
+"설악산 입구의 전통찻집. 야외 자리에서 울산바위를 보며 수제 생맥산차와 십전대보차를 마셔요.",
+"A traditional teahouse at the entrance to Seoraksan. Homemade saengmaeksan and sipjeon daebo tea outdoors with a view of Ulsanbawi."
+],
+"menu": [
+[
+"수제 생맥산차 10,000원",
+"Homemade saengmaeksan tea ₩10,000"
+],
+[
+"수제 십전대보차 10,000원",
+"Homemade sipjeon daebo tea ₩10,000"
+],
+[
+"수제 대추차 10,000원",
+"Homemade jujube tea ₩10,000"
+]
+],
+"raw": {
+"rid": "44LEX0a22zZQ",
+"name": "설향",
+"addr": "강원특별자치도 속초시 설악산로 1123",
+"tel": "010-5375-3348",
+"lat": 38.1747553,
+"lng": 128.4853756,
+"week": "일:07:00-18:00 월:07:00-18:00 화:07:00-18:00 수:07:00-18:00 목:07:00-18:00 금:07:00-18:00 토:07:00-18:00",
+"tags": "경관/야경이좋은, 여유로운, 테라스, 야외테라스",
+"mood": "경관/야경이좋은 2"
+}
+},
+{
+"id": "tteulansc",
+"area": "sokcho",
+"tea": [
+"herb"
+],
+"mood": [
+"hanok",
+"garden"
+],
+"scene": "hanok",
+"nameEn": "Hanok Cafe Tteulan",
+"desc": [
+"속초 신흥동의 한적한 한옥 카페. 제주 비트를 덖은 비트허브차와 메리골드 꽃차, 곶감호두말이를 내요.",
+"A quiet hanok cafe in Sinheung-dong, Sokcho. Roasted Jeju beet herbal tea, marigold flower tea and dried persimmon walnut rolls."
+],
+"menu": [
+[
+"비트허브차 (가격 확인 필요)",
+"Beet herbal tea (price to be confirmed)"
+],
+[
+"메리골드 꽃차 (가격 확인 필요)",
+"Marigold flower tea (price to be confirmed)"
+],
+[
+"곶감호두말이 (가격 확인 필요)",
+"Dried persimmon walnut roll (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "Z3XPEwMhDkLd",
+"name": "한옥 카페 뜰안",
+"addr": "강원도 속초시 신흥2길 22",
+"tel": "033-632-1001",
+"lat": 38.2015154,
+"lng": 128.5364911,
+"week": "일:10:00-18:00 월:10:00-18:00 화:10:00-18:00 수:10:00-18:00 목:X 금:X 토:10:00-18:00",
+"tags": "한적한, 여유로운, 정원, 무료주차",
+"mood": "숨은맛집 2예쁜 1"
+}
+},
+{
+"id": "mancheondong",
+"area": "sokcho",
+"tea": [
+"hanbang",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Mancheondong",
+"desc": [
+"속초 시내의 전통찻집. 보이차와 생칡즙차, 배약도라지차를 내요.",
+"A traditional teahouse in central Sokcho. Pu-erh, fresh arrowroot tea and pear balloon flower tea."
+],
+"menu": [
+[
+"보이차 5,000원",
+"Pu-erh tea ₩5,000"
+],
+[
+"생칡즙차 5,000원",
+"Fresh arrowroot tea ₩5,000"
+],
+[
+"배약도라지차 5,000원",
+"Pear balloon flower tea ₩5,000"
+]
+],
+"raw": {
+"rid": "8ejQelmC5pfo",
+"name": "만천동",
+"addr": "강원특별자치도 속초시 만천7길 9",
+"tel": "0507-1443-3204",
+"lat": 38.1999257,
+"lng": 128.5771942,
+"week": "일:11:00-21:30 월:11:00-21:30 화:11:00-21:30 수:11:00-21:30 목:11:00-21:30 금:11:00-21:30 토:11:00-21:30",
+"tags": "아늑한, 예쁜, 테이크아웃",
+"mood": ""
+}
+},
+{
+"id": "wooritea",
+"area": "sokcho",
+"tea": [
+"green"
+],
+"mood": [
+"view"
+],
+"scene": "sea",
+"sea": true,
+"nameEn": "Uri",
+"desc": [
+"속초의 바다가 보이는 티하우스. 강원 고성에서 난 햇녹차와 황차를 내요.",
+"A sea-view tea house in Sokcho. New-season green tea and yellow tea grown in Goseong, Gangwon."
+],
+"menu": [
+[
+"강원 고성 첫물차 2025 8,000원",
+"Goseong first-flush green tea 2025 ₩8,000"
+],
+[
+"강원 고성 황차 2024 8,000원",
+"Goseong yellow tea 2024 ₩8,000"
+]
+],
+"raw": {
+"rid": "hIf27LJS6SKp",
+"name": "우리",
+"addr": "강원특별자치도 속초시 설악산로 6",
+"tel": "0507-1419-9744",
+"lat": 38.1635539,
+"lng": 128.6067476,
+"week": "일:10:00-18:00(L17:30) 월:10:00-18:00(L17:30) 화:X 수:10:00-18:00(L17:30) 목:X 금:10:00-18:00(L17:30) 토:10:00-18:00(L17:30)",
+"tags": "차분한, 조용한분위기, 바다가보이는, 반려동물동반",
+"mood": ""
+}
+},
+{
+"id": "cheongryu",
+"area": "odae",
+"tea": [
+"hanbang"
+],
+"mood": [
+"hanok",
+"view"
+],
+"scene": "hanok",
+"nameEn": "Cheongryu Dawon",
+"desc": [
+"오대산 월정사 안의 전통찻집. 한옥 느낌의 넓은 자리에서 쌍화차와 생강차를 마셔요.",
+"A traditional teahouse inside Woljeongsa Temple, Odaesan. Ssanghwa and ginger tea in a roomy hanok-style hall."
+],
+"menu": [
+[
+"쌍화차 6,000원",
+"Ssanghwa tea ₩6,000"
+],
+[
+"생강차 6,000원",
+"Ginger tea ₩6,000"
+],
+[
+"대추차 6,000원",
+"Jujube tea ₩6,000"
+]
+],
+"raw": {
+"rid": "XgaLablDJp4b",
+"name": "청류다원",
+"addr": "강원도 평창군 진부면 오대산로 374-8",
+"tel": "033-339-6800",
+"lat": 37.7311763,
+"lng": 128.5925375,
+"week": "일:09:00-18:00 월:09:00-18:00 화:09:00-18:00 수:09:00-18:00 목:09:00-18:00 금:09:00-18:00 토:09:00-18:00",
+"tags": "경관/야경이좋은, 넓은, 테라스, 야외테라스",
+"mood": "조용한 5경관/야경이좋은 5예쁜 3"
+}
+},
+{
+"id": "nandana",
+"area": "odae",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"view"
+],
+"scene": "garden",
+"nameEn": "Nandana",
+"desc": [
+"월정사와 전나무숲 근처의 찻집. 대추차, 쌍화차, 오미자차를 고즈넉하게 마셔요.",
+"A teahouse near Woljeongsa and its fir forest. Jujube, ssanghwa and omija tea in a calm setting."
+],
+"menu": [
+[
+"대추차 6,000원",
+"Jujube tea ₩6,000"
+],
+[
+"쌍화차 6,000원",
+"Ssanghwa tea ₩6,000"
+],
+[
+"오미자차 6,000원",
+"Omija tea ₩6,000"
+]
+],
+"hoursNote": [
+"오후 5시에 닫아요.",
+"Closes at 5 pm."
+],
+"raw": {
+"rid": "aavv8klDlSA8",
+"name": "난다나",
+"addr": "강원도 평창군 진부면 오대산로 374-8",
+"tel": "033-339-6647",
+"lat": 37.7311763,
+"lng": 128.5925375,
+"week": "일:09:00-17:00 월:09:00-17:00 화:09:00-17:00 수:09:00-17:00 목:09:00-17:00 금:09:00-17:00 토:09:00-17:00",
+"tags": "경관/야경이좋은, 한적한, 테라스, 무료주차",
+"mood": "경관/야경이좋은 8조용한 5예쁜 3"
+}
+},
+{
+"id": "sesimdawon",
+"area": "odae",
+"tea": [
+"herb"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Sesim Dawon",
+"desc": [
+"영월 보덕사 길의 찻집. 경치를 보며 유자차와 생강차, 여름에는 수제 팥빙수를 즐겨요.",
+"A teahouse on the Bodeoksa road, Yeongwol. Citron and ginger tea with a view, and homemade red bean shaved ice in summer."
+],
+"menu": [
+[
+"유자차 4,500원",
+"Citron tea ₩4,500"
+],
+[
+"생강차 4,500원",
+"Ginger tea ₩4,500"
+],
+[
+"옛날 팥빙수 (여름) 5,500원",
+"Old-style red bean shaved ice (summer) ₩5,500"
+]
+],
+"hoursNote": [
+"오후 5시에 닫아요.",
+"Closes at 5 pm."
+],
+"raw": {
+"rid": "SbekOO2iAXUf",
+"name": "세심다원",
+"addr": "강원 영월군 영월읍 보덕사길 34",
+"tel": "0507-1494-1524",
+"lat": 37.197537,
+"lng": 128.4562123,
+"week": "일:11:00-17:00 월:X 화:11:00-17:00 수:11:00-17:00 목:11:00-17:00 금:11:00-17:00 토:11:00-17:00",
+"tags": "경관/야경이좋은, 분위기좋은, 좌식테이블, 테라스, 무료주차",
+"mood": "경관/야경이좋은 5조용한 4지역주민이찾는 3"
+}
+},
+{
+"id": "gungcc",
+"area": "chuncheon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Hanbang Cafe Gung",
+"desc": [
+"춘천 구봉산 자락의 넓은 한방 카페. 송로버섯차와 쌍화차, 십전대보차를 좌식 자리에서도 마셔요.",
+"A roomy herbal cafe on Gubongsan, Chuncheon. Truffle mushroom tea, ssanghwa and sipjeon daebo tea, with floor seats too."
+],
+"menu": [
+[
+"송로버섯차 13,000원",
+"Truffle mushroom tea ₩13,000"
+],
+[
+"쌍화차 10,500원",
+"Ssanghwa tea ₩10,500"
+],
+[
+"배 도라지차 9,500원",
+"Pear balloon flower tea ₩9,500"
+]
+],
+"raw": {
+"rid": "pidBrrXkEbvF",
+"name": "한방카페 궁",
+"addr": "강원특별자치도 춘천시 동면 순환대로 1154-144",
+"tel": "0507-1362-2944",
+"lat": 37.8948971,
+"lng": 127.7796507,
+"week": "일:11:00-17:30(L17:00) 월:11:00-22:00(L21:30) 화:11:00-22:00(L21:30) 수:11:00-22:00(L21:30) 목:11:00-22:00 금:11:00-22:00(L21:30) 토:11:00-22:00(L21:30)",
+"tags": "넓은, 여유로운, 테라스, 좌식, 무료주차",
+"mood": "지역주민이찾는 1"
+}
+},
+{
+"id": "oeo",
+"area": "chuncheon",
+"tea": [
+"green",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "oeo",
+"desc": [
+"춘천 시내의 작은 티룸. 차와 밀크티에 화과자를 곁들여요.",
+"A small tea room in central Chuncheon. Tea and milk tea with Japanese wagashi sweets."
+],
+"menu": [
+[
+"차 7,000원",
+"Tea ₩7,000"
+],
+[
+"밀크티 7,000원",
+"Milk tea ₩7,000"
+],
+[
+"화과자 5,500원",
+"Wagashi ₩5,500"
+]
+],
+"raw": {
+"rid": "xhB8cFuknoHO",
+"name": "oeo",
+"addr": "강원특별자치도 춘천시 중앙로68번길 3-1",
+"tel": "0507-1315-3415",
+"lat": 37.8794083,
+"lng": 127.7260095,
+"week": "일:11:00-19:00 월:11:00-19:00 화:11:00-19:00 수:X 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "차분한, 감각적인",
+"mood": "예쁜 1깔끔한 1"
+}
+},
+{
+"id": "heejaho",
+"area": "chuncheon",
+"tea": [
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Heejaho Tea House",
+"desc": [
+"춘천의 보이차 찻집. 오늘의 첫 차와 취향을 찾는 차 고르기, 예약제 고수 보이차 자리가 있어요.",
+"A pu-erh tea house in Chuncheon. A first tea of the day, a tea-tasting to find your taste, and reserved old-tree pu-erh sessions."
+],
+"menu": [
+[
+"오늘의 첫차 15,000원",
+"First tea of the day ₩15,000"
+],
+[
+"셀렉트 티 (차의 취향 찾기) 25,000원",
+"Select tea (find your taste) ₩25,000"
+],
+[
+"고수 보이차 (예약) 35,000원",
+"Old-tree pu-erh (reservation) ₩35,000"
+]
+],
+"cls": [
+"차 강의(원데이 클래스)를 문의할 수 있다고 나와 있어요.",
+"Listed as offering one-day tea classes on request."
+],
+"raw": {
+"rid": "UUtEXtgjLNNl",
+"name": "희자호차관",
+"addr": "강원도 춘천시 우석로38번길 93",
+"tel": "0507-1306-8171",
+"lat": 37.861852,
+"lng": 127.7529157,
+"week": "일:12:00-19:00(L18:20) 월:12:00-19:00(L18:20) 화:X 수:X 목:12:00-19:00 금:12:00-19:00(L18:20) 토:12:00-19:00(L18:20)",
+"tags": "",
+"mood": "숨은맛집 1고급스러운 1"
+}
+},
+{
+"id": "cheobangjeon",
+"area": "chuncheon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Cafe Cheobangjeon",
+"desc": [
+"춘천 시내의 한방차 카페. 십전대보차와 생기맥차, 쌍화차를 좌식 자리에서도 마셔요.",
+"An herbal tea cafe in central Chuncheon. Sipjeon daebo, saenggimaek and ssanghwa tea, with floor seats too."
+],
+"menu": [
+[
+"십전대보차 6,500원",
+"Sipjeon daebo tea ₩6,500"
+],
+[
+"생기맥차 6,500원",
+"Saenggimaek tea ₩6,500"
+],
+[
+"쌍화차 5,500원",
+"Ssanghwa tea ₩5,500"
+]
+],
+"raw": {
+"rid": "c7DifrtcI45h",
+"name": "카페처방전",
+"addr": "강원도 춘천시 중앙로77번길 23-4",
+"tel": "033-251-8179",
+"lat": 37.8774328,
+"lng": 127.7276465,
+"week": "일:13:00-19:00 월:10:00-21:30 화:10:00-21:30 수:10:00-21:30 목:10:00-21:30 금:10:00-21:30 토:10:00-21:30",
+"tags": "깔끔한, 조용한분위기, 좌식테이블, 예약가능",
+"mood": "이국적/이색적 1"
+}
+},
+{
+"id": "chayemaeul",
+"area": "wonju",
+"tea": [
+"green",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Chaye Maeul Tea House",
+"desc": [
+"원주의 차 맛 체험관. 하동 녹차 같은 차를 한 잔씩 우리거나 여러 차를 모아 시음해요.",
+"A tea tasting house in Wonju. Brew single teas like Hadong green tea, or taste several together."
+],
+"menu": [
+[
+"개별우림 하동녹차 (양갱 1개) 3,500원",
+"Single brew Hadong green tea (with yanggaeng) ₩3,500"
+],
+[
+"모둠우림 찻자리 (1인) 2,000원 + 시음차 별도",
+"Assorted tasting setup ₩2,000 per person + tea extra"
+]
+],
+"cls": [
+"다도 체험이 가능한 곳으로 소개돼 있어요.",
+"Listed as a place where you can try a tea ceremony."
+],
+"raw": {
+"rid": "mPIQUCpxUC3b",
+"name": "차예마을 티하우스 차맛체험관",
+"addr": "강원특별자치도 원주시 지정면 상차면길 10-1",
+"tel": "0507-1378-0490",
+"lat": 37.3689676,
+"lng": 127.8932802,
+"week": "일:X 월:10:00-18:00 화:10:00-18:00 수:10:00-18:00 목:X 금:10:00-18:00 토:12:00-18:00",
+"tags": "조용한, 예쁜, 다도체험",
+"mood": "캐주얼한 1"
+}
+},
+{
+"id": "manto",
+"area": "wonju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Manto Cafe",
+"desc": [
+"원주 판부면의 넓은 한방 카페. 녹용대보차와 경옥차, 수정쌍화차를 내요.",
+"A roomy herbal cafe in Panbu-myeon, Wonju. Deer antler tonic tea, gyeongok tea and crystal ssanghwa tea."
+],
+"menu": [
+[
+"녹용대보차 9,000원",
+"Deer antler tonic tea ₩9,000"
+],
+[
+"경옥차 8,000원",
+"Gyeongok tea ₩8,000"
+],
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+]
+],
+"raw": {
+"rid": "5Wa7B3nS3Umd",
+"name": "만토카페",
+"addr": "강원도 원주시 판부면 서곡널다리길 8",
+"tel": "0507-1473-0278",
+"lat": 37.3226492,
+"lng": 127.9369836,
+"week": "일:12:00-22:00 월:12:00-22:00 화:12:00-22:00 수:12:00-22:00 목:12:00-22:00 금:12:00-22:00 토:12:00-22:00",
+"tags": "넓은, 아늑한분위기",
+"mood": "조용한 1깔끔한 1"
+}
+},
+{
+"id": "anael",
+"area": "wonju",
+"tea": [
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Anael Tea House",
+"desc": [
+"원주의 홍차 전문 티하우스. 얼그레이 라벤더 밀크티와 밀크티 빙수, 마카롱을 내요.",
+"A black tea house in Wonju. Earl Grey lavender milk tea, milk tea shaved ice and macarons."
+],
+"menu": [
+[
+"얼그레이 라벤더 밀크티 7,500원",
+"Earl Grey lavender milk tea ₩7,500"
+],
+[
+"홍차 7,000원",
+"Black tea ₩7,000"
+],
+[
+"밀크티빙수 16,000원",
+"Milk tea shaved ice ₩16,000"
+]
+],
+"raw": {
+"rid": "WZt1vSEB1POi",
+"name": "아나엘티하우스",
+"addr": "강원도 원주시 소방서길 5",
+"tel": "0507-1403-1201",
+"lat": 37.3304932,
+"lng": 127.9456821,
+"week": "일:X 월:X 화:12:00-21:00 수:12:00-21:00 목:12:00-21:00 금:12:00-21:00 토:12:00-21:00",
+"tags": "예쁜, 분위기좋은, 테라스, 반려동물동반, 무료주차",
+"mood": "예쁜 2조용한 2"
+}
+},
+{
+"id": "dagamcha",
+"area": "wonju",
+"tea": [
+"black",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dagam, Cha",
+"desc": [
+"원주 중앙시장 근처의 찻집. 계관홍 같은 차와 금귤정과, 흑임자 양갱을 내고 맡김 차림도 있어요.",
+"A teahouse near Wonju Central Market. Teas like Jiguanhong with candied kumquat and black sesame yanggaeng, plus a set tasting."
+],
+"menu": [
+[
+"다감, 茶 맡김차림 25,000원",
+"Dagam set tasting ₩25,000"
+],
+[
+"계관홍 6,500원",
+"Jiguanhong ₩6,500"
+],
+[
+"흑임자 양갱 3,500원",
+"Black sesame yanggaeng ₩3,500"
+]
+],
+"raw": {
+"rid": "AZqbCmTOCpdY",
+"name": "다감, 차",
+"addr": "강원특별자치도 원주시 중앙시장길 6",
+"tel": "0507-1463-0623",
+"lat": 37.3500139,
+"lng": 127.9491964,
+"week": "일:14:00-20:00 월:X 화:14:00-20:00 수:14:00-20:00 목:14:00-20:00 금:14:00-20:00 토:14:00-20:00",
+"tags": "분위기있는, 예쁜",
+"mood": ""
+}
+},
+{
+"id": "thessanghwa",
+"area": "wonju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "The Ssanghwa Wonju",
+"desc": [
+"원주의 쌍화차 카페. 녹용쌍화, 홍삼쌍화와 황제차, 황후차 세트를 내요.",
+"A ssanghwa tea cafe in Wonju. Deer antler or red ginseng ssanghwa, and an Emperor and Empress tea set."
+],
+"menu": [
+[
+"스페셜쌍화 (녹용, 홍삼) 9,000원",
+"Special ssanghwa (deer antler or red ginseng) ₩9,000"
+],
+[
+"황실세트 (황제차, 황후차) 12,000원",
+"Royal set (Emperor and Empress tea) ₩12,000"
+]
+],
+"raw": {
+"rid": "YOtJ1l6yRLB4",
+"name": "더쌍화 원주시점",
+"addr": "강원특별자치도 원주시 도말리길 39",
+"tel": "033-763-0127",
+"lat": 37.3401007,
+"lng": 127.956661,
+"week": "일:10:00-21:00 월:X 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:10:00-21:00",
+"tags": "예쁜, 깔끔한, 정원",
+"mood": ""
+}
+},
+{
+"id": "cafeonda",
+"area": "gangneung",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Cafe Onda",
+"desc": [
+"강릉 하평동의 동네 찻집. 손수 끓인 대추차와 다방식 쌍화차를 내요.",
+"A neighborhood tea cafe in Hapyeong-dong, Gangneung. Homemade jujube tea and dabang-style ssanghwa tea."
+],
+"menu": [
+[
+"수제 대추차 7,000원",
+"Homemade jujube tea ₩7,000"
+],
+[
+"수제 다방식 쌍화차 7,000원",
+"Homemade dabang-style ssanghwa tea ₩7,000"
+]
+],
+"raw": {
+"rid": "Z89utNMai7JG",
+"name": "카페온다",
+"addr": "강원특별자치도 강릉시 하평2길 6",
+"tel": "0507-1391-5789",
+"lat": 37.7705913,
+"lng": 128.9124822,
+"week": "일:10:00-21:00 월:10:00-22:00 화:10:00-22:00 수:10:00-22:00 목:10:00-22:00 금:10:00-22:00 토:10:00-22:00",
+"tags": "현지인추천, 계절메뉴",
+"mood": ""
+}
+},
+{
+"id": "sumogwon",
+"area": "sokcho",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Sumogwon Teahouse",
+"desc": [
+"속초 이목로의 한적한 전통찻집. 정원과 야외 테라스에서 대추차 같은 전통차를 마셔요.",
+"A quiet traditional teahouse on Imok-ro, Sokcho. Jujube and other traditional teas in the garden or on the outdoor terrace."
+],
+"menu": [
+[
+"대추차 (가격 확인 필요)",
+"Jujube tea (price to be confirmed)"
+],
+[
+"전통차 (가격 확인 필요)",
+"Traditional tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "72AyWJz1cL0i",
+"name": "전통찻집 수목원",
+"addr": "강원특별자치도 속초시 이목로 104-23",
+"tel": "0507-1484-7870",
+"lat": 38.2008713,
+"lng": 128.5520741,
+"week": "일:10:30-20:40(L19:30) 월:10:30-20:40(L19:30) 화:10:30-20:40(L19:30) 수:10:30-20:40(L19:30) 목:10:30-20:40(L19:30) 금:10:30-20:40 토:10:30-20:40(L19:30)",
+"tags": "여유로운, 한적한, 야외테라스, 정원",
+"mood": ""
+}
+},
+{
+"id": "seolyaksan",
+"area": "sokcho",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Cafe Seolyaksan",
+"desc": [
+"인제 북면 설악산 자락의 카페. 단삼대추차와 솔 음료, 쌍화·비트·무로 만든 티백 차를 내요.",
+"A cafe at the foot of Seoraksan in Buk-myeon, Inje. Danshen-jujube tea, a pine drink, and tea bags of ssanghwa, beet and radish."
+],
+"menu": [
+[
+"심(火) 단삼대추차 8,000원",
+"Danshen-jujube tea ₩8,000"
+],
+[
+"간(木) ICE 솔 7,000원",
+"Iced pine drink ₩7,000"
+],
+[
+"설기차 (쌍화 티백) 4,000원",
+"Seolgi tea (ssanghwa tea bag) ₩4,000"
+]
+],
+"raw": {
+"rid": "x8APnxH5TJJD",
+"name": "카페 설약산",
+"addr": "강원특별자치도 인제군 북면 어두원길 107",
+"tel": "0507-1495-0942",
+"lat": 38.1456488,
+"lng": 128.2300589,
+"week": "일:10:00-19:00(L18:00) 월:X 화:10:00-19:00(L18:00) 수:10:00-19:00(L18:00) 목:10:00-19:00(L18:00) 금:10:00-19:00 토:10:00-19:00(L18:00)",
+"tags": "여유로운, 자연친화적, 테라스, 야외테라스",
+"mood": ""
+}
+},
+{
+"id": "gyeonghui",
+"area": "chuncheon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Gyeonghui Chamaru",
+"desc": [
+"춘천 약사동의 아늑한 한방 찻집. 한약사가 만든 쌍화차와 12가지 약재로 달인 십전대보를 내요. 정원과 테라스가 있어요.",
+"A cozy herbal teahouse in Yaksa-dong, Chuncheon. Ssanghwa tea made by an herbal pharmacist and sipjeon daebo tea from 12 herbs, with a garden and terrace."
+],
+"menu": [
+[
+"경희마루 쌍화 7,500원",
+"Gyeonghui Maru ssanghwa ₩7,500"
+],
+[
+"경희마루 십전대보 8,500원",
+"Gyeonghui Maru sipjeon daebo ₩8,500"
+]
+],
+"raw": {
+"rid": "fAqJ3ppWietj",
+"name": "경희차마루",
+"addr": "강원 춘천시 약사고개길41번길 6-4",
+"tel": "0507-1307-8275",
+"lat": 37.8749387,
+"lng": 127.7272535,
+"week": "일:X 월:11:00-19:00 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-18:00",
+"tags": "편안한, 아늑한, 테라스, 정원",
+"mood": ""
+}
+},
+{
+"id": "jayeoneul",
+"area": "chuncheon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Jayeoneul Dameun",
+"desc": [
+"홍천 두촌면의 한방 찻집. 48시간 달인 수제 쌍화차와 대추만 넣고 달인 걸쭉한 대추차를 내요.",
+"An herbal tea cafe in Duchon-myeon, Hongcheon. Homemade ssanghwa tea simmered for 48 hours and thick jujube tea made only from jujubes."
+],
+"menu": [
+[
+"48시간 수제 쌍화차 7,500원",
+"48-hour homemade ssanghwa tea ₩7,500"
+],
+[
+"걸쭉 대추차 6,500원",
+"Thick jujube tea ₩6,500"
+]
+],
+"raw": {
+"rid": "eF6ycva1gPIH",
+"name": "자연을 담은",
+"addr": "강원도 홍천군 두촌면 한계길 104",
+"tel": "0507-1306-1753",
+"lat": 37.8064117,
+"lng": 127.9912481,
+"week": "일:09:00-20:00 월:09:00-20:00 화:X 수:09:00-20:00 목:09:00-20:00 금:09:00-20:00 토:09:00-20:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "toetmaru",
+"area": "wonju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Toetmaru Traditional Tea",
+"desc": [
+"원주 동부순환로의 전통찻집. 쌍화탕을 내요.",
+"A traditional teahouse on Dongbu Sunhwan-ro, Wonju, serving ssanghwa tang."
+],
+"menu": [
+[
+"쌍화탕 (가격 확인 필요)",
+"Ssanghwa tang (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "N7D711MbKjWU",
+"name": "툇마루전통차",
+"addr": "강원특별자치도 원주시 동부순환로 57",
+"tel": "0507-1313-8450",
+"lat": 37.3208652,
+"lng": 127.9733759,
+"week": "일:10:00-21:00(L20:30) 월:10:00-21:00(L20:30) 화:X 수:10:00-21:00(L20:30) 목:10:00-21:00(L20:30) 금:10:00-21:00 토:10:00-21:00(L20:30)",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "jinbukkotcha",
+"area": "odae",
+"tea": [
+"herb",
+"hanbang"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Jinbu Kkotcha",
+"desc": [
+"평창 진부면의 고즈넉한 찻집. 꽃차와 쌍화차 같은 건강차를 내요.",
+"A calm teahouse in Jinbu-myeon, Pyeongchang. Flower teas and health teas such as ssanghwa."
+],
+"menu": [
+[
+"꽃차 (가격 확인 필요)",
+"Flower tea (price to be confirmed)"
+],
+[
+"쌍화차 (가격 확인 필요)",
+"Ssanghwa tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "tjgbhX0S26ll",
+"name": "진부꽃차",
+"addr": "강원특별자치도 평창군 진부면 하송정길 170-6",
+"tel": "010-2298-7541",
+"lat": 37.6102284,
+"lng": 128.554768,
+"week": "일:11:00-20:00 월:11:00-20:00 화:X 수:11:00-20:00 목:11:00-20:00 금:11:00-20:00 토:11:00-20:00",
+"tags": "여유로운, 고즈넉한분위기",
+"mood": ""
+}
+},
+{
+"id": "ph70",
+"area": "gangneung",
+"tea": [
+"black",
+"dark",
+"green"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "PH70",
+"desc": [
+"삼척 시내의 티 가게. 직접 들여온 실론 홍차로 만든 밀크티와 보이차, 백차, 대만 홍차를 직접 내려 줘요.",
+"A tea shop in central Samcheok. Milk tea from imported Ceylon black tea, pu-erh, white tea and Taiwanese black tea, brewed to order."
+],
+"menu": [
+[
+"보이차 8,000원",
+"Pu-erh ₩8,000"
+],
+[
+"백차 7,000원",
+"White tea ₩7,000"
+],
+[
+"말차 8,000원",
+"Matcha ₩8,000"
+],
+[
+"밀크티 (가격 확인 필요)",
+"Milk tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "O2nDCrQaQMiV",
+"name": "피에이치세븐티",
+"addr": "강원특별자치도 삼척시 진주로 12-21",
+"tel": "0507-1341-6639",
+"lat": 37.4672351,
+"lng": 129.1692777,
+"week": "일:11:00-19:00(L18:30) 월:11:00-19:00(L18:30) 화:X 수:11:00-19:00(L18:30) 목:11:00-19:00(L18:30) 금:11:00-19:00 토:11:00-19:00(L18:30)",
+"tags": "로컬푸드, 유럽, 테이크아웃, 노키즈존",
+"mood": "깔끔한 1예쁜 1"
+}
+},
+{
+"id": "yesim",
+"area": "gangneung",
+"tea": [
+"green"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Yesim Dado Gallery",
+"cls": [
+"다도 체험을 할 수 있어요.",
+"Tea ceremony experience available."
+],
+"desc": [
+"동해 발한동의 빈티지한 다도 갤러리 찻집. 녹차를 마시며 다도 체험을 할 수 있어요.",
+"A vintage tea gallery in Balhan-dong, Donghae. Green tea and a tea ceremony experience."
+],
+"menu": [
+[
+"녹차 (가격 확인 필요)",
+"Green tea (price to be confirmed)"
+],
+[
+"다도 체험 (가격 확인 필요)",
+"Tea ceremony experience (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "UxSN10Ge2so8",
+"name": "예심다도갤러리",
+"addr": "강원특별자치도 동해시 발한로 220",
+"tel": "033-535-1202",
+"lat": 37.549096,
+"lng": 129.1089931,
+"week": "일:11:30-22:00 월:11:30-22:00 화:X 수:11:30-22:00 목:11:30-22:00 금:11:30-22:00 토:11:30-22:00",
+"tags": "빈티지, 편안한, 다도체험",
+"mood": ""
+}
+},
+{
+"id": "igaeul",
+"area": "gangneung",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Igaeul Traditional Tea",
+"desc": [
+"동해 가마골길의 한방 전통찻집이에요.",
+"An herbal traditional teahouse on Gamagol-gil, Donghae."
+],
+"menu": [
+[
+"전통차 (가격 확인 필요)",
+"Traditional tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "7yMOPnTa3GKO",
+"name": "이가을 전통차",
+"addr": "강원도 동해시 가마골길 26-6",
+"tel": "0507-1393-0177",
+"lat": 37.5365311,
+"lng": 129.1017607,
+"week": "일:12:00-18:00(L17:00) 월:X 화:12:00-19:00(L18:00) 수:12:00-19:00(L18:00) 목:12:00-19:00(L18:00) 금:12:00-19:00 토:12:00-18:00(L17:00)",
+"tags": "",
+"mood": ""
+}
+}
+]
+}
