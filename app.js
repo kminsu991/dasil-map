@@ -54,12 +54,29 @@ function picture(h, wide) {
 const cupShape = (c, line, w) => `<path d="M-12-7H12C12 3 7 8 0 8S-12 3-12-7Z" fill="${c}" stroke="${line}" stroke-width="${w}" stroke-linejoin="round"/><path d="M-5 8.5H5" stroke="${line}" stroke-width="${w + .8}" stroke-linecap="round"/>`;
 
 /* ---------- 필터 ---------- */
+/* ---------- 내 찻집 (찜, 다녀왔어요) ----------
+   로그인 없이 이 기기의 브라우저(localStorage "mine")에만 저장해요. { fav:[id…], been:{id:"2026-12-18"} } */
+const MINE = { fav: [], been: {} };
+try { Object.assign(MINE, JSON.parse(localStorage.getItem("mine")) || {}); } catch {}
+const known = id => HOUSES.some(h => h.id === id);
+MINE.fav = MINE.fav.filter(known); for (const id in MINE.been) if (!known(id)) delete MINE.been[id];
+const saveMine = () => { try { localStorage.setItem("mine", JSON.stringify(MINE)); return true; } catch { return false; } };
+const isFav = id => MINE.fav.includes(id), isBeen = id => id in MINE.been;
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const dateText = s => { const [y, m, d] = s.split("-").map(Number); return L(`${y}년 ${m}월 ${d}일`, enDate(`${y}년 ${m}월 ${d}일`)); };
+function toggleMine(kind, id) {
+  if (kind === "fav") MINE.fav = isFav(id) ? MINE.fav.filter(x => x !== id) : [id, ...MINE.fav];
+  else isBeen(id) ? delete MINE.been[id] : MINE.been[id] = today();
+  if (!saveMine()) alert(L("이 브라우저에서는 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save your list. If you're in private mode, open the page normally."));
+  refreshMine(id);
+}
 const CHIPS = [
   ["open", "오늘 여는 곳", h => status(h)[0] === "open"],
   ["quiet", "조용한 곳", h => h.quiet === "quiet"],
   ["solo", "혼자 좋은 곳", h => h.solo],
   ["park", "주차 가능", h => h.park === "yes"],
-  ["cls", "다도 체험·모임", h => h.cls]
+  ["cls", "다도 체험·모임", h => h.cls],
+  ["fav", "찜한 곳", h => isFav(h.id)]
 ];
 const on = new Set();
 const fill = (el, obj) => { const v = el.value; el.innerHTML = `<option value="">${L("전체", "All")}</option>` + Object.entries(obj).map(([k, v]) => `<option value="${k}">${Array.isArray(v) ? v[0] : v}</option>`).join(""); el.value = v; };
@@ -83,7 +100,7 @@ function filter() {
     (!q || words[h.id].toLowerCase().replace(/\s/g, "").includes(q)));
 }
 function card(h, s = status(h), why = "", wide = false, num = 0) {
-  return `<button class="card${wide ? " wide" : ""}" data-id="${h.id}">${picture(h, wide)}<div><h2>${num ? `<span class="num">${num}</span>` : ""}${h.name}</h2><p class="where">${whereText(h)}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}</p>${why ? `<p class="why">${why}</p>` : ""}</div></button>`;
+  return `<button class="card${wide ? " wide" : ""}" data-id="${h.id}">${picture(h, wide)}<div><h2>${num ? `<span class="num">${num}</span>` : ""}${h.name}</h2><p class="where">${whereText(h)}${h.tea.length ? " · " + h.tea.map(t => TEA[t][0]).join(", ") : ""}</p><p class="desc">${h.desc}</p><p class="facts"><span class="${s[0]}">${s[1]}</span><span>${h.quiet === "none" ? L("한적함 정보 부족", "Quietness unknown") : QUIET[h.quiet]}</span><span>${PARK[h.park]}</span>${h.book ? "<span>" + L("예약제", "Booking only") + "</span>" : ""}${isFav(h.id) ? `<span class="mk">♥ ${L("찜", "Saved")}</span>` : ""}${isBeen(h.id) ? `<span class="mk">✓ ${L("다녀옴", "Visited")}</span>` : ""}</p>${why ? `<p class="why">${why}</p>` : ""}</div></button>`;
 }
 /* 지금 시·도에서 검색 결과가 없으면 다른 시·도에 있는지 알려 줘요 */
 function elsewhere() {
@@ -359,6 +376,7 @@ function openDetail(id) {
   const ex = h.except ? Object.entries(h.except).map(([d, t]) => L(`${DAY[d]}요일은 ${t[0]}~${t[1]}`, `${EN.DAY[d]}s ${t[0]}–${t[1]}`)).join(", ") + ". " : "";
   dlg.innerHTML = `<div class="shutbar"><button class="close" id="dClose">${L("닫기", "Close")}</button></div><div class="hero">${picture(h, true)}</div><div class="body">
     <h2 id="dName">${h.name}${L("", `<small lang="ko">${h.ko.name}</small>`)}</h2><p class="where">${provName(h.prov)} · ${areaName(h)} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
+    <div class="marks">${markBtns(h.id)}</div>
     <dl>${row(L("오늘", "Today"), `<span class="${s[0]}">${s[1]}</span>`, s[0] === "ask" ? L("오늘 여는지 자료마다 달라요. 전화로 확인하고 가세요.", "Sources disagree about today. Please call before you go.") : L("등록된 영업시간 기준", "Based on listed hours"))}
     ${row(L("영업시간", "Hours"), h.hours.join(L("~", "–")), ex + (h.hoursNote || ""))}
     ${row(L("쉬는 날", "Days off"), closedText(h))}
@@ -376,6 +394,55 @@ function openDetail(id) {
   $("dClose").onclick = () => dlg.close();
 }
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+function markBtns(id) {
+  return `<button type="button" class="mark" data-mark="fav" data-id="${id}" aria-pressed="${isFav(id)}">${isFav(id) ? "♥ " + L("찜했어요", "Saved") : "♡ " + L("찜하기", "Save")}</button>` +
+    `<button type="button" class="mark" data-mark="been" data-id="${id}" aria-pressed="${isBeen(id)}">${isBeen(id) ? "✓ " + L("다녀왔어요", "Visited") + `<small>${dateText(MINE.been[id])}</small>` : L("다녀왔어요", "I've been")}</button>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (b) { e.stopPropagation(); toggleMine(b.dataset.mark, b.dataset.id); } }, true);
+/* 찜이나 다녀왔어요를 바꾸면 보이는 곳을 모두 새로 그림 */
+function refreshMine(id) {
+  new Set([...document.querySelectorAll(`.marks [data-id="${id}"]`)].map(b => b.parentNode)).forEach(m => m.innerHTML = markBtns(id));
+  if (!$("mine").hidden) showMine(); else if (!$("finder").hidden) render();
+  navMine();
+}
+const navMine = () => { const n = MINE.fav.length + Object.keys(MINE.been).length; $("navMine").innerHTML = L("내 찻집", "My list") + (n ? ` <span class="ncount">${n}</span>` : ""); };
+
+/* ---------- 내 찻집 화면 (#mine) ---------- */
+function mineCard(h, sub) {
+  return `<li class="mrow"><button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${provName(h.prov)} · ${areaName(h)}</p>${sub ? `<p class="why">${sub}</p>` : ""}</div></button><div class="marks">${markBtns(h.id)}</div></li>`;
+}
+function showMine() {
+  const by = id => HOUSES.find(h => h.id === id);
+  const fav = MINE.fav.map(by), been = Object.entries(MINE.been).sort((a, b) => b[1] < a[1] ? -1 : 1).map(([id, d]) => [by(id), d]);
+  const q = $("mQ").value.trim().toLowerCase().replace(/\s/g, "");
+  const found = q ? HOUSES.filter(h => words[h.id].toLowerCase().replace(/\s/g, "").includes(q)).slice(0, 10) : [];
+  $("mFound").innerHTML = q ? (found.length ? found.map(h => mineCard(h)).join("") : `<li class="empty"><p>${L("맞는 찻집이 없어요. 이름의 일부만 넣어 보세요.", "No teahouses match. Try part of the name.")}</p></li>`) : "";
+  $("mFoundNote").textContent = q ? L(`찾은 찻집 ${found.length}곳${found.length === 10 ? " (앞의 10곳만 보여요. 더 자세히 적어 보세요)" : ""}`, `${found.length} found${found.length === 10 ? " (first 10 only; try a longer search)" : ""}`) : "";
+  $("mFavH").textContent = L(`찜한 곳 ${fav.length}곳`, `Saved (${fav.length})`);
+  $("mBeenH").textContent = L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`);
+  const none = t => `<li class="empty"><p>${t}</p></li>`;
+  $("mFav").innerHTML = fav.length ? fav.map(h => mineCard(h)).join("") : none(L("아직 없어요. 위에서 찻집을 찾아 '찜하기'를 눌러 보세요.", "Nothing yet. Find a teahouse above and tap Save."));
+  $("mBeen").innerHTML = been.length ? been.map(([h, d]) => mineCard(h, L(dateText(d) + "에 다녀옴", "Visited " + dateText(d)))).join("") : none(L("아직 없어요. 다녀온 찻집에서 '다녀왔어요'를 눌러 보세요.", "Nothing yet. Tap I've been on a teahouse you visited."));
+}
+$("mQ").addEventListener("input", showMine);
+$("mForm").addEventListener("submit", e => e.preventDefault());
+/* 다른 기기로 옮기거나 지워질 때를 대비해 파일로 저장하고 불러오기 */
+$("mSave").onclick = () => {
+  const list = { app: "dasil-map", saved: today(), fav: MINE.fav, been: MINE.been };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(list, null, 1)], { type: "application/json" }));
+  a.download = `dasil-map-my-list-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("mFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let got; try { got = JSON.parse(await f.text()); } catch { got = null; }
+  if (!got || got.app !== "dasil-map" || !Array.isArray(got.fav) || typeof got.been !== "object") { $("mMsg").textContent = L("다실 지도에서 저장한 파일이 아니에요.", "This isn't a file saved from Dasil Map."); return; }
+  const fav = got.fav.filter(id => typeof id === "string" && known(id)), been = Object.entries(got.been || {}).filter(([id, d]) => known(id) && /^\d{4}-\d{2}-\d{2}$/.test(d));
+  let n = 0;
+  for (const id of fav) if (!isFav(id)) { MINE.fav.push(id); n++; }
+  for (const [id, d] of been) if (!isBeen(id)) { MINE.been[id] = d; n++; }
+  saveMine(); refreshMine(); $("mMsg").textContent = L(`${n}개를 더했어요. 이미 있던 것은 그대로 두었어요.`, `Added ${n}. Items you already had were kept.`);
+};
 document.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
 
 /* ---------- 나의 차 유형 ---------- */
@@ -761,12 +828,14 @@ function applyLang() {
   $("lang").textContent = L("English", "한국어");
   $("lang").lang = L("en", "ko");
   setIntro();
+  navMine();
 }
 const keep = v => { try { return v ? localStorage.setItem("lang", v) : localStorage.getItem("lang"); } catch { return null; } };
 $("lang").onclick = () => {
   lang = L("en", "ko"); keep(lang); applyLang(); render();
   if (!$("quiz").hidden) showQuiz();
   if (!$("today").hidden) showToday();
+  if (!$("mine").hidden) showMine();
 };
 const asked = new URLSearchParams(location.search).get("lang"); // 영어로 보낸 링크는 영어로 열기
 if (asked === "en" || asked === "ko") {
@@ -780,10 +849,10 @@ lang = (asked || keep()) === "en" ? "en" : "ko";
 let ready = false;
 function setProv(id) { cur = id; clearAll(); fillAreas(); drawBase(); setIntro(); render(false); }
 function route() {
-  const page = { "#quiz": "quiz", "#today": "today" }[location.hash.split("-")[0]] || "finder";
-  for (const id of ["finder", "quiz", "today"]) $(id).hidden = id !== page;
+  const page = { "#quiz": "quiz", "#today": "today", "#mine": "mine" }[location.hash.split("-")[0]] || "finder";
+  for (const id of ["finder", "quiz", "today", "mine"]) $(id).hidden = id !== page;
   const fab = document.querySelector(".chat-fab"); if (fab) fab.hidden = page !== "finder"; // 질문 단추를 가리지 않게 첫 화면에만
-  for (const [nav, id] of [["navFind", "finder"], ["navQuiz", "quiz"]]) id === page ? $(nav).setAttribute("aria-current", "page") : $(nav).removeAttribute("aria-current");
+  for (const [nav, id] of [["navFind", "finder"], ["navQuiz", "quiz"], ["navMine", "mine"]]) id === page ? $(nav).setAttribute("aria-current", "page") : $(nav).removeAttribute("aria-current");
   scrollTo(0, 0);
   if (page === "quiz") {
     const [, given, then] = location.hash.split("-"); // 카카오톡에서 넘어온 답
@@ -794,6 +863,7 @@ function route() {
     showQuiz();
     if (then === "save" && picks.length === ASK.length) $("qSave").click();
   } else if (page === "today") showToday();
+  else if (page === "mine") { showMine(); $("mQ").value || $("mTitle").focus(); }
   else {
     const [id, house] = location.hash.slice(1).split("."), want = LIVE.some(p => p.id === id) ? id : null; // #seoul.sicha 처럼 찻집 id를 붙이면 그 찻집 상세가 열려요
     if (want !== cur || !ready) { ready = true; setProv(want); }

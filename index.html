@@ -32,7 +32,7 @@
 <body>
 <header class="top">
   <a class="brand" href="#" data-en="Dasil Map">다실 지도</a>
-  <nav><a href="#" id="navFind" data-en="Teahouses">찻집 찾기</a><a href="#quiz" id="navQuiz" data-en="Tea type">나의 차 유형</a><button id="lang" type="button" lang="en">English</button></nav>
+  <nav><a href="#" id="navFind" data-en="Teahouses">찻집 찾기</a><a href="#quiz" id="navQuiz" data-en="Tea type"><span class="wideonly">나의 </span>차 유형</a><a href="#mine" id="navMine">내 찻집</a><button id="lang" type="button" lang="en">English</button></nav>
 </header>
 
 <main id="finder">
@@ -102,6 +102,25 @@
     <div id="tMap" hidden></div>
   </section>
   <section class="plan" id="tBody"></section>
+</main>
+
+<main id="mine" hidden>
+  <section class="lead-in">
+    <h1 id="mTitle" tabindex="-1" data-en="My teahouses">내 찻집</h1>
+    <p data-en="Keep the teahouses you want to visit, and the ones you've been to. Your list stays in this browser on this device only, with no sign-in.">가고 싶은 찻집은 찜하고, 다녀온 찻집은 '다녀왔어요'로 남겨 두세요. 로그인 없이 이 기기의 이 브라우저에만 저장돼요.</p>
+    <p data-en="Clearing your browser data erases the list. To keep it or move it to another phone, save it as a file.">브라우저 기록을 지우면 목록도 지워져요. 다른 휴대폰으로 옮기거나 보관하려면 파일로 저장하세요.</p>
+    <div class="mfile"><button class="btn" id="mSave" type="button" data-en="Save as a file">파일로 저장</button><label class="btn"><span data-en="Open a saved file">저장한 파일 불러오기</span><input id="mFile" type="file" accept=".json,application/json" hidden></label></div>
+    <p id="mMsg" role="status"></p>
+  </section>
+  <section class="plan">
+    <form id="mForm" class="filters" role="search"><label for="mQ" class="mlabel" data-en="Find a teahouse to add">찻집을 찾아 넣기</label><input id="mQ" type="search" placeholder="찻집 이름이나 동네로 찾기" data-at="placeholder" data-en="Search by teahouse name or area"></form>
+    <p id="mFoundNote" class="mnote" role="status"></p>
+    <ul id="mFound" class="mlist"></ul>
+    <h2 id="mFavH"></h2>
+    <ul id="mFav" class="mlist"></ul>
+    <h2 id="mBeenH"></h2>
+    <ul id="mBeen" class="mlist"></ul>
+  </section>
 </main>
 
 <dialog id="detail" aria-labelledby="dName"></dialog>
