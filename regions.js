@@ -28,8 +28,8 @@ const PROVS = [
     starts:[["부산역", "Busan Station", 35.1151, 129.0422], ["서면", "Seomyeon", 35.1578, 129.0600], ["해운대", "Haeundae", 35.1631, 129.1635], ["광안리", "Gwangalli", 35.1532, 129.1186],
       ["동래", "Dongnae", 35.2050, 129.0786], ["사상·사하", "Sasang, Saha", 35.1500, 128.9900], ["기장", "Gijang", 35.2445, 129.2222]] },
   { id:"daegu", code:"22", ko:"대구", en:"Daegu", at:[35.86, 128.58], K:.81, checked:"2026년 12월 17일",
-    areas:{ downtown:["중구·동성로", "Jung-gu · Dongseong-ro"], suseong:["수성구·동대구", "Suseong-gu · Dongdaegu"], west:["달서·남구", "Dalseo · Nam-gu"], outskirts:["팔공산·가창", "Palgongsan · Gachang"] },
-    today:[["시내 (중구·동성로)", "Downtown (Jung-gu, Dongseong-ro)", "downtown"], ["동쪽 (수성구·동대구)", "East (Suseong-gu, Dongdaegu)", "suseong"], ["서쪽 (달서·남구)", "West (Dalseo, Nam-gu)", "west"], ["산 가까이 (팔공산·가창)", "Near the mountains (Palgongsan, Gachang)", "outskirts"]],
+    areas:{ downtown:["중구·동성로", "Jung-gu · Dongseong-ro"], suseong:["수성구·동대구", "Suseong-gu · Dongdaegu"], west:["달서·남구·서구", "Dalseo · Nam-gu · Seo-gu"], outskirts:["팔공산·가창·달성", "Palgongsan · Gachang · Dalseong"] },
+    today:[["시내 (중구·동성로)", "Downtown (Jung-gu, Dongseong-ro)", "downtown"], ["동쪽 (수성구·동대구)", "East (Suseong-gu, Dongdaegu)", "suseong"], ["서쪽 (달서·남구·서구)", "West (Dalseo, Nam-gu, Seo-gu)", "west"], ["외곽 (팔공산·가창·달성)", "Outskirts (Palgongsan, Gachang, Dalseong)", "outskirts"]],
     /* 출발지 좌표는 역 근처의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["동대구역", "Dongdaegu Station", 35.8794, 128.6286], ["대구역·동성로", "Daegu Station, Dongseong-ro", 35.8757, 128.5962], ["반월당", "Banwoldang", 35.8579, 128.5933], ["수성못", "Suseongmot", 35.8285, 128.6175], ["달서구 (월배)", "Dalseo-gu (Wolbae)", 35.8170, 128.5300]] },
   { id:"incheon", code:"23", ko:"인천", en:"Incheon", at:[37.55, 126.55], K:.793, box:[126.25, 37.33, 126.8, 37.8], checked:"2026년 12월 17일",
@@ -63,8 +63,8 @@ const PROVS = [
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["강릉역", "Gangneung Station", 37.7640, 128.8996], ["속초 시외버스터미널", "Sokcho Intercity Bus Terminal", 38.2050, 128.5900], ["진부역 (오대산)", "Jinbu Station (Odaesan)", 37.6450, 128.5590], ["춘천역", "Chuncheon Station", 37.8848, 127.7167], ["원주역", "Wonju Station", 37.3180, 127.9200]] },
   { id:"chungbuk", code:"33", ko:"충북", en:"Chungbuk", at:[36.75, 127.75], K:.803, checked:"2026년 12월 17일",
-    areas:{ cheongju:["청주·증평", "Cheongju · Jeungpyeong"], chungju:["충주·괴산", "Chungju · Goesan"], jecheon:["제천·단양", "Jecheon · Danyang"], south:["옥천·보은 (대청호)", "Okcheon · Boeun (Daecheong Lake)"] },
-    today:[["청주·증평", "Cheongju, Jeungpyeong", "cheongju"], ["북동쪽 (충주·제천·단양·괴산)", "Northeast (Chungju, Jecheon, Danyang, Goesan)", "chungju", "jecheon"], ["남쪽 (옥천·보은)", "South (Okcheon, Boeun)", "south"]],
+    areas:{ cheongju:["청주·증평", "Cheongju · Jeungpyeong"], chungju:["충주·괴산·음성", "Chungju · Goesan · Eumseong"], jecheon:["제천·단양", "Jecheon · Danyang"], south:["옥천·보은·영동", "Okcheon · Boeun · Yeongdong"] },
+    today:[["청주·증평", "Cheongju, Jeungpyeong", "cheongju"], ["북동쪽 (충주·제천·단양·괴산·음성)", "Northeast (Chungju, Jecheon, Danyang, Goesan, Eumseong)", "chungju", "jecheon"], ["남쪽 (옥천·보은·영동)", "South (Okcheon, Boeun, Yeongdong)", "south"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["청주 시내 (성안길)", "Central Cheongju (Seongan-gil)", 36.6350, 127.4890], ["오송역 (KTX)", "Osong Station (KTX)", 36.6202, 127.3272], ["충주역", "Chungju Station", 36.9740, 127.9360], ["제천역", "Jecheon Station", 37.1300, 128.1960], ["옥천역", "Okcheon Station", 36.3060, 127.5720]] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.55, 126.85], K:.805, checked:"2026년 12월 17일",

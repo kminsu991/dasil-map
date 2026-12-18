@@ -1,69 +1,951 @@
-{ "prov": "chungbuk", "provKo": "충북", "provEn": "Chungbuk", "checked": "2026년 12월 17일",
+{
+"prov": "chungbuk",
+"provKo": "충북",
+"provEn": "Chungbuk",
+"checked": "2026년 12월 17일",
 "houses": [
-{ "id":"goeundang", "area":"cheongju", "tea":["hanbang"], "mood":["hanok","garden"], "scene":"hanok", "nameEn":"Goeundang",
-  "desc":["청주 문의면 가는 길의 조용한 한옥 찻집. 수제 대추차와 쌍화탕, 쑥라떼를 좌식 자리에서 마셔요.","A quiet hanok teahouse on the way to Munui-myeon, Cheongju. Homemade jujube tea, ssanghwa tang and mugwort latte on floor seats."],
-  "menu":[["대추차 7,500원","Jujube tea ₩7,500"],["쌍화탕 7,500원","Ssanghwa tang ₩7,500"],["쑥라떼 6,900원","Mugwort latte ₩6,900"]],
-  "raw":{"rid":"W3P0KLqRF01L","name":"고은당","addr":"충청북도 청주시 상당구 문의면 남계2길 35-11","tel":"043-293-8436","lat":36.5386291,"lng":127.5033424,"week":"일:11:00-18:00 월:11:00-18:00 화:X 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-18:00","tags":"조용한, 예쁜, 정원, 좌식, 무료주차","mood":"조용한 5지역주민이찾는 3예쁜 2"} },
-{ "id":"neonadeuri", "area":"cheongju", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Neonadeuri",
-  "desc":["청주 가덕면의 넓은 찻집. 3일 동안 끓인 쌍화차와 대추만 걸러 낸 진한 대추차를 내요.","A roomy teahouse in Gadeok-myeon, Cheongju. Ssanghwa tea simmered for three days and thick strained jujube tea."],
-  "menu":[["쌍화차 10,000원","Ssanghwa tea ₩10,000"],["대추차 10,000원","Jujube tea ₩10,000"],["흑임자라떼 8,000원","Black sesame latte ₩8,000"]],
-  "raw":{"rid":"Ekr8FjF9vuLy","name":"너나드리","addr":"충청북도 청주시 상당구 가덕면 단재로 1396","tel":"010-8250-5579","lat":36.5760084,"lng":127.5738657,"week":"일:10:00-20:00(L19:00) 월:X 화:10:00-20:00(L19:00) 수:10:00-20:00(L19:00) 목:10:00-20:00 금:10:00-20:00(L19:00) 토:10:00-20:00(L19:00)","tags":"넓은, 깔끔한, 아기의자, 무료주차","mood":"캐주얼한 1조용한 1"} },
-{ "id":"teaapotheca", "area":"cheongju", "tea":["herb"], "mood":["garden"], "scene":"garden", "nameEn":"Tea Apotheca",
-  "desc":["청주 옥산면의 블렌딩 티 카페. 루이보스, 석류, 구운 유자 같은 블렌드 아이스티와 생강라떼를 내요.","A blended tea cafe in Oksan-myeon, Cheongju. Iced blends like rooibos, pomegranate and roasted citron, plus ginger latte."],
-  "menu":[["루이보스 블렌드 아이스티 5,000원","Rooibos blend iced tea ₩5,000"],["구운유자 아이스티 5,000원","Roasted citron iced tea ₩5,000"],["생강라떼 5,800원","Ginger latte ₩5,800"]],
-  "hoursNote":["오후 5시에 닫아요.","Closes at 5 pm."],
-  "raw":{"rid":"PTeubS49bgi8","name":"티아포테카","addr":"충청북도 청주시 흥덕구 옥산면 청주역로 661-4","tel":"0507-1345-1541","lat":36.6655575,"lng":127.373094,"week":"일:X 월:10:00-17:00(L16:30) 화:10:00-17:00(L16:30) 수:10:00-17:00(L16:30) 목:10:00-17:00 금:10:00-17:00(L16:30) 토:10:00-17:00(L16:30)","tags":"고급스러운, 여유로운, 테이크아웃, 정원","mood":"고급스러운 2예쁜 2"} },
-{ "id":"chojeong", "area":"cheongju", "tea":["hanbang"], "mood":["hanok","garden"], "scene":"hanok", "nameEn":"Chojeong Haenggung Teahouse",
-  "desc":["초정행궁 안의 전통찻집. 노른자를 띄운 쌍화차와 보은 대추로 달인 걸쭉한 대추차를 내요.","A traditional teahouse inside Chojeong Haenggung. Ssanghwa tea with egg yolk and thick jujube tea from Boeun jujubes."],
-  "menu":[["노른자동동 전통식 쌍화차 9,500원","Traditional ssanghwa tea with egg yolk ₩9,500"],["걸죽한 수제대추차 9,500원","Thick homemade jujube tea ₩9,500"]],
-  "raw":{"rid":"pkTkOSLLXV06","name":"초정행궁 전통찻집","addr":"충청북도 청주시 청원구 내수읍 초정약수로 851","tel":"010-3916-2124","lat":36.7212363,"lng":127.6012913,"week":"일:10:00-18:00 월:10:00-18:00 화:X 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00","tags":"예쁜, 여유로운, 테이크아웃, 정원","mood":"서민적인 1조용한 1예쁜 1"} },
-{ "id":"alchemy", "area":"cheongju", "tea":["dark","black"], "mood":["neat"], "scene":"table", "nameEn":"Tea Cafe Alchemy",
-  "desc":["청주 시내의 티 카페. 대우령 우롱차와 대만 홍차 같은 차를 내고 낮에만 열어요.","A tea cafe in central Cheongju. Teas such as Dayuling oolong and Taiwanese black tea, open daytime only."],
-  "menu":[["대우령 (우롱차) (가격 확인 필요)","Dayuling oolong (price to be confirmed)"],["대만홍차 (가격 확인 필요)","Taiwanese black tea (price to be confirmed)"]],
-  "hoursNote":["오후 4시에 닫아요.","Closes at 4 pm."],
-  "raw":{"rid":"jRrDlMY5eNMN","name":"티카페알케미","addr":"충청북도 청주시 상당구 중앙로 47","tel":"043-225-8582","lat":36.6412895,"lng":127.4884426,"week":"일:X 월:08:00-16:00 화:08:00-16:00 수:08:00-16:00 목:08:00-16:00 금:08:00-16:00 토:11:00-16:00","tags":"이색적인, 테이크아웃","mood":"푸짐한 1조용한 1"} },
-{ "id":"cisne", "area":"cheongju", "tea":["black"], "mood":["neat"], "scene":"table", "nameEn":"Cisne Tea Room",
-  "desc":["청주의 홍차 전문 티룸. 세계 여러 나라의 홍차와 밀크티를 내요. 노키즈존이에요.","A black tea room in Cheongju. Black teas from around the world and milk tea. No children."],
-  "menu":[["세계 홍차 (가격 확인 필요)","World black teas (price to be confirmed)"],["밀크티 (가격 확인 필요)","Milk tea (price to be confirmed)"]],
-  "raw":{"rid":"RCnubdgHkGic","name":"씨스네티룸","addr":"충청북도 청주시 흥덕구 흥덕로137번길 4","tel":"043-294-8774","lat":36.6467876,"lng":127.4747474,"week":"일:X 월:X 화:X 수:13:00-19:00(L18:00) 목:13:00-19:00 금:13:00-19:00(L18:00) 토:13:00-19:00(L18:00)","tags":"차분한, 분위기좋은, 노키즈존","mood":"예쁜 1"} },
-{ "id":"damo", "area":"cheongju", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Damo Traditional Teahouse",
-  "desc":["오창의 아늑한 전통찻집. 쌍화차와 대추차를 내고, 예약하면 연잎밥과 차를 함께 먹을 수 있어요.","A cozy traditional teahouse in Ochang. Ssanghwa and jujube tea, plus lotus leaf rice with tea by reservation."],
-  "menu":[["쌍화차 8,000원","Ssanghwa tea ₩8,000"],["대추차 8,000원","Jujube tea ₩8,000"],["연잎밥과 차 (2인 이상, 예약) 18,000원","Lotus leaf rice with tea (2+, reservation) ₩18,000"]],
-  "raw":{"rid":"cgst6SxLxswI","name":"다모 전통찻집","addr":"충청북도 청주시 청원구 오창읍 과학산업2로 379","tel":"043-218-7167","lat":36.7160056,"lng":127.4229543,"week":"일:10:00-22:00 월:10:00-22:00 화:10:00-22:00 수:10:00-22:00 목:10:00-22:00 금:10:00-22:00 토:10:00-22:00","tags":"아늑한, 차분한, 좌식테이블, 테이크아웃","mood":""} },
-{ "id":"urieuittang", "area":"cheongju", "tea":["hanbang"], "mood":["neat"], "scene":"table", "nameEn":"Areumdaun Uriui Ttang",
-  "desc":["증평의 전통찻집. 오래 직접 끓인 쌍화차와 수제 대추탕, 계란 쌍화를 좌식 자리에서 마셔요.","A traditional teahouse in Jeungpyeong. Long-simmered ssanghwa tea, homemade jujube tang and ssanghwa with egg on floor seats."],
-  "menu":[["전통쌍화 7,000원","Traditional ssanghwa ₩7,000"],["대추탕 8,000원","Jujube tang ₩8,000"],["계란쌍화 8,000원","Ssanghwa with egg ₩8,000"]],
-  "raw":{"rid":"gfSFCy4SQui6","name":"아름다운 우리의땅","addr":"충북 증평군 증평읍 장동길 11","tel":"0507-1377-8170","lat":36.78481,"lng":127.5870855,"week":"일:11:00-21:00 월:11:00-21:00 화:X 수:11:00-21:00 목:11:00-21:00 금:11:00-21:00 토:11:00-21:00","tags":"예쁜, 여유로운, 좌식테이블, 테이크아웃","mood":"서민적인 1조용한 1"} },
-{ "id":"seotdal", "area":"chungju", "tea":["green","black"], "mood":["garden"], "scene":"garden", "nameEn":"Seotdal Geumeum",
-  "desc":["충주 엄정면 도자기길의 티하우스. 국원도요 다기로 잎차와 계절 다식을 차려 내요.","A tea house on Dojagi-gil, Eomjeong-myeon, Chungju. Leaf tea served in Gugwon pottery teaware with seasonal sweets."],
-  "menu":[["다기차림 (잎차와 다식) (가격 확인 필요)","Teaware set with leaf tea and sweets (price to be confirmed)"],["오늘의 밀크티 7,000원","Milk tea of the day ₩7,000"],["말차딸기라떼 8,000원","Matcha strawberry latte ₩8,000"]],
-  "raw":{"rid":"Pgr87u0Xu6SG","name":"섣달그믐","addr":"충청북도 충주시 엄정면 도자기길 21","tel":"0505-674-3898","lat":37.0936908,"lng":127.9430123,"week":"일:11:30-19:30(L18:30) 월:X 화:X 수:11:30-19:30(L18:30) 목:11:30-19:30 금:11:30-19:30(L18:30) 토:11:30-19:30(L18:30)","tags":"차분한, 여유로운, 정원","mood":""} },
-{ "id":"yangwon", "area":"chungju", "tea":["hanbang"], "mood":["garden"], "scene":"garden", "nameEn":"Yangwon Maeul",
-  "desc":["충주 살미면의 정원 찻집. 쌍화차와 사과차, 여름에는 직접 삶은 팥으로 만든 빙수를 내요.","A garden teahouse in Salmi-myeon, Chungju. Ssanghwa tea, apple tea, and summer shaved ice with home-cooked red beans."],
-  "menu":[["쌍화차 9,000원","Ssanghwa tea ₩9,000"],["사과차 7,500원","Apple tea ₩7,500"],["양원팥빙수 (여름) 12,000원","Yangwon red bean shaved ice (summer) ₩12,000"]],
-  "raw":{"rid":"5ILMRgLIneAY","name":"양원마을","addr":"충청북도 충주시 살미면 중원대로 2530-44","tel":"0507-1318-9194","lat":36.9111193,"lng":127.9550504,"week":"일:11:00-18:00(L17:00) 월:11:00-18:00(L17:00) 화:11:00-18:00(L17:00) 수:11:00-18:00(L17:00) 목:11:00-18:00 금:11:00-18:00(L17:00) 토:11:00-18:00(L17:00)","tags":"예쁜, 여유로운, 테라스, 정원","mood":"숨은맛집 1캐주얼한 1조용한 1"} },
-{ "id":"herbhill", "area":"chungju", "tea":["herb"], "mood":["garden"], "scene":"garden", "nameEn":"Herb Hill",
-  "desc":["괴산 감물면의 허브 정원 카페. 따뜻하거나 차가운 허브차를 내요.","An herb garden cafe in Gammul-myeon, Goesan. Herbal tea, hot or iced."],
-  "menu":[["허브차 (HOT) 4,000원","Herbal tea (hot) ₩4,000"],["허브차 (ICE) 5,000원","Herbal tea (iced) ₩5,000"]],
-  "raw":{"rid":"T1K8tNBQPMdp","name":"허브힐","addr":"충청북도 괴산군 감물면 충민로 662","tel":"043-833-0354","lat":36.8366589,"lng":127.8658608,"week":"일:11:00-18:00 월:X 화:11:00-18:00 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-18:00","tags":"예쁜, 서민적인, 정원, 무료주차","mood":"예쁜 3숨은맛집 3서민적인 3"} },
-{ "id":"cafe1929", "area":"jecheon", "tea":["hanbang","green"], "mood":["hanok","garden"], "scene":"hanok", "nameEn":"Cafe 1929",
-  "desc":["제천의 고즈넉한 카페. 제천 약초로 만든 쌍화 한상과 녹차꽃 차를 좌식 자리에서도 즐겨요.","A calm cafe in Jecheon. A ssanghwa set made with Jecheon medicinal herbs and green tea flower tea, with floor seats too."],
-  "menu":[["제천약초쌍화한상 14,000원","Jecheon herbal ssanghwa set ₩14,000"],["녹차꽃 9,500원","Green tea flower tea ₩9,500"]],
-  "raw":{"rid":"yh99GZlnJsgg","name":"카페 1929","addr":"충청북도 제천시 단양로10길 104","tel":"0507-1403-1929","lat":37.1173006,"lng":128.2359782,"week":"일:11:00-19:00(L18:00) 월:11:00-19:00(L18:00) 화:11:00-19:00(L18:00) 수:X 목:11:00-19:00 금:11:00-19:00(L18:00) 토:11:00-19:00(L18:00)","tags":"예쁜, 고즈넉한분위기, 좌식테이블, 정원, 무료주차","mood":"예쁜 7조용한 4서민적인 4경관/야경이좋은 4"} },
-{ "id":"yullyeorim", "area":"jecheon", "tea":["hanbang","herb"], "mood":["view"], "scene":"table", "nameEn":"Yaksun Cafe Yullyeorim",
-  "desc":["단양 양방산 길의 약선 카페. 돌솥에 담은 전통차와 황제차, 구절초차, 오가피차를 내요.","A medicinal-food cafe on the Yangbangsan road, Danyang. Traditional tea in a stone pot, Emperor tea, Siberian chrysanthemum and acanthopanax tea."],
-  "menu":[["약선 돌솥전통차 10,000원","Stone pot traditional tea ₩10,000"],["약선 한국차 (황제차, 구절초차, 오가피차 등) 7,000원","Korean herbal teas (Emperor, chrysanthemum, acanthopanax and more) ₩7,000"],["쑥마늘율려떡와플 12,000원","Mugwort garlic rice cake waffle ₩12,000"]],
-  "raw":{"rid":"dqvbxAkAJClm","name":"약선카페 율려림","addr":"충북 단양군 단양읍 양방산길 96","tel":"043-423-0356","lat":36.9772092,"lng":128.3778892,"week":"일:10:00-18:00 월:X 화:X 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00","tags":"","mood":""} },
-{ "id":"sojeong", "area":"south", "tea":["black"], "mood":["view","garden"], "scene":"garden", "nameEn":"Sojeong Black Tea Shop",
-  "desc":["옥천 군북면의 홍차 가게. 대청호가 보이는 자리에서 덜어 파는 홍차를 우려 마셔요.","A black tea shop in Gunbuk-myeon, Okcheon. Brew portioned black tea yourself with a view of Daecheong Lake."],
-  "menu":[["소분 홍차 6,000원","Portioned black tea ₩6,000"]],
-  "raw":{"rid":"pup0ijEj8l74","name":"홍차가게 소정","addr":"충청북도 옥천군 군북면 성왕로 1837","tel":"043-731-7336","lat":36.358655,"lng":127.599302,"week":"일:13:00-18:00 월:X 화:X 수:13:00-18:00 목:13:00-18:00 금:13:00-18:00 토:13:00-18:00","tags":"예쁜, 고급스러운, 테라스, 정원, 무료주차","mood":"예쁜 3조용한 2고급스러운 2"} },
-{ "id":"geunyang", "area":"south", "tea":["hanbang","herb"], "mood":["hanok"], "scene":"hanok", "nameEn":"Geunyang Chatjip",
-  "desc":["옥천 향수길의 고즈넉한 한옥 찻집. 대추차와 쌍화차, 청귤차를 좌식 자리에서 마셔요.","A calm hanok teahouse on Hyangsu-gil, Okcheon. Jujube, ssanghwa and green tangerine tea on floor seats."],
-  "menu":[["대추차 7,000원","Jujube tea ₩7,000"],["쌍화차 8,000원","Ssanghwa tea ₩8,000"],["청귤차 6,000원","Green tangerine tea ₩6,000"]],
-  "raw":{"rid":"8XE1Lq1vdWqq","name":"그냥찻집","addr":"충청북도 옥천군 옥천읍 향수길 45","tel":"0507-1320-6350","lat":36.3151235,"lng":127.5802181,"week":"일:11:00-21:00 월:X 화:11:00-21:00 수:11:00-21:00 목:11:00-21:00 금:11:00-21:00 토:11:00-21:00","tags":"예쁜, 고즈넉한분위기, 좌식테이블, 정원","mood":"숨은맛집 1서민적인 1조용한 1"} },
-{ "id":"sadamgil", "area":"south", "tea":["hanbang"], "mood":["view"], "scene":"table", "nameEn":"Cafe Sadamgil 15",
-  "desc":["보은 회남면 대청호 근처의 카페. 대추차와 쌍화차, 배도라지차를 경치와 함께 마셔요.","A cafe near Daecheong Lake in Hoenam-myeon, Boeun. Jujube, ssanghwa and pear balloon flower tea with a view."],
-  "menu":[["대추차 6,800원","Jujube tea ₩6,800"],["쌍화차 6,800원","Ssanghwa tea ₩6,800"],["배도라지차 6,000원","Pear balloon flower tea ₩6,000"]],
-  "raw":{"rid":"aN8f4mNzs3ze","name":"카페 사담길15","addr":"충청북도 보은군 회남면 사담길 15","tel":"010-9428-8284","lat":36.4446903,"lng":127.5803924,"week":"일:10:30-19:00(L18:30) 월:10:30-19:00(L18:30) 화:X 수:10:30-19:00(L18:30) 목:10:30-19:00 금:10:30-19:00(L18:30) 토:10:30-19:00(L18:30)","tags":"예쁜, 뷰맛집, 테라스, 야외테라스","mood":"예쁜 2경관/야경이좋은 1"} }
-]}
+{
+"id": "goeundang",
+"area": "cheongju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"hanok",
+"garden"
+],
+"scene": "hanok",
+"nameEn": "Goeundang",
+"desc": [
+"청주 문의면 가는 길의 조용한 한옥 찻집. 수제 대추차와 쌍화탕, 쑥라떼를 좌식 자리에서 마셔요.",
+"A quiet hanok teahouse on the way to Munui-myeon, Cheongju. Homemade jujube tea, ssanghwa tang and mugwort latte on floor seats."
+],
+"menu": [
+[
+"대추차 7,500원",
+"Jujube tea ₩7,500"
+],
+[
+"쌍화탕 7,500원",
+"Ssanghwa tang ₩7,500"
+],
+[
+"쑥라떼 6,900원",
+"Mugwort latte ₩6,900"
+]
+],
+"raw": {
+"rid": "W3P0KLqRF01L",
+"name": "고은당",
+"addr": "충청북도 청주시 상당구 문의면 남계2길 35-11",
+"tel": "043-293-8436",
+"lat": 36.5386291,
+"lng": 127.5033424,
+"week": "일:11:00-18:00 월:11:00-18:00 화:X 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-18:00",
+"tags": "조용한, 예쁜, 정원, 좌식, 무료주차",
+"mood": "조용한 5지역주민이찾는 3예쁜 2"
+}
+},
+{
+"id": "neonadeuri",
+"area": "cheongju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Neonadeuri",
+"desc": [
+"청주 가덕면의 넓은 찻집. 3일 동안 끓인 쌍화차와 대추만 걸러 낸 진한 대추차를 내요.",
+"A roomy teahouse in Gadeok-myeon, Cheongju. Ssanghwa tea simmered for three days and thick strained jujube tea."
+],
+"menu": [
+[
+"쌍화차 10,000원",
+"Ssanghwa tea ₩10,000"
+],
+[
+"대추차 10,000원",
+"Jujube tea ₩10,000"
+],
+[
+"흑임자라떼 8,000원",
+"Black sesame latte ₩8,000"
+]
+],
+"raw": {
+"rid": "Ekr8FjF9vuLy",
+"name": "너나드리",
+"addr": "충청북도 청주시 상당구 가덕면 단재로 1396",
+"tel": "010-8250-5579",
+"lat": 36.5760084,
+"lng": 127.5738657,
+"week": "일:10:00-20:00(L19:00) 월:X 화:10:00-20:00(L19:00) 수:10:00-20:00(L19:00) 목:10:00-20:00 금:10:00-20:00(L19:00) 토:10:00-20:00(L19:00)",
+"tags": "넓은, 깔끔한, 아기의자, 무료주차",
+"mood": "캐주얼한 1조용한 1"
+}
+},
+{
+"id": "teaapotheca",
+"area": "cheongju",
+"tea": [
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Tea Apotheca",
+"desc": [
+"청주 옥산면의 블렌딩 티 카페. 루이보스, 석류, 구운 유자 같은 블렌드 아이스티와 생강라떼를 내요.",
+"A blended tea cafe in Oksan-myeon, Cheongju. Iced blends like rooibos, pomegranate and roasted citron, plus ginger latte."
+],
+"menu": [
+[
+"루이보스 블렌드 아이스티 5,000원",
+"Rooibos blend iced tea ₩5,000"
+],
+[
+"구운유자 아이스티 5,000원",
+"Roasted citron iced tea ₩5,000"
+],
+[
+"생강라떼 5,800원",
+"Ginger latte ₩5,800"
+]
+],
+"hoursNote": [
+"오후 5시에 닫아요.",
+"Closes at 5 pm."
+],
+"raw": {
+"rid": "PTeubS49bgi8",
+"name": "티아포테카",
+"addr": "충청북도 청주시 흥덕구 옥산면 청주역로 661-4",
+"tel": "0507-1345-1541",
+"lat": 36.6655575,
+"lng": 127.373094,
+"week": "일:X 월:10:00-17:00(L16:30) 화:10:00-17:00(L16:30) 수:10:00-17:00(L16:30) 목:10:00-17:00 금:10:00-17:00(L16:30) 토:10:00-17:00(L16:30)",
+"tags": "고급스러운, 여유로운, 테이크아웃, 정원",
+"mood": "고급스러운 2예쁜 2"
+}
+},
+{
+"id": "chojeong",
+"area": "cheongju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"hanok",
+"garden"
+],
+"scene": "hanok",
+"nameEn": "Chojeong Haenggung Teahouse",
+"desc": [
+"초정행궁 안의 전통찻집. 노른자를 띄운 쌍화차와 보은 대추로 달인 걸쭉한 대추차를 내요.",
+"A traditional teahouse inside Chojeong Haenggung. Ssanghwa tea with egg yolk and thick jujube tea from Boeun jujubes."
+],
+"menu": [
+[
+"노른자동동 전통식 쌍화차 9,500원",
+"Traditional ssanghwa tea with egg yolk ₩9,500"
+],
+[
+"걸죽한 수제대추차 9,500원",
+"Thick homemade jujube tea ₩9,500"
+]
+],
+"raw": {
+"rid": "pkTkOSLLXV06",
+"name": "초정행궁 전통찻집",
+"addr": "충청북도 청주시 청원구 내수읍 초정약수로 851",
+"tel": "010-3916-2124",
+"lat": 36.7212363,
+"lng": 127.6012913,
+"week": "일:10:00-18:00 월:10:00-18:00 화:X 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00",
+"tags": "예쁜, 여유로운, 테이크아웃, 정원",
+"mood": "서민적인 1조용한 1예쁜 1"
+}
+},
+{
+"id": "alchemy",
+"area": "cheongju",
+"tea": [
+"dark",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Tea Cafe Alchemy",
+"desc": [
+"청주 시내의 티 카페. 대우령 우롱차와 대만 홍차 같은 차를 내고 낮에만 열어요.",
+"A tea cafe in central Cheongju. Teas such as Dayuling oolong and Taiwanese black tea, open daytime only."
+],
+"menu": [
+[
+"대우령 (우롱차) (가격 확인 필요)",
+"Dayuling oolong (price to be confirmed)"
+],
+[
+"대만홍차 (가격 확인 필요)",
+"Taiwanese black tea (price to be confirmed)"
+]
+],
+"hoursNote": [
+"오후 4시에 닫아요.",
+"Closes at 4 pm."
+],
+"raw": {
+"rid": "jRrDlMY5eNMN",
+"name": "티카페알케미",
+"addr": "충청북도 청주시 상당구 중앙로 47",
+"tel": "043-225-8582",
+"lat": 36.6412895,
+"lng": 127.4884426,
+"week": "일:X 월:08:00-16:00 화:08:00-16:00 수:08:00-16:00 목:08:00-16:00 금:08:00-16:00 토:11:00-16:00",
+"tags": "이색적인, 테이크아웃",
+"mood": "푸짐한 1조용한 1"
+}
+},
+{
+"id": "cisne",
+"area": "cheongju",
+"tea": [
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Cisne Tea Room",
+"desc": [
+"청주의 홍차 전문 티룸. 세계 여러 나라의 홍차와 밀크티를 내요. 노키즈존이에요.",
+"A black tea room in Cheongju. Black teas from around the world and milk tea. No children."
+],
+"menu": [
+[
+"세계 홍차 (가격 확인 필요)",
+"World black teas (price to be confirmed)"
+],
+[
+"밀크티 (가격 확인 필요)",
+"Milk tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "RCnubdgHkGic",
+"name": "씨스네티룸",
+"addr": "충청북도 청주시 흥덕구 흥덕로137번길 4",
+"tel": "043-294-8774",
+"lat": 36.6467876,
+"lng": 127.4747474,
+"week": "일:X 월:X 화:X 수:13:00-19:00(L18:00) 목:13:00-19:00 금:13:00-19:00(L18:00) 토:13:00-19:00(L18:00)",
+"tags": "차분한, 분위기좋은, 노키즈존",
+"mood": "예쁜 1"
+}
+},
+{
+"id": "damo",
+"area": "cheongju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Damo Traditional Teahouse",
+"desc": [
+"오창의 아늑한 전통찻집. 쌍화차와 대추차를 내고, 예약하면 연잎밥과 차를 함께 먹을 수 있어요.",
+"A cozy traditional teahouse in Ochang. Ssanghwa and jujube tea, plus lotus leaf rice with tea by reservation."
+],
+"menu": [
+[
+"쌍화차 8,000원",
+"Ssanghwa tea ₩8,000"
+],
+[
+"대추차 8,000원",
+"Jujube tea ₩8,000"
+],
+[
+"연잎밥과 차 (2인 이상, 예약) 18,000원",
+"Lotus leaf rice with tea (2+, reservation) ₩18,000"
+]
+],
+"raw": {
+"rid": "cgst6SxLxswI",
+"name": "다모 전통찻집",
+"addr": "충청북도 청주시 청원구 오창읍 과학산업2로 379",
+"tel": "043-218-7167",
+"lat": 36.7160056,
+"lng": 127.4229543,
+"week": "일:10:00-22:00 월:10:00-22:00 화:10:00-22:00 수:10:00-22:00 목:10:00-22:00 금:10:00-22:00 토:10:00-22:00",
+"tags": "아늑한, 차분한, 좌식테이블, 테이크아웃",
+"mood": ""
+}
+},
+{
+"id": "urieuittang",
+"area": "cheongju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Areumdaun Uriui Ttang",
+"desc": [
+"증평의 전통찻집. 오래 직접 끓인 쌍화차와 수제 대추탕, 계란 쌍화를 좌식 자리에서 마셔요.",
+"A traditional teahouse in Jeungpyeong. Long-simmered ssanghwa tea, homemade jujube tang and ssanghwa with egg on floor seats."
+],
+"menu": [
+[
+"전통쌍화 7,000원",
+"Traditional ssanghwa ₩7,000"
+],
+[
+"대추탕 8,000원",
+"Jujube tang ₩8,000"
+],
+[
+"계란쌍화 8,000원",
+"Ssanghwa with egg ₩8,000"
+]
+],
+"raw": {
+"rid": "gfSFCy4SQui6",
+"name": "아름다운 우리의땅",
+"addr": "충북 증평군 증평읍 장동길 11",
+"tel": "0507-1377-8170",
+"lat": 36.78481,
+"lng": 127.5870855,
+"week": "일:11:00-21:00 월:11:00-21:00 화:X 수:11:00-21:00 목:11:00-21:00 금:11:00-21:00 토:11:00-21:00",
+"tags": "예쁜, 여유로운, 좌식테이블, 테이크아웃",
+"mood": "서민적인 1조용한 1"
+}
+},
+{
+"id": "seotdal",
+"area": "chungju",
+"tea": [
+"green",
+"black"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Seotdal Geumeum",
+"desc": [
+"충주 엄정면 도자기길의 티하우스. 국원도요 다기로 잎차와 계절 다식을 차려 내요.",
+"A tea house on Dojagi-gil, Eomjeong-myeon, Chungju. Leaf tea served in Gugwon pottery teaware with seasonal sweets."
+],
+"menu": [
+[
+"다기차림 (잎차와 다식) (가격 확인 필요)",
+"Teaware set with leaf tea and sweets (price to be confirmed)"
+],
+[
+"오늘의 밀크티 7,000원",
+"Milk tea of the day ₩7,000"
+],
+[
+"말차딸기라떼 8,000원",
+"Matcha strawberry latte ₩8,000"
+]
+],
+"raw": {
+"rid": "Pgr87u0Xu6SG",
+"name": "섣달그믐",
+"addr": "충청북도 충주시 엄정면 도자기길 21",
+"tel": "0505-674-3898",
+"lat": 37.0936908,
+"lng": 127.9430123,
+"week": "일:11:30-19:30(L18:30) 월:X 화:X 수:11:30-19:30(L18:30) 목:11:30-19:30 금:11:30-19:30(L18:30) 토:11:30-19:30(L18:30)",
+"tags": "차분한, 여유로운, 정원",
+"mood": ""
+}
+},
+{
+"id": "yangwon",
+"area": "chungju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Yangwon Maeul",
+"desc": [
+"충주 살미면의 정원 찻집. 쌍화차와 사과차, 여름에는 직접 삶은 팥으로 만든 빙수를 내요.",
+"A garden teahouse in Salmi-myeon, Chungju. Ssanghwa tea, apple tea, and summer shaved ice with home-cooked red beans."
+],
+"menu": [
+[
+"쌍화차 9,000원",
+"Ssanghwa tea ₩9,000"
+],
+[
+"사과차 7,500원",
+"Apple tea ₩7,500"
+],
+[
+"양원팥빙수 (여름) 12,000원",
+"Yangwon red bean shaved ice (summer) ₩12,000"
+]
+],
+"raw": {
+"rid": "5ILMRgLIneAY",
+"name": "양원마을",
+"addr": "충청북도 충주시 살미면 중원대로 2530-44",
+"tel": "0507-1318-9194",
+"lat": 36.9111193,
+"lng": 127.9550504,
+"week": "일:11:00-18:00(L17:00) 월:11:00-18:00(L17:00) 화:11:00-18:00(L17:00) 수:11:00-18:00(L17:00) 목:11:00-18:00 금:11:00-18:00(L17:00) 토:11:00-18:00(L17:00)",
+"tags": "예쁜, 여유로운, 테라스, 정원",
+"mood": "숨은맛집 1캐주얼한 1조용한 1"
+}
+},
+{
+"id": "herbhill",
+"area": "chungju",
+"tea": [
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Herb Hill",
+"desc": [
+"괴산 감물면의 허브 정원 카페. 따뜻하거나 차가운 허브차를 내요.",
+"An herb garden cafe in Gammul-myeon, Goesan. Herbal tea, hot or iced."
+],
+"menu": [
+[
+"허브차 (HOT) 4,000원",
+"Herbal tea (hot) ₩4,000"
+],
+[
+"허브차 (ICE) 5,000원",
+"Herbal tea (iced) ₩5,000"
+]
+],
+"raw": {
+"rid": "T1K8tNBQPMdp",
+"name": "허브힐",
+"addr": "충청북도 괴산군 감물면 충민로 662",
+"tel": "043-833-0354",
+"lat": 36.8366589,
+"lng": 127.8658608,
+"week": "일:11:00-18:00 월:X 화:11:00-18:00 수:11:00-18:00 목:11:00-18:00 금:11:00-18:00 토:11:00-18:00",
+"tags": "예쁜, 서민적인, 정원, 무료주차",
+"mood": "예쁜 3숨은맛집 3서민적인 3"
+}
+},
+{
+"id": "cafe1929",
+"area": "jecheon",
+"tea": [
+"hanbang",
+"green"
+],
+"mood": [
+"hanok",
+"garden"
+],
+"scene": "hanok",
+"nameEn": "Cafe 1929",
+"desc": [
+"제천의 고즈넉한 카페. 제천 약초로 만든 쌍화 한상과 녹차꽃 차를 좌식 자리에서도 즐겨요.",
+"A calm cafe in Jecheon. A ssanghwa set made with Jecheon medicinal herbs and green tea flower tea, with floor seats too."
+],
+"menu": [
+[
+"제천약초쌍화한상 14,000원",
+"Jecheon herbal ssanghwa set ₩14,000"
+],
+[
+"녹차꽃 9,500원",
+"Green tea flower tea ₩9,500"
+]
+],
+"raw": {
+"rid": "yh99GZlnJsgg",
+"name": "카페 1929",
+"addr": "충청북도 제천시 단양로10길 104",
+"tel": "0507-1403-1929",
+"lat": 37.1173006,
+"lng": 128.2359782,
+"week": "일:11:00-19:00(L18:00) 월:11:00-19:00(L18:00) 화:11:00-19:00(L18:00) 수:X 목:11:00-19:00 금:11:00-19:00(L18:00) 토:11:00-19:00(L18:00)",
+"tags": "예쁜, 고즈넉한분위기, 좌식테이블, 정원, 무료주차",
+"mood": "예쁜 7조용한 4서민적인 4경관/야경이좋은 4"
+}
+},
+{
+"id": "yullyeorim",
+"area": "jecheon",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Yaksun Cafe Yullyeorim",
+"desc": [
+"단양 양방산 길의 약선 카페. 돌솥에 담은 전통차와 황제차, 구절초차, 오가피차를 내요.",
+"A medicinal-food cafe on the Yangbangsan road, Danyang. Traditional tea in a stone pot, Emperor tea, Siberian chrysanthemum and acanthopanax tea."
+],
+"menu": [
+[
+"약선 돌솥전통차 10,000원",
+"Stone pot traditional tea ₩10,000"
+],
+[
+"약선 한국차 (황제차, 구절초차, 오가피차 등) 7,000원",
+"Korean herbal teas (Emperor, chrysanthemum, acanthopanax and more) ₩7,000"
+],
+[
+"쑥마늘율려떡와플 12,000원",
+"Mugwort garlic rice cake waffle ₩12,000"
+]
+],
+"raw": {
+"rid": "dqvbxAkAJClm",
+"name": "약선카페 율려림",
+"addr": "충북 단양군 단양읍 양방산길 96",
+"tel": "043-423-0356",
+"lat": 36.9772092,
+"lng": 128.3778892,
+"week": "일:10:00-18:00 월:X 화:X 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "sojeong",
+"area": "south",
+"tea": [
+"black"
+],
+"mood": [
+"view",
+"garden"
+],
+"scene": "garden",
+"nameEn": "Sojeong Black Tea Shop",
+"desc": [
+"옥천 군북면의 홍차 가게. 대청호가 보이는 자리에서 덜어 파는 홍차를 우려 마셔요.",
+"A black tea shop in Gunbuk-myeon, Okcheon. Brew portioned black tea yourself with a view of Daecheong Lake."
+],
+"menu": [
+[
+"소분 홍차 6,000원",
+"Portioned black tea ₩6,000"
+]
+],
+"raw": {
+"rid": "pup0ijEj8l74",
+"name": "홍차가게 소정",
+"addr": "충청북도 옥천군 군북면 성왕로 1837",
+"tel": "043-731-7336",
+"lat": 36.358655,
+"lng": 127.599302,
+"week": "일:13:00-18:00 월:X 화:X 수:13:00-18:00 목:13:00-18:00 금:13:00-18:00 토:13:00-18:00",
+"tags": "예쁜, 고급스러운, 테라스, 정원, 무료주차",
+"mood": "예쁜 3조용한 2고급스러운 2"
+}
+},
+{
+"id": "geunyang",
+"area": "south",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"hanok"
+],
+"scene": "hanok",
+"nameEn": "Geunyang Chatjip",
+"desc": [
+"옥천 향수길의 고즈넉한 한옥 찻집. 대추차와 쌍화차, 청귤차를 좌식 자리에서 마셔요.",
+"A calm hanok teahouse on Hyangsu-gil, Okcheon. Jujube, ssanghwa and green tangerine tea on floor seats."
+],
+"menu": [
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"쌍화차 8,000원",
+"Ssanghwa tea ₩8,000"
+],
+[
+"청귤차 6,000원",
+"Green tangerine tea ₩6,000"
+]
+],
+"raw": {
+"rid": "8XE1Lq1vdWqq",
+"name": "그냥찻집",
+"addr": "충청북도 옥천군 옥천읍 향수길 45",
+"tel": "0507-1320-6350",
+"lat": 36.3151235,
+"lng": 127.5802181,
+"week": "일:11:00-21:00 월:X 화:11:00-21:00 수:11:00-21:00 목:11:00-21:00 금:11:00-21:00 토:11:00-21:00",
+"tags": "예쁜, 고즈넉한분위기, 좌식테이블, 정원",
+"mood": "숨은맛집 1서민적인 1조용한 1"
+}
+},
+{
+"id": "sadamgil",
+"area": "south",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Cafe Sadamgil 15",
+"desc": [
+"보은 회남면 대청호 근처의 카페. 대추차와 쌍화차, 배도라지차를 경치와 함께 마셔요.",
+"A cafe near Daecheong Lake in Hoenam-myeon, Boeun. Jujube, ssanghwa and pear balloon flower tea with a view."
+],
+"menu": [
+[
+"대추차 6,800원",
+"Jujube tea ₩6,800"
+],
+[
+"쌍화차 6,800원",
+"Ssanghwa tea ₩6,800"
+],
+[
+"배도라지차 6,000원",
+"Pear balloon flower tea ₩6,000"
+]
+],
+"raw": {
+"rid": "aN8f4mNzs3ze",
+"name": "카페 사담길15",
+"addr": "충청북도 보은군 회남면 사담길 15",
+"tel": "010-9428-8284",
+"lat": 36.4446903,
+"lng": 127.5803924,
+"week": "일:10:30-19:00(L18:30) 월:10:30-19:00(L18:30) 화:X 수:10:30-19:00(L18:30) 목:10:30-19:00 금:10:30-19:00(L18:30) 토:10:30-19:00(L18:30)",
+"tags": "예쁜, 뷰맛집, 테라스, 야외테라스",
+"mood": "예쁜 2경관/야경이좋은 1"
+}
+},
+{
+"id": "cheongjubueok",
+"area": "cheongju",
+"tea": [
+"green",
+"black",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "1913 Cheongju Bueok",
+"desc": [
+"청주 상당구의 한식 디저트 찻집. 하동 녹차와 잭살차, 중국·대만·일본 차에 궁중 두텁떡과 팥죽을 곁들여요.",
+"A Korean dessert teahouse in Sangdang-gu, Cheongju. Hadong green tea, jaeksal tea and Chinese, Taiwanese and Japanese teas, with royal rice cake and red bean porridge."
+],
+"menu": [
+[
+"하동 잭살차 8,000원",
+"Hadong jaeksal tea ₩8,000"
+],
+[
+"하동녹차 8,000원",
+"Hadong green tea ₩8,000"
+],
+[
+"이웃나라 차 (중국, 대만, 일본) 9,000원",
+"Teas of neighboring countries (China, Taiwan, Japan) ₩9,000"
+]
+],
+"raw": {
+"rid": "ZQRd8FpmfeIk",
+"name": "1913청주부엌",
+"addr": "충청북도 청주시 상당구 우암산로29번길 32",
+"tel": "0507-1449-4656",
+"lat": 36.6409603,
+"lng": 127.4933769,
+"week": "일:12:00-18:00 월:X 화:X 수:12:00-19:00 목:12:00-19:00 금:12:00-19:00 토:12:00-18:00",
+"tags": "차분한, 조용한, 아기의자",
+"mood": ""
+}
+},
+{
+"id": "oraedeneumak",
+"area": "cheongju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Oraedoen Eumak",
+"desc": [
+"청주 흥덕구의 음악이 있는 찻집. 진하게 달인 대추차와 쌍화탕을 늦게까지 내요.",
+"A teahouse with music in Heungdeok-gu, Cheongju. Thick jujube tea and ssanghwa tang, open late."
+],
+"menu": [
+[
+"대추차 (가격 확인 필요)",
+"Jujube tea (price to be confirmed)"
+],
+[
+"쌍화탕 (가격 확인 필요)",
+"Ssanghwa tang (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "6HEEABO4YCbM",
+"name": "오래된음악",
+"addr": "충청북도 청주시 흥덕구 무심서로 681",
+"tel": "0507-1452-0070",
+"lat": 36.6509413,
+"lng": 127.4770261,
+"week": "일:09:30-23:00 월:09:30-23:00 화:09:30-23:00 수:09:30-23:00 목:09:30-23:00 금:09:30-23:00 토:09:30-23:00",
+"tags": "감성적인, 분위기좋은, 테이크아웃, 라이브공연",
+"mood": "지역주민이찾는 1"
+}
+},
+{
+"id": "chahyangcj",
+"area": "chungju",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Chahyang",
+"desc": [
+"충주의 한방 찻집. 쌍화탕 같은 전통차를 내요.",
+"An herbal teahouse in Chungju. Traditional teas such as ssanghwa tang."
+],
+"menu": [
+[
+"쌍화탕 (가격 확인 필요)",
+"Ssanghwa tang (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "5gmpCrAvcqoa",
+"name": "차향",
+"addr": "충청북도 충주시 충원대로 17",
+"tel": "043-856-8835",
+"lat": 36.9425223,
+"lng": 127.9164063,
+"week": "일:10:00-19:00 월:10:00-19:00 화:10:00-19:00 수:10:00-19:00 목:10:00-19:00 금:10:00-19:00 토:10:00-19:00",
+"tags": "분위기좋은, 예쁜, 테라스",
+"mood": ""
+}
+},
+{
+"id": "bonchodadam",
+"area": "jecheon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Boncho Dadam",
+"desc": [
+"제천 송학면의 족욕 한방 찻집. 직접 달인 쌍화탕과 대추차를 내요.",
+"A foot-bath herbal teahouse in Songhak-myeon, Jecheon. House-brewed ssanghwa tang and jujube tea."
+],
+"menu": [
+[
+"쌍화탕 (가격 확인 필요)",
+"Ssanghwa tang (price to be confirmed)"
+],
+[
+"대추차 (가격 확인 필요)",
+"Jujube tea (price to be confirmed)"
+]
+],
+"cls": [
+"족욕을 하며 차를 마시는 곳으로 소개돼 있어요.",
+"Listed as a place to enjoy a foot bath with your tea."
+],
+"raw": {
+"rid": "O4zPmxvwG19H",
+"name": "본초다담",
+"addr": "충청북도 제천시 송학면 의림대로46길 98",
+"tel": "010-4031-2337",
+"lat": 37.1808741,
+"lng": 128.2191282,
+"week": "일:10:00-18:00 월:X 화:10:00-18:00 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00",
+"tags": "",
+"mood": "조용한 1"
+}
+},
+{
+"id": "dawonae",
+"area": "jecheon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dawonae Teahouse",
+"desc": [
+"의림지 가는 길의 넓은 전통찻집. 좌식 자리에서 쌍화차 같은 전통차를 마셔요.",
+"A roomy traditional teahouse on the way to Uirimji. Traditional teas like ssanghwa on floor seats."
+],
+"menu": [
+[
+"쌍화차 (가격 확인 필요)",
+"Ssanghwa tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "tF04LWhH9CDI",
+"name": "다원애 전통찻집",
+"addr": "충청북도 제천시 의림지로 126",
+"tel": "043-653-7009",
+"lat": 37.182241,
+"lng": 128.2063169,
+"week": "일:10:30-21:30(L21:15) 월:10:30-21:30(L21:15) 화:X 수:10:30-21:30(L21:15) 목:10:30-21:30(L21:15) 금:10:30-21:30 토:10:30-21:30(L21:15)",
+"tags": "넓은, 차분한, 좌식테이블, 테라스",
+"mood": ""
+}
+},
+{
+"id": "jeongipum",
+"area": "south",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Jeongipumro Cafe",
+"desc": [
+"속리산 법주사 가는 길의 전통차 찻집. 정원 옆에서 대추차 같은 전통차를 마셔요.",
+"A traditional tea spot on the road to Beopjusa, Songnisan. Traditional teas like jujube tea by the garden."
+],
+"menu": [
+[
+"대추차 (가격 확인 필요)",
+"Jujube tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "IsT0jESyxlmM",
+"name": "정이품로카페",
+"addr": "충청북도 보은군 속리산면 법주사로 58-1",
+"tel": "0507-1371-7080",
+"lat": 36.5149808,
+"lng": 127.8143881,
+"week": "일:10:00-19:00 월:10:00-19:00 화:10:00-19:00 수:10:00-19:00 목:10:00-19:00 금:10:00-19:00 토:10:00-19:00",
+"tags": "여유로운, 차분한, 테라스, 정원",
+"mood": ""
+}
+},
+{
+"id": "jeonghwakkotcha",
+"area": "south",
+"tea": [
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Jeonghwa Kkotcha",
+"desc": [
+"영동 학산면의 꽃차 집. 직접 기른 꽃과 잎, 열매, 뿌리를 덖은 차와 꽃빙수를 내요.",
+"A flower tea house in Haksan-myeon, Yeongdong. Teas from home-grown flowers, leaves, fruit and roots, and flower shaved ice."
+],
+"menu": [
+[
+"꽃차, 잎차, 뿌리차, 열매차 5,000원",
+"Flower, leaf, root or fruit tea ₩5,000"
+],
+[
+"꽃음료 에이드 5,000원",
+"Flower ade ₩5,000"
+],
+[
+"꽃빙수 15,000원",
+"Flower shaved ice ₩15,000"
+]
+],
+"raw": {
+"rid": "LOy7AiwJefIh",
+"name": "정화꽃차",
+"addr": "충청북도 영동군 학산면 갈기산로 414",
+"tel": "010-3221-8977",
+"lat": 36.1039677,
+"lng": 127.6505535,
+"week": "일:10:00-20:00 월:10:00-20:00 화:10:00-20:00 수:X 목:10:00-20:00 금:10:00-20:00 토:10:00-20:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "seolseong",
+"area": "chungju",
+"tea": [
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Seolseong Chagwan",
+"desc": [
+"음성읍의 찻집. 화요일부터 금요일까지만 열어요.",
+"A teahouse in Eumseong-eup. Open Tuesday to Friday only."
+],
+"menu": [
+[
+"차 (가격 확인 필요)",
+"Tea (price to be confirmed)"
+]
+],
+"hoursNote": [
+"화~금요일에 열고, 마지막 주문은 오후 6시예요.",
+"Open Tuesday to Friday; last order at 6 pm."
+],
+"raw": {
+"rid": "HaasTGLZqXiV",
+"name": "설성차관",
+"addr": "충북 음성군 음성읍 음성천동길 88-10",
+"tel": "0507-1344-6486",
+"lat": 36.9312047,
+"lng": 127.6943296,
+"week": "일:X 월:X 화:10:00-20:00(L18:00) 수:10:00-20:00(L18:00) 목:10:00-20:00(L18:00) 금:10:00-20:00 토:X",
+"tags": "",
+"mood": ""
+}
+}
+]
+}
