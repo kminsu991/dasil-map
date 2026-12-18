@@ -55,19 +55,31 @@ const cupShape = (c, line, w) => `<path d="M-12-7H12C12 3 7 8 0 8S-12 3-12-7Z" f
 
 /* ---------- 필터 ---------- */
 /* ---------- 내 찻집 (찜, 다녀왔어요) ----------
-   로그인 없이 이 기기의 브라우저(localStorage "mine")에만 저장해요. { fav:[id…], been:{id:"2026-12-18"} } */
+   { fav:[id…], been:{id:"2026-12-18"} }
+   - 로그인 없이 쓰기: 기록을 남기지 않아요. 창을 닫으면 지워지는 메모리에만 있어요.
+   - 로그인하고 쓰기: 로그인 테스트 서버의 data/records.json 에 저장해요 (공개 웹에는 서버가 없어요). */
 const MINE = { fav: [], been: {} };
-try { Object.assign(MINE, JSON.parse(localStorage.getItem("mine")) || {}); } catch {}
+try { localStorage.removeItem("mine"); } catch {} // 예전 판이 브라우저에 남긴 기록을 지움
 const known = id => HOUSES.some(h => h.id === id);
-MINE.fav = MINE.fav.filter(known); for (const id in MINE.been) if (!known(id)) delete MINE.been[id];
-const saveMine = () => { try { localStorage.setItem("mine", JSON.stringify(MINE)); return true; } catch { return false; } };
+let me = null, hasServer = false, serverChecked = false; // me: 로그인한 아이디
+const api = (path, method = "GET", data) => fetch(path, { method, credentials: "same-origin", headers: data ? { "Content-Type": "application/json" } : {}, body: data ? JSON.stringify(data) : undefined })
+  .then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
+  .catch(() => ({ ok: false, status: 0, data: {} }));
+function saveMine() {
+  if (!me) return;
+  api("/api/mine", "PUT", { fav: MINE.fav, been: MINE.been }).then(r => {
+    if (r.ok) return;
+    if (r.status === 401) { me = null; whoChanged(); }
+    alert(r.status === 401 ? L("로그인이 끝났어요. 다시 로그인하면 저장돼요.", "You've been signed out. Sign in again to save.") : L("서버에 저장하지 못했어요. 테스트 서버가 켜져 있는지 확인해 주세요.", "Couldn't save to the server. Check that the test server is running."));
+  });
+}
 const isFav = id => MINE.fav.includes(id), isBeen = id => id in MINE.been;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const dateText = s => { const [y, m, d] = s.split("-").map(Number); return L(`${y}년 ${m}월 ${d}일`, enDate(`${y}년 ${m}월 ${d}일`)); };
 function toggleMine(kind, id) {
   if (kind === "fav") MINE.fav = isFav(id) ? MINE.fav.filter(x => x !== id) : [id, ...MINE.fav];
   else isBeen(id) ? delete MINE.been[id] : MINE.been[id] = today();
-  if (!saveMine()) alert(L("이 브라우저에서는 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save your list. If you're in private mode, open the page normally."));
+  saveMine();
   refreshMine(id);
 }
 const CHIPS = [
@@ -425,6 +437,90 @@ function showMine() {
   $("mBeen").innerHTML = been.length ? been.map(([h, d]) => mineCard(h, L(dateText(d) + "에 다녀옴", "Visited " + dateText(d)))).join("") : none(L("아직 없어요. 다녀온 찻집에서 '다녀왔어요'를 눌러 보세요.", "Nothing yet. Tap I've been on a teahouse you visited."));
 }
 $("mQ").addEventListener("input", showMine);
+
+/* ---------- 로그인 ----------
+   테스트 서버(/api/me 가 답하는 곳)에서만 고르는 창을 띄워요. 공개 웹은 지금처럼 로그인 없이 써요. */
+function whoChanged() {
+  const w = $("mWho");
+  w.innerHTML = me
+    ? `<p>${L(`<b>${esc(me)}</b> 님으로 로그인했어요. 찜과 다녀왔어요가 서버에 저장돼요.`, `Signed in as <b>${esc(me)}</b>. Your list is saved on the server.`)}</p><div class="mfile"><button class="btn" type="button" id="wOut">${L("로그아웃", "Sign out")}</button><button class="btn" type="button" id="wLeave">${L("탈퇴하기", "Delete account")}</button></div>`
+    : `<p>${L("로그인 없이 쓰는 중이에요. 기록을 남기지 않아서, 창을 닫으면 찜과 다녀왔어요가 지워져요.", "You're using Dasil Map without signing in. Nothing is kept: your list is cleared when you close the page.")}</p>` +
+      (hasServer ? `<div class="mfile"><a class="btn" href="#login">${L("로그인하고 쓰기", "Sign in to keep it")}</a></div>` : "");
+  $("navMine").title = me ? me : "";
+  navMine();
+}
+document.addEventListener("click", async e => {
+  if (e.target.id === "wOut") {
+    await api("/api/logout", "POST", {}); me = null; MINE.fav = []; MINE.been = {};
+    try { sessionStorage.setItem("mode", "guest"); } catch {}
+    whoChanged(); refreshMine();
+  }
+  if (e.target.id === "wLeave") {
+    const pw = prompt(L("탈퇴하면 아이디와 찜·다녀왔어요 기록이 서버에서 모두 지워져요. 비밀번호를 넣어 주세요.", "Deleting your account removes your ID and your list from the server. Enter your password."));
+    if (!pw) return;
+    const r = await api("/api/leave", "POST", { pw });
+    if (!r.ok) return alert(L("비밀번호가 맞지 않아요.", "That password isn't right."));
+    me = null; MINE.fav = []; MINE.been = {}; whoChanged(); refreshMine();
+    alert(L("탈퇴했어요. 아이디와 기록을 지웠어요.", "Your account and list have been deleted."));
+  }
+});
+/* 로그인하면 서버의 목록을 불러오고, 로그인 전에 눌러 둔 찜·다녀왔어요는 더해서 저장 */
+async function signedIn(id) {
+  me = id;
+  const before = { fav: [...MINE.fav], been: { ...MINE.been } };
+  const r = await api("/api/mine");
+  MINE.fav = (r.data.fav || []).filter(known); MINE.been = {};
+  for (const [k, d] of Object.entries(r.data.been || {})) if (known(k)) MINE.been[k] = d;
+  let add = 0;
+  for (const k of before.fav) if (!isFav(k)) { MINE.fav.push(k); add++; }
+  for (const [k, d] of Object.entries(before.been)) if (!isBeen(k)) { MINE.been[k] = d; add++; }
+  if (add) saveMine();
+  whoChanged(); refreshMine();
+}
+let loginTab = "in";
+function showLogin(msg = "") {
+  const up = loginTab === "up";
+  $("lTabIn").setAttribute("aria-selected", !up); $("lTabUp").setAttribute("aria-selected", up);
+  $("lPw2Row").hidden = !up;
+  $("lPw").autocomplete = up ? "new-password" : "current-password";
+  $("lGo").textContent = up ? L("가입하기", "Create account") : L("로그인", "Sign in");
+  $("lHint").textContent = up ? L("아이디는 영어 소문자, 숫자, _ 로 4~20자. 비밀번호는 8~64자예요. 이름, 전화번호, 이메일은 받지 않아요.", "ID: 4–20 lowercase letters, digits or _. Password: 8–64 characters. We don't ask for your name, phone or email.") : "";
+  $("lMsg").textContent = msg || (serverChecked && !hasServer ? L("로그인은 아직 로그인 테스트 서버에서만 돼요. 공개 웹에서는 로그인 없이 써 주세요.", "Sign-in only works on the test server for now. On the public site, please use it without signing in.") : "");
+}
+$("lTabIn").onclick = () => { loginTab = "in"; showLogin(); };
+$("lTabUp").onclick = () => { loginTab = "up"; showLogin(); };
+$("lGuest").onclick = () => { try { sessionStorage.setItem("mode", "guest"); } catch {} location.hash = ""; };
+$("lForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("lId").value.trim().toLowerCase(), pw = $("lPw").value, up = loginTab === "up";
+  if (!/^[a-z0-9_]{4,20}$/.test(id)) return showLogin(L("아이디는 영어 소문자, 숫자, _ 로 4~20자로 써 주세요.", "Use 4–20 lowercase letters, digits or _ for your ID."));
+  if (pw.length < 8 || pw.length > 64) return showLogin(L("비밀번호는 8~64자로 써 주세요.", "Use 8–64 characters for your password."));
+  if (up && pw !== $("lPw2").value) return showLogin(L("비밀번호 확인이 같지 않아요.", "The two passwords don't match."));
+  $("lGo").disabled = true; $("lMsg").textContent = L("잠시만요…", "One moment…");
+  const r = await api(up ? "/api/signup" : "/api/login", "POST", { id, pw });
+  $("lGo").disabled = false;
+  if (!r.ok) return showLogin({
+    taken: L("이미 있는 아이디예요. 다른 아이디를 써 주세요.", "That ID is taken. Please choose another."),
+    wrong: L("아이디나 비밀번호가 맞지 않아요.", "The ID or password isn't right."),
+    wait: L(`여러 번 틀려서 잠시 막았어요. ${r.data.wait || 60}초 뒤에 다시 해 주세요.`, `Too many tries. Please wait ${r.data.wait || 60} seconds.`)
+  }[r.data.error] || (r.status === 0 ? L("서버에 연결하지 못했어요. 테스트 서버가 켜져 있는지 확인해 주세요.", "Couldn't reach the server. Check that the test server is running.") : L("다시 한 번 해 주세요.", "Please try again.")));
+  $("lForm").reset();
+  await signedIn(r.data.id);
+  location.hash = "#mine";
+});
+const chooser = $("choose");
+$("cGuest").onclick = () => { try { sessionStorage.setItem("mode", "guest"); } catch {} chooser.close(); };
+$("cLogin").onclick = () => { chooser.close(); location.hash = "#login"; };
+chooser.addEventListener("cancel", () => { try { sessionStorage.setItem("mode", "guest"); } catch {} });
+async function startLogin() {
+  const r = await api("/api/me");
+  hasServer = r.ok || r.data.server === true; serverChecked = true;
+  if (!$("login").hidden) showLogin();
+  if (r.ok && r.data.id) return signedIn(r.data.id);
+  whoChanged();
+  let guest = null; try { guest = sessionStorage.getItem("mode"); } catch {}
+  if (hasServer && guest !== "guest" && location.hash !== "#login") chooser.showModal();
+}
 $("mForm").addEventListener("submit", e => e.preventDefault());
 /* 다른 기기로 옮기거나 지워질 때를 대비해 파일로 저장하고 불러오기 */
 $("mSave").onclick = () => {
@@ -836,6 +932,8 @@ $("lang").onclick = () => {
   if (!$("quiz").hidden) showQuiz();
   if (!$("today").hidden) showToday();
   if (!$("mine").hidden) showMine();
+  if (!$("login").hidden) showLogin();
+  whoChanged();
 };
 const asked = new URLSearchParams(location.search).get("lang"); // 영어로 보낸 링크는 영어로 열기
 if (asked === "en" || asked === "ko") {
@@ -849,8 +947,8 @@ lang = (asked || keep()) === "en" ? "en" : "ko";
 let ready = false;
 function setProv(id) { cur = id; clearAll(); fillAreas(); drawBase(); setIntro(); render(false); }
 function route() {
-  const page = { "#quiz": "quiz", "#today": "today", "#mine": "mine" }[location.hash.split("-")[0]] || "finder";
-  for (const id of ["finder", "quiz", "today", "mine"]) $(id).hidden = id !== page;
+  const page = { "#quiz": "quiz", "#today": "today", "#mine": "mine", "#login": "login" }[location.hash.split("-")[0]] || "finder";
+  for (const id of ["finder", "quiz", "today", "mine", "login"]) $(id).hidden = id !== page;
   const fab = document.querySelector(".chat-fab"); if (fab) fab.hidden = page !== "finder"; // 질문 단추를 가리지 않게 첫 화면에만
   for (const [nav, id] of [["navFind", "finder"], ["navQuiz", "quiz"], ["navMine", "mine"]]) id === page ? $(nav).setAttribute("aria-current", "page") : $(nav).removeAttribute("aria-current");
   scrollTo(0, 0);
@@ -864,6 +962,7 @@ function route() {
     if (then === "save" && picks.length === ASK.length) $("qSave").click();
   } else if (page === "today") showToday();
   else if (page === "mine") { showMine(); $("mQ").value || $("mTitle").focus(); }
+  else if (page === "login") { if (chooser.open) chooser.close(); showLogin(); $("lId").focus(); }
   else {
     const [id, house] = location.hash.slice(1).split("."), want = LIVE.some(p => p.id === id) ? id : null; // #seoul.sicha 처럼 찻집 id를 붙이면 그 찻집 상세가 열려요
     if (want !== cur || !ready) { ready = true; setProv(want); }
@@ -876,4 +975,5 @@ addEventListener("hashchange", route);
 applyLang();
 drawBase(); render(false); // 다른 화면으로 먼저 열어도 지도가 준비되게
 route();
+startLogin();
 }

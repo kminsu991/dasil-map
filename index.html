@@ -107,8 +107,9 @@
 <main id="mine" hidden>
   <section class="lead-in">
     <h1 id="mTitle" tabindex="-1" data-en="My teahouses">내 찻집</h1>
-    <p data-en="Keep the teahouses you want to visit, and the ones you've been to. Your list stays in this browser on this device only, with no sign-in.">가고 싶은 찻집은 찜하고, 다녀온 찻집은 '다녀왔어요'로 남겨 두세요. 로그인 없이 이 기기의 이 브라우저에만 저장돼요.</p>
-    <p data-en="Clearing your browser data erases the list. To keep it or move it to another phone, save it as a file.">브라우저 기록을 지우면 목록도 지워져요. 다른 휴대폰으로 옮기거나 보관하려면 파일로 저장하세요.</p>
+    <p data-en="Keep the teahouses you want to visit, and the ones you've been to.">가고 싶은 찻집은 찜하고, 다녀온 찻집은 '다녀왔어요'로 남겨 두세요.</p>
+    <div id="mWho" class="mwho"></div>
+    <p data-en="To keep your list yourself, save it as a file and open it again later.">목록을 직접 보관하려면 파일로 저장했다가 나중에 불러오세요.</p>
     <div class="mfile"><button class="btn" id="mSave" type="button" data-en="Save as a file">파일로 저장</button><label class="btn"><span data-en="Open a saved file">저장한 파일 불러오기</span><input id="mFile" type="file" accept=".json,application/json" hidden></label></div>
     <p id="mMsg" role="status"></p>
   </section>
@@ -122,6 +123,36 @@
     <ul id="mBeen" class="mlist"></ul>
   </section>
 </main>
+
+<main id="login" hidden>
+  <section class="lead-in">
+    <h1 data-en="Sign in to Dasil Map">다실 지도 로그인</h1>
+    <p data-en="Sign in to keep your saved and visited teahouses on the server. We only ask for an ID and a password.">로그인하면 찜과 다녀왔어요가 서버에 저장돼요. 아이디와 비밀번호만 받아요.</p>
+    <p data-en="Your password is never stored as typed: only a one-way hash that can't be turned back into it.">비밀번호는 그대로 저장하지 않고, 되돌릴 수 없는 해시로만 저장해요.</p>
+  </section>
+  <section class="plan">
+    <div class="ltabs" role="tablist"><button type="button" role="tab" id="lTabIn" aria-selected="true" data-en="Sign in">로그인</button><button type="button" role="tab" id="lTabUp" aria-selected="false" data-en="Create account">가입하기</button></div>
+    <form id="lForm" class="lform" novalidate>
+      <label for="lId" data-en="ID">아이디</label>
+      <input id="lId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+      <label for="lPw" data-en="Password">비밀번호</label>
+      <input id="lPw" name="password" type="password" autocomplete="current-password" maxlength="64" required>
+      <div id="lPw2Row" hidden><label for="lPw2" data-en="Password again">비밀번호 확인</label><input id="lPw2" type="password" autocomplete="new-password" maxlength="64"></div>
+      <p id="lHint" class="mnote"></p>
+      <button class="btn main" id="lGo" type="submit">로그인</button>
+      <p id="lMsg" role="status" class="lmsg"></p>
+    </form>
+    <p><button type="button" class="link" id="lGuest" data-en="Use without signing in">로그인 없이 쓰기</button></p>
+  </section>
+</main>
+
+<dialog id="choose" aria-labelledby="cTitle">
+  <h2 id="cTitle" data-en="How would you like to use Dasil Map?">다실 지도를 어떻게 쓸까요?</h2>
+  <div class="cpick">
+    <button type="button" id="cGuest" class="cbtn"><b data-en="Use without signing in">로그인 없이 쓰기</b><span data-en="Use it as it is. Nothing is kept: your saved list is cleared when you close the page.">지금처럼 바로 써요. 기록을 남기지 않아서 창을 닫으면 찜과 다녀왔어요가 지워져요.</span></button>
+    <button type="button" id="cLogin" class="cbtn"><b data-en="Sign in and use">로그인하고 쓰기</b><span data-en="Sign in or create an account with just an ID and a password. Your list is kept on the server.">아이디와 비밀번호만으로 가입하거나 로그인해요. 찜과 다녀왔어요가 서버에 저장돼요.</span></button>
+  </div>
+</dialog>
 
 <dialog id="detail" aria-labelledby="dName"></dialog>
 <dialog id="shot" aria-labelledby="sName"></dialog>
