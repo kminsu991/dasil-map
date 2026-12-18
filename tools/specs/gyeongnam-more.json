@@ -1,0 +1,466 @@
+{
+"prov": "gyeongnam",
+"provKo": "경남",
+"provEn": "Gyeongnam",
+"checked": "2026년 12월 18일",
+"houses": [
+{
+"id": "hanbatjeda",
+"area": "hadong",
+"tea": [
+"green",
+"black"
+],
+"mood": [
+"field"
+],
+"scene": "field",
+"nameEn": "Hanbat Jeda",
+"book": true,
+"desc": [
+"화개면 부춘길의 차 만드는 집(제다). 테라스에서 하동 녹차를 마셔요. 예약하고 가야 해요.",
+"A tea maker's house on Buchun-gil, Hwagae-myeon. Hadong green tea on the terrace. Reservation required."
+],
+"menu": [
+[
+"하동 녹차 (가격 확인 필요)",
+"Hadong green tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "dJIIZgX6wrrt",
+"name": "한밭제다",
+"addr": "경상남도 하동군 화개면 부춘길 22",
+"tel": "0507-1418-8888",
+"lat": 35.1665128,
+"lng": 127.6474509,
+"week": "일:09:00-18:00 월:09:00-18:00 화:09:00-18:00 수:09:00-18:00 목:09:00-18:00 금:09:00-18:00 토:09:00-18:00",
+"tags": "예약, 여유로운, 테라스, 예약필수",
+"mood": ""
+}
+},
+{
+"id": "goadang",
+"area": "namhae",
+"tea": [
+"green",
+"herb",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Goadang",
+"book": true,
+"desc": [
+"통영 죽림의 티카페. 율란·조란·곶감말이와 차를 내는 계절 찻상, 우지 말차, 찔레꽃차를 내요. 예약하고 가요.",
+"A tea cafe in Jungnim, Tongyeong. A seasonal tea table with chestnut and jujube sweets and dried persimmon rolls, Uji matcha and wild rose tea. Reservation needed."
+],
+"menu": [
+[
+"계절찻상 (차와 다식) 18,000원",
+"Seasonal tea table (tea and sweets) ₩18,000"
+],
+[
+"오리지날 말차 10,000원",
+"Original matcha ₩10,000"
+],
+[
+"찔레꽃차 10,000원",
+"Wild rose tea ₩10,000"
+]
+],
+"raw": {
+"rid": "GQI73BpR8d3U",
+"name": "고아당",
+"addr": "경남 통영시 광도면 죽림안길 61",
+"tel": "0507-1471-2165",
+"lat": 34.8826573,
+"lng": 128.4100436,
+"week": "일:09:00-19:00(L18:00) 월:09:00-19:00(L18:00) 화:09:00-19:00(L18:00) 수:09:00-19:00(L18:00) 목:09:00-19:00(L18:00) 금:09:00-19:00 토:09:00-19:00(L18:00)",
+"tags": "예약, 분위기좋은, 예약필수",
+"mood": ""
+}
+},
+{
+"id": "yangchon",
+"area": "namhae",
+"tea": [
+"green",
+"black",
+"dark"
+],
+"mood": [
+"field"
+],
+"scene": "table",
+"nameEn": "Sanneomeo Yangchon-eneun",
+"desc": [
+"통영 산양읍의 전통찻집. 녹차(우전·세작), 백차, 청차(대홍포·동방미인), 황차, 홍차를 고루 내고 연잎밥도 있어요.",
+"A traditional teahouse in Sanyang-eup, Tongyeong. Green (ujeon, sejak), white, oolong (Da Hong Pao, Oriental Beauty), yellow and black teas, plus lotus-leaf rice."
+],
+"menu": [
+[
+"녹차 (우전, 세작) 7,000원",
+"Green tea (ujeon, sejak) ₩7,000"
+],
+[
+"청차 (대홍포, 동방미인 등) 7,000원",
+"Oolong (Da Hong Pao, Oriental Beauty…) ₩7,000"
+],
+[
+"백차 7,000원",
+"White tea ₩7,000"
+],
+[
+"홍차 7,000원",
+"Black tea ₩7,000"
+]
+],
+"raw": {
+"rid": "K5sQPmgmjy5G",
+"name": "산넘어양촌에는",
+"addr": "경상남도 통영시 산양읍 산양일주로 544",
+"tel": "0507-1342-8348",
+"lat": 34.7955108,
+"lng": 128.4174976,
+"week": "일:10:00-20:00 월:10:00-20:00 화:X 수:10:00-20:00 목:10:00-20:00 금:10:00-20:00 토:10:00-20:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "osongri",
+"area": "namhae",
+"tea": [
+"black"
+],
+"mood": [
+"view"
+],
+"scene": "sea",
+"sea": true,
+"nameEn": "Osongri Black Tea Shop",
+"desc": [
+"거제 동부면 바다가 보이는 아늑한 홍차 가게. 홍차와 밀크티를 내요.",
+"A cozy black tea shop with a sea view in Dongbu-myeon, Geoje. Black tea and milk tea."
+],
+"menu": [
+[
+"홍차 (가격 확인 필요)",
+"Black tea (price to be confirmed)"
+],
+[
+"밀크티 (가격 확인 필요)",
+"Milk tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "ZQc2mSrWbxUo",
+"name": "오송리홍차가게",
+"addr": "경상남도 거제시 동부면 가배오송길 145",
+"tel": "0507-1497-1225",
+"lat": 34.792906,
+"lng": 128.5818317,
+"week": "일:10:30-19:00 월:10:30-19:00 화:X 수:X 목:X 금:10:30-19:00 토:10:30-19:00",
+"tags": "아늑한, 예쁜, 바다가보이는, 반려동물동반",
+"mood": ""
+}
+},
+{
+"id": "chachaodo",
+"area": "jinju",
+"tea": [
+"green",
+"black",
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Chacha Odo",
+"cls": [
+"예약으로 티 클래스와 차명상을 열어요.",
+"Tea classes and tea meditation by reservation."
+],
+"desc": [
+"사천 정동면의 찻집. 녹차·청차·홍차와 다식을 맛보는 티 클래스를 예약으로 열고, 황차와 구기자차, 한방 쌍화탕도 내요.",
+"A teahouse in Jeongdong-myeon, Sacheon. Reservation tea classes with green, oolong and black tea and sweets, plus yellow tea, goji tea and ssanghwa tang."
+],
+"menu": [
+[
+"티 클래스 A (차 3가지와 다식, 2인 이상 예약) 30,000원",
+"Tea class A (3 teas and sweets, 2+ people, reservation) ₩30,000"
+],
+[
+"황차 8,000원",
+"Yellow tea ₩8,000"
+],
+[
+"한방 쌍화탕 8,000원",
+"Herbal ssanghwa tang ₩8,000"
+],
+[
+"구기자차 7,000원",
+"Goji tea ₩7,000"
+]
+],
+"raw": {
+"rid": "XEoA17lrellT",
+"name": "차차오도",
+"addr": "경상남도 사천시 정동면 사천강1길 3",
+"tel": "0507-1387-7137",
+"lat": 35.0736232,
+"lng": 128.0831141,
+"week": "일:11:00-18:00(L17:30) 월:11:00-18:00(L17:30) 화:X 수:X 목:11:00-18:00(L17:30) 금:11:00-18:00 토:11:00-18:00(L17:30)",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "musimjj",
+"area": "jinju",
+"tea": [
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Musim",
+"desc": [
+"진주 시내의 보이차 찻집이에요.",
+"A pu-erh teahouse in central Jinju."
+],
+"menu": [
+[
+"보이차 (가격 확인 필요)",
+"Pu-erh (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "b5igDMh8eI7m",
+"name": "무심",
+"addr": "경상남도 진주시 진주대로942번길 16",
+"tel": "055-753-8742",
+"lat": 35.184559,
+"lng": 128.0897,
+"week": "일:12:00-22:00 월:12:00-22:00 화:12:00-22:00 수:12:00-22:00 목:12:00-22:00 금:12:00-22:00 토:12:00-22:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "elephantea",
+"area": "changwon",
+"tea": [
+"green",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Elephantea",
+"desc": [
+"창원 가로수길의 깔끔한 티카페. 다완(사발)에 내는 말차와 직접 따서 만든 발효차, 홍차 블렌딩티를 내요. 좌식 자리가 있어요.",
+"A neat tea cafe on Changwon's Garosu-gil. Matcha served in a tea bowl, house-picked fermented tea and black tea blends. Floor seats available."
+],
+"menu": [
+[
+"말차 (다완) 10,000원",
+"Matcha (in a tea bowl) ₩10,000"
+],
+[
+"엘리펀티 발효차 10,000원",
+"Elephantea fermented tea ₩10,000"
+],
+[
+"카라멜 티메리카노 6,500원",
+"Caramel teamericano ₩6,500"
+]
+],
+"raw": {
+"rid": "2klfOzS3qeAG",
+"name": "엘리펀티",
+"addr": "경상남도 창원시 성산구 용지로239번길 26-1",
+"tel": "0507-1330-1848",
+"lat": 35.2365804,
+"lng": 128.6843191,
+"week": "일:11:00-22:00(L21:30) 월:11:00-22:00(L21:30) 화:11:00-22:00(L21:30) 수:11:00-22:00(L21:30) 목:11:00-22:00(L21:30) 금:11:00-22:00 토:11:00-22:00(L21:30)",
+"tags": "깔끔한, 분위기좋은, 좌식테이블",
+"mood": "깔끔한 4예쁜 3고급스러운 2"
+}
+},
+{
+"id": "baekriwon",
+"area": "gimhae",
+"tea": [
+"green",
+"black",
+"dark"
+],
+"mood": [
+"hanok",
+"view"
+],
+"scene": "hanok",
+"nameEn": "Baekriwon",
+"desc": [
+"양산 통도사 근처 산이 보이는 한옥 카페. 녹차, 청차, 홍차, 흑차, 침향차와 말차를 내요.",
+"A hanok cafe with mountain views near Tongdosa, Yangsan. Green, oolong, black and dark teas, agarwood tea and matcha."
+],
+"menu": [
+[
+"정통차 (녹차, 청차, 홍차, 흑차, 침향차) 10,000원",
+"Classic tea (green, oolong, black, dark, agarwood) ₩10,000"
+],
+[
+"말차 10,000원",
+"Matcha ₩10,000"
+]
+],
+"raw": {
+"rid": "H96gOoE9wBgO",
+"name": "백리원",
+"addr": "경남 양산시 하북면 장수길 44",
+"tel": "010-7123-7985",
+"lat": 35.4735698,
+"lng": 129.0773277,
+"week": "일:10:00-20:00 월:X 화:10:00-20:00 수:10:00-20:00 목:10:00-20:00 금:10:00-20:00 토:10:00-20:00",
+"tags": "여유로운, 분위기좋은, 테라스, 야외테라스",
+"mood": "경관/야경이좋은 1"
+}
+},
+{
+"id": "baekbi",
+"area": "gimhae",
+"tea": [
+"herb",
+"green"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Baekbi Tea Lounge",
+"cls": [
+"원데이 티 클래스가 있어요.",
+"One-day tea classes available."
+],
+"desc": [
+"양산 통도사 근처의 넓은 마당과 정원이 있는 티 라운지. 1인 티 체험과 차 세 가지에 티푸드를 곁들이는 페어링 코스가 있어요.",
+"A tea lounge with a wide yard and garden near Tongdosa, Yangsan. A solo tea tasting and a pairing course of three teas with tea food."
+],
+"menu": [
+[
+"1인 티 체험 12,000원",
+"Solo tea tasting ₩12,000"
+],
+[
+"시즌 티 페어링 코스 (가격 확인 필요)",
+"Seasonal tea pairing course (price to be confirmed)"
+],
+[
+"원데이 티 클래스 50,000원",
+"One-day tea class ₩50,000"
+]
+],
+"raw": {
+"rid": "UN71QtsOeHpa",
+"name": "백비티라운지",
+"addr": "경상남도 양산시 하북면 예인길 136",
+"tel": "0507-1348-7679",
+"lat": 35.4785118,
+"lng": 129.0751355,
+"week": "일:10:00-19:00 월:X 화:10:00-19:00 수:10:00-19:00 목:10:00-19:00 금:10:00-19:00 토:10:00-19:00",
+"tags": "차분한, 여유로운, 정원, 넓은마당",
+"mood": "숨은맛집 1고급스러운 1조용한 1예쁜 1"
+}
+},
+{
+"id": "hwachawon",
+"area": "gimhae",
+"tea": [
+"green",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Hwachawon",
+"desc": [
+"밀양 단장면 표충사 가는 길의 다원. 다기와 차를 팔고, 격불한 일본 말차를 다식과 함께 내요.",
+"A tea house on the road to Pyochungsa, Danjang-myeon, Miryang. Sells teaware and tea, and serves whisked Japanese matcha with sweets."
+],
+"menu": [
+[
+"일본 순수말차와 다식 10,000원",
+"Pure Japanese matcha with sweets ₩10,000"
+],
+[
+"화차원 스페셜 티 10,000원",
+"Hwachawon special tea ₩10,000"
+]
+],
+"raw": {
+"rid": "KS2sL1uiYLEm",
+"name": "화차원",
+"addr": "경상남도 밀양시 단장면 표충로 176-1",
+"tel": "010-6556-9859",
+"lat": 35.5127435,
+"lng": 128.8577391,
+"week": "일:11:00-20:00 월:X 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-20:00",
+"tags": "깔끔한, 고급스러운",
+"mood": "조용한 1"
+}
+},
+{
+"id": "defleur",
+"area": "gimhae",
+"tea": [
+"green",
+"dark",
+"black"
+],
+"mood": [
+"exotic",
+"garden"
+],
+"scene": "garden",
+"nameEn": "De Fleur",
+"desc": [
+"김해 신어산 아래 정원이 있는 유럽풍 카페. 하동 발효 황차와 운남 진피보이차·백호은침, 대만 우롱차를 내요.",
+"A European-style cafe with a garden below Sineosan, Gimhae. Hadong fermented yellow tea, Yunnan tangerine-peel pu-erh and Silver Needle, and Taiwanese oolongs."
+],
+"menu": [
+[
+"발효 황차 (하동) 9,000원",
+"Fermented yellow tea (Hadong) ₩9,000"
+],
+[
+"진피보이차 (운남) 12,000원",
+"Tangerine-peel pu-erh (Yunnan) ₩12,000"
+],
+[
+"금훤우롱 (대만) 9,000원",
+"Jin Xuan oolong (Taiwan) ₩9,000"
+]
+],
+"raw": {
+"rid": "CSHXAph1LBjL",
+"name": "드 플뢰르",
+"addr": "경상남도 김해시 신어산길 37-2",
+"tel": "0507-1482-9336",
+"lat": 35.2570532,
+"lng": 128.9042803,
+"week": "일:10:00-21:00 월:10:00-20:00 화:10:00-20:00 수:10:00-20:00 목:10:00-20:00 금:10:00-21:00 토:10:00-21:00",
+"tags": "유럽풍, 예쁜, 정원, 반려동물동반",
+"mood": ""
+}
+}
+]
+}

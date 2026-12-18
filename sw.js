@@ -1,7 +1,7 @@
 /* 다실 지도 앱(홈 화면에 추가)용 서비스 워커.
    한 번 열면 화면과 찻집 자료를 휴대폰에 저장해 두어, 인터넷이 끊겨도 지도와 목록을 볼 수 있어요.
    인터넷이 될 때는 늘 새 파일을 받아요. 새 data-*.js 파일을 더하면 아래 SHELL 목록에도 적고 VERSION 숫자를 하나 올려 주세요. */
-const VERSION = "dasil-v2";
+const VERSION = "dasil-v3";
 const SHELL = [
   "./",
   "index.html",
@@ -28,6 +28,7 @@ const SHELL = [
   "data-chungnam.js",
   "data-daejeon.js",
   "data-sejong.js",
+  "data-gyeongnam-more.js",
   "korea.js",
   "regions.js",
   "en.js",

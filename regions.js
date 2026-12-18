@@ -92,8 +92,8 @@ const PROVS = [
     starts:[["경주역 (신경주)", "Singyeongju Station", 35.7983, 129.1390], ["경주 시내 (황리단길)", "Central Gyeongju (Hwangnidan-gil)", 35.8356, 129.2110], ["포항 시내", "Central Pohang", 36.0190, 129.3435],
       ["안동 시내", "Central Andong", 36.5684, 128.7294], ["김천구미역", "Gimcheon-Gumi Station", 36.1137, 128.1810], ["문경읍", "Mungyeong town", 36.7350, 128.1100], ["경산 시내", "Central Gyeongsan", 35.8251, 128.7415]] },
   { id:"gyeongnam", code:"38", ko:"경남", en:"Gyeongnam", at:[35.3, 128.25], K:.816, checked:"2026년 12월 17일",
-    areas:{ hadong:["하동", "Hadong"], namhae:["남해·통영", "Namhae · Tongyeong"], jinju:["진주·합천", "Jinju · Hapcheon"], changwon:["창원", "Changwon"], gimhae:["김해·양산·밀양", "Gimhae · Yangsan · Miryang"] },
-    today:[["하동 차밭", "Hadong tea fields", "hadong"], ["남해·통영·진주·합천", "Namhae, Tongyeong, Jinju, Hapcheon", "namhae", "jinju"], ["동쪽 (창원·김해·양산·밀양)", "East (Changwon, Gimhae, Yangsan, Miryang)", "changwon", "gimhae"]],
+    areas:{ hadong:["하동", "Hadong"], namhae:["남해·통영·거제", "Namhae · Tongyeong · Geoje"], jinju:["진주·사천·합천", "Jinju · Sacheon · Hapcheon"], changwon:["창원", "Changwon"], gimhae:["김해·양산·밀양", "Gimhae · Yangsan · Miryang"] },
+    today:[["하동 차밭", "Hadong tea fields", "hadong"], ["남해·통영·거제·진주·사천·합천", "Namhae, Tongyeong, Geoje, Jinju, Sacheon, Hapcheon", "namhae", "jinju"], ["동쪽 (창원·김해·양산·밀양)", "East (Changwon, Gimhae, Yangsan, Miryang)", "changwon", "gimhae"]],
     /* 출발지 좌표는 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["창원 시내", "Central Changwon", 35.228, 128.681], ["김해 시내", "Central Gimhae", 35.2285, 128.8893], ["진주 시내", "Central Jinju", 35.18, 128.108],
       ["하동 화개", "Hwagae, Hadong", 35.188, 127.625], ["통영 시내", "Central Tongyeong", 34.844, 128.425], ["남해읍", "Namhae town", 34.8376, 127.8924], ["밀양 시내", "Central Miryang", 35.4925, 128.748]] },
