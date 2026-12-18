@@ -62,62 +62,9 @@ const MINE = { fav: [], been: {} };
 try { localStorage.removeItem("mine"); } catch {} // 예전 판이 브라우저에 남긴 기록을 지움
 const known = id => HOUSES.some(h => h.id === id);
 let me = null, hasServer = false, serverChecked = false; // me: 로그인한 아이디
-const httpApi = (path, method = "GET", data) => fetch(path, { method, credentials: "same-origin", headers: data ? { "Content-Type": "application/json" } : {}, body: data ? JSON.stringify(data) : undefined })
+const api = (path, method = "GET", data) => fetch(path, { method, credentials: "same-origin", headers: data ? { "Content-Type": "application/json" } : {}, body: data ? JSON.stringify(data) : undefined })
   .then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
   .catch(() => ({ ok: false, status: 0, data: {} }));
-let api = httpApi;
-
-/* ---------- Claude 미리보기용 테스트 서버 ----------
-   Claude 미리보기에는 로그인 테스트 서버가 없어서, 미리보기의 서버 저장소(db)를 서버 대신 써요.
-   accounts/<아이디> = {salt, hash, iter, created}  records/<아이디> = {fav, been, updated}
-   비밀번호는 PBKDF2-SHA256 60만 번 해시로만 저장해요. 공개 웹과 내 컴퓨터의 테스트 서버에서는 쓰지 않아요. */
-const b64 = u8 => btoa(String.fromCharCode(...u8)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function pbkdf2(pw, salt, n) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
-  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: n }, key, 256));
-}
-const sameBytes = (a, b) => a.length === b.length && a.reduce((d, x, i) => d | (x ^ b[i]), 0) === 0;
-function dbApi(db) {
-  const ok = data => ({ ok: true, status: 200, data }), no = (status, error, more) => ({ ok: false, status, data: { error, ...more } });
-  const fails = {};
-  const idOk = id => typeof id === "string" && /^[a-z0-9_]{4,20}$/.test(id), pwOk = pw => typeof pw === "string" && pw.length >= 8 && pw.length <= 64;
-  let who = null; try { who = sessionStorage.getItem("dbme"); } catch {}
-  const setWho = id => { who = id; try { id ? sessionStorage.setItem("dbme", id) : sessionStorage.removeItem("dbme"); } catch {} };
-  const check = async (u, pw) => sameBytes(unb64(u.hash), await pbkdf2(pw, unb64(u.salt), u.iter || 600000));
-  return async (path, method = "GET", d = {}) => {
-    try {
-      if (path === "/api/me") return who && (await db.doc("accounts/" + who).get()).exists ? ok({ id: who }) : (setWho(null), no(401, "login", { server: true }));
-      if (path === "/api/signup") {
-        if (!idOk(d.id)) return no(400, "bad_id"); if (!pwOk(d.pw)) return no(400, "bad_pw");
-        const ref = db.doc("accounts/" + d.id);
-        if ((await ref.get()).exists) return no(409, "taken");
-        const salt = crypto.getRandomValues(new Uint8Array(16));
-        await ref.set({ salt: b64(salt), hash: b64(await pbkdf2(d.pw, salt, 600000)), iter: 600000, created: today() });
-        setWho(d.id); return ok({ id: d.id });
-      }
-      if (path === "/api/login") {
-        const f = fails[d.id] || [0, 0];
-        if (f[0] >= 5 && Date.now() - f[1] < 60000) return no(429, "wait", { wait: Math.ceil((60000 - (Date.now() - f[1])) / 1000) });
-        const snap = idOk(d.id) ? await db.doc("accounts/" + d.id).get() : null;
-        if (snap?.exists && pwOk(d.pw) && await check(snap.data(), d.pw)) { delete fails[d.id]; setWho(d.id); return ok({ id: d.id }); }
-        fails[d.id] = [f[0] + 1, Date.now()]; return no(401, "wrong");
-      }
-      if (path === "/api/logout") { setWho(null); return ok({ ok: true }); }
-      if (!who) return no(401, "login");
-      if (path === "/api/mine" && method === "GET") { const r = await db.doc("records/" + who).get(); const v = r.exists ? r.data() : {}; return ok({ fav: v.fav || [], been: v.been || {} }); }
-      if (path === "/api/mine" && method === "PUT") { await db.doc("records/" + who).set({ fav: d.fav, been: d.been, updated: new Date().toISOString().slice(0, 16).replace("T", " ") }); return ok({ ok: true }); }
-      if (path === "/api/leave") {
-        const snap = await db.doc("accounts/" + who).get();
-        if (!snap.exists || !pwOk(d.pw) || !await check(snap.data(), d.pw)) return no(401, "wrong");
-        await db.doc("records/" + who).delete().catch(() => {}); await db.doc("accounts/" + who).delete(); setWho(null); return ok({ ok: true });
-      }
-      return no(404, "not_found");
-    } catch { return no(0, "server"); }
-  };
-}
-/* Claude 미리보기 안에서만 db를 찾아요 (그 밖에서는 window.claude가 없어요) */
-const previewDb = () => !window.claude?.use ? Promise.resolve(null) :
-  Promise.race([window.claude.use("db").catch(() => null), new Promise(r => setTimeout(() => r(null), 15000))]);
 function saveMine() {
   if (!me) return;
   api("/api/mine", "PUT", { fav: MINE.fav, been: MINE.been }).then(r => {
@@ -566,11 +513,7 @@ $("cGuest").onclick = () => { try { sessionStorage.setItem("mode", "guest"); } c
 $("cLogin").onclick = () => { chooser.close(); location.hash = "#login"; };
 chooser.addEventListener("cancel", () => { try { sessionStorage.setItem("mode", "guest"); } catch {} });
 async function startLogin() {
-  let r = await api("/api/me");
-  if (!r.ok && r.data.server !== true) { // 로그인 테스트 서버가 없으면 Claude 미리보기의 db를 찾아봄
-    const db = await previewDb();
-    if (db) { api = dbApi(db); r = await api("/api/me"); }
-  }
+  const r = await api("/api/me");
   hasServer = r.ok || r.data.server === true; serverChecked = true;
   if (!$("login").hidden) showLogin();
   if (r.ok && r.data.id) return signedIn(r.data.id);
