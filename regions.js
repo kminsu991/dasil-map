@@ -12,10 +12,10 @@
    checked: 찻집 정보를 확인한 날 */
 const PROVS = [
   { id:"seoul", code:"11", ko:"서울", en:"Seoul", at:[37.56, 126.98], K:.793, checked:"2026년 12월 17일",
-    areas:{ insadong:["인사동·익선동", "Insadong · Ikseon-dong"], bukchon:["북촌·삼청·성북", "Bukchon · Samcheong · Seongbuk"], dongdaemun:["동대문·제기동", "Dongdaemun · Jegi-dong"],
-      mapo:["마포·연남·망원", "Mapo · Yeonnam · Mangwon"], seongsu:["성수·서울숲", "Seongsu · Seoul Forest"], yongsan:["용산", "Yongsan"],
+    areas:{ insadong:["인사동·익선동", "Insadong · Ikseon-dong"], bukchon:["북촌·삼청·서촌·성북", "Bukchon · Samcheong · Seochon · Seongbuk"], dongdaemun:["동대문·을지로·제기동", "Dongdaemun · Euljiro · Jegi-dong"],
+      mapo:["마포·홍대·연남·망원", "Mapo · Hongdae · Yeonnam · Mangwon"], seongsu:["성수·서울숲", "Seongsu · Seoul Forest"], yongsan:["용산", "Yongsan"],
       gangnam:["강남·송파", "Gangnam · Songpa"], southwest:["영등포·관악", "Yeongdeungpo · Gwanak"] },
-    today:[["도심 (종로·인사동·북촌)", "Downtown (Jongno, Insadong, Bukchon)", "insadong", "bukchon", "dongdaemun"], ["서쪽 (마포·영등포·관악)", "West (Mapo, Yeongdeungpo, Gwanak)", "mapo", "southwest"],
+    today:[["도심 (종로·인사동·북촌·서촌·을지로)", "Downtown (Jongno, Insadong, Bukchon, Seochon, Euljiro)", "insadong", "bukchon", "dongdaemun"], ["서쪽 (마포·영등포·관악)", "West (Mapo, Yeongdeungpo, Gwanak)", "mapo", "southwest"],
       ["동쪽 (성수·강남·송파)", "East (Seongsu, Gangnam, Songpa)", "seongsu", "gangnam"], ["용산", "Yongsan", "yongsan"]],
     starts:[["서울역·시청", "Seoul Station, City Hall", 37.5547, 126.9707], ["종로·광화문", "Jongno, Gwanghwamun", 37.5716, 126.9769], ["홍대·신촌", "Hongdae, Sinchon", 37.5568, 126.9237],
       ["여의도·영등포", "Yeouido, Yeongdeungpo", 37.5219, 126.9245], ["성수·건대", "Seongsu, Konkuk Univ.", 37.5446, 127.0559], ["강남역", "Gangnam Station", 37.4979, 127.0276], ["잠실", "Jamsil", 37.5133, 127.1001]] },
