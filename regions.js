@@ -68,8 +68,8 @@ const PROVS = [
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["청주 시내 (성안길)", "Central Cheongju (Seongan-gil)", 36.6350, 127.4890], ["오송역 (KTX)", "Osong Station (KTX)", 36.6202, 127.3272], ["충주역", "Chungju Station", 36.9740, 127.9360], ["제천역", "Jecheon Station", 37.1300, 128.1960], ["옥천역", "Okcheon Station", 36.3060, 127.5720]] },
   { id:"chungnam", code:"34", ko:"충남", en:"Chungnam", at:[36.55, 126.85], K:.805, checked:"2026년 12월 17일",
-    areas:{ cheonan:["천안·아산", "Cheonan · Asan"], gongju:["공주·부여·청양", "Gongju · Buyeo · Cheongyang"], west:["서산·홍성", "Seosan · Hongseong"] },
-    today:[["북쪽 (천안·아산)", "North (Cheonan, Asan)", "cheonan"], ["백제 옛 도읍 (공주·부여)과 청양", "Old Baekje capitals (Gongju, Buyeo) and Cheongyang", "gongju"], ["서쪽 (서산·홍성)", "West (Seosan, Hongseong)", "west"]],
+    areas:{ cheonan:["천안·아산", "Cheonan · Asan"], gongju:["공주·부여·청양", "Gongju · Buyeo · Cheongyang"], west:["서산·홍성·당진", "Seosan · Hongseong · Dangjin"], south:["보령·서천·금산", "Boryeong · Seocheon · Geumsan"] },
+    today:[["북쪽 (천안·아산)", "North (Cheonan, Asan)", "cheonan"], ["백제 옛 도읍 (공주·부여)과 청양", "Old Baekje capitals (Gongju, Buyeo) and Cheongyang", "gongju"], ["서쪽 (서산·홍성·당진)", "West (Seosan, Hongseong, Dangjin)", "west"], ["남쪽 (보령·서천·금산)", "South (Boryeong, Seocheon, Geumsan)", "south"]],
     /* 출발지 좌표는 역이나 시내 가운데의 대략적인 위치 (직선거리 계산에만 씀) */
     starts:[["천안역", "Cheonan Station", 36.8100, 127.1460], ["천안아산역 (KTX)", "Cheonan-Asan Station (KTX)", 36.7944, 127.1046], ["공주 시내 (공산성)", "Central Gongju (Gongsanseong)", 36.4620, 127.1250], ["부여 시내", "Central Buyeo", 36.2750, 126.9100], ["서산 터미널", "Seosan Bus Terminal", 36.7800, 126.4600]] },
   { id:"jeonbuk", code:"35", ko:"전북", en:"Jeonbuk", at:[35.75, 127.1], K:.81, checked:"2026년 12월 17일",
