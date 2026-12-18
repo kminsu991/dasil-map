@@ -10,7 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 차 추천 도우미 대화창. 내 컴퓨터의 테스트 서버(http://localhost:8123)로 열 때만 AI가 답합니다.
+/* 차 추천 도우미 대화창. 내 컴퓨터의 테스트 서버(http://localhost:8123)로 열면 AI가 답하고,
+   공개 웹이나 AI가 답하지 못할 때는 찻집 자료만 보고 정해진 질문으로 고르는 규칙 도우미가 답합니다.
    AI가 읽는 자료: AI 추천 시험/테스트 서버/teahouses.json, AI가 지킬 규칙: AI 추천 시험/챗봇 규칙.txt */
 body{display:flex;flex-direction:column;height:100dvh}
 .chat-head{flex:none;padding:16px max(20px,calc((100% - 760px)/2)) 14px;background:var(--sea);color:var(--paper)}
@@ -133,22 +134,24 @@ function ease(h) {
   return h.book ? `<span class="ease book">예약하고 가요${park}</span>` : `<span class="ease">예약 없이 바로 가요${park}</span>`;
 }
 const where = h => { const p = PMAP[h.prov]; return p ? p.ko + " " + ((p.areas?.[h.region] || [])[0] || "") : ""; };
-function course(answer) {
+function course(answer, kind = "ai") { // kind: ai, rule (규칙 코스), find (규칙 찻집 찾기)
   const lines = answer.split("\n").map(l => l.trim()).filter(Boolean);
-  if (!/^코스\s*\|/.test(lines[0] || "")) return false;
+  if (!/^(코스|찾기)\s*\|/.test(lines[0] || "")) return false;
+  const isFind = /^찾기/.test(lines[0]);
   const cond = lines[0].split("|").slice(1).map(s => s.trim()).filter(Boolean);
   const stops = lines.filter(l => /^\d+\s*\|/.test(l)).map(l => l.split("|").map(s => s.trim()));
   const memo = lines.filter(l => /^메모\s*\|/.test(l)).map(l => l.split("|").slice(1).join(" ").trim());
   if (!stops.length) return false;
   const row = document.createElement("div"); row.className = "row bot";
-  row.innerHTML = `<div class="ava">${CUP}</div><section class="course" aria-label="추천 코스">
+  row.innerHTML = `<div class="ava">${CUP}</div><section class="course" aria-label="${isFind ? "추천 찻집" : "추천 코스"}">
     <p class="sum"><span>내 조건</span>${cond.map(c => `<span class="tag">${esc(c)}</span>`).join("")}<span class="chosen" hidden>정한 코스</span></p>
     <ol>${stops.map(([n, name, why]) => { const h = LIST.find(x => x.name === name);
       return `<li class="ccard"><span class="no" aria-label="${esc(n)}번째">${esc(n)}</span><div>
-        <h3>${esc(name)}</h3>${h ? `<p class="meta">${esc(where(h))} · ${h.hours.join("~")}</p>` : ""}${ease(h)}
+        <h3>${esc(name)}</h3>${h ? `<p class="meta">${esc(where(h))} · ${openOn(h) ? "오늘 " + hoursOn(h, today().day) : "오늘은 쉬어요"}</p>` : ""}${ease(h)}
         ${why ? `<p class="why">${esc(why)}</p>` : ""}</div></li>`; }).join("")}</ol>
     ${memo.map(m => `<p class="memo">${esc(m)}</p>`).join("")}
-    <div class="acts"><button type="button" class="main">이 코스로 정하기</button><button type="button">조건 바꾸기</button></div></section>`;
+    ${isFind ? "" : `<div class="acts"><button type="button" class="main">이 코스로 정하기</button><button type="button">조건 바꾸기</button></div>`}</section>`;
+  if (isFind) { log.appendChild(row); log.scrollTop = log.scrollHeight; return true; }
   const [pick, change] = row.querySelectorAll(".acts button"), box = row.querySelector(".course");
   pick.onclick = () => {
     if (busy) return;
@@ -178,20 +181,165 @@ async function ask(question) {
   }
   throw new Error("late");
 }
+/* ---------- 규칙 도우미: AI가 없을 때 (공개 웹) 또는 AI가 답하지 못할 때 ----------
+   찻집 자료(data*.js)만 보고 정해진 질문으로 찻집이나 코스를 골라요. 자료에 없는 것은 말하지 않아요. */
+const ANY = "상관없어요", YES = "네, 알려 주세요", NO = "괜찮아요";
+const TEAK = { green: "녹차·말차", black: "홍차·밀크티", dark: "보이차·우롱차", herb: "꽃차·블렌딩", hanbang: "쌍화차·대추차" };
+const MOODK = { field: "차밭", hanok: "한옥·전통", garden: "정원", view: "전망·바다", exotic: "이국적", neat: "단정한 실내" };
+const WORDS = {
+  tea: { green: /녹차|말차|호지/, black: /홍차|밀크티|얼그레이/, dark: /보이차|우롱|중국차|푸얼/, herb: /꽃차|허브|블렌딩/, hanbang: /쌍화|대추|한방|생강차/ },
+  mood: { field: /차밭/, hanok: /한옥|전통/, garden: /정원|마당/, view: /전망|바다|뷰|경치/, exotic: /이국|이색/, neat: /단정|깔끔|실내/ },
+  move: { "자가용·렌터카": /자가용|렌터카|렌트|자동차|운전|차로|차 타/, "버스·택시": /버스|택시|대중교통|지하철/, "걸어서": /걸어|도보|걷/ },
+  time: { "1~2시간": /1\s*~?\s*2\s*시간|한두\s*시간|잠깐|짧게/, "반나절": /반나절|오전|오후/, "하루": /하루|종일/ },
+  who: { "혼자": /혼자|홀로/, "둘이": /둘이|커플|연인|부부|데이트/, "가족": /가족|아이|부모|엄마|아빠/, "친구": /친구|동료|여럿/ }
+};
+let R = null, lastCourse = null; // R: 지금 묻는 중인 조건 { mode, prov, tea, mood, move, time, n, who, area, ready, alt }
+const provOf = text => {
+  const t = text.replace(/\s/g, "");
+  if (/전남|광주|전라남/.test(t)) return "jeonnam";
+  const p = Object.values(PMAP).find(p => t.includes(p.ko) || t.includes(p.en.toLowerCase()));
+  return p?.id || null;
+};
+const keyOf = (map, text) => Object.keys(map).find(k => map[k].test(text)) || null;
+const areasOf = prov => { const a = PMAP[prov]?.areas || {}; const used = new Set(LIST.filter(h => h.prov === prov).map(h => h.region)); return Object.keys(a).filter(k => used.has(k)); };
+const STEPS = {
+  find: [
+    { key: "prov", ask: () => "어느 지역의 찻집을 찾으세요?", opts: () => Object.values(PMAP).map(p => p.ko), hear: t => provOf(t) },
+    { key: "tea", ask: () => "어떤 차를 마시고 싶으세요?", opts: () => [...Object.values(TEAK), ANY], hear: t => keyOf(WORDS.tea, t) },
+    { key: "mood", ask: () => "어떤 분위기가 좋으세요?", opts: () => [...Object.values(MOODK), ANY], hear: t => keyOf(WORDS.mood, t) }
+  ],
+  course: [
+    { key: "prov", ask: () => "어느 지역에서 다니세요?", opts: () => Object.values(PMAP).map(p => p.ko), hear: t => provOf(t) },
+    { key: "move", ask: () => "무엇을 타고 다니세요?", opts: () => Object.keys(WORDS.move), hear: t => keyOf(WORDS.move, t) },
+    { key: "time", ask: () => "시간은 얼마나 있으세요?", opts: () => Object.keys(WORDS.time), hear: t => keyOf(WORDS.time, t) },
+    { key: "who", ask: () => "누구와 함께 가세요?", opts: () => Object.keys(WORDS.who), hear: t => keyOf(WORDS.who, t) },
+    { key: "area", only: c => c.move !== "자가용·렌터카", ask: () => "어느 지역에서 출발하세요?", opts: c => [...areasOf(c.prov).map(k => PMAP[c.prov].areas[k][0]), ANY],
+      hear: (t, c) => areasOf(c.prov).find(k => PMAP[c.prov].areas[k][0].split("·").some(w => t.includes(w))) || null }
+  ]
+};
+const START = ["찻집 찾기", "코스 짜기"];
+/* 오늘 갈 수 있는지: 쉬는 날, 영업 확인이 필요한 요일, 이전한 곳은 빼요 */
+function today() { const d = new Date(Date.now() + 9 * 3600e3); return { day: d.getUTCDay(), date: d.toISOString().slice(0, 10) }; }
+const openOn = (h, t = today()) => !h.closed.includes(t.day) && !(h.ask || []).includes(t.day) && !(h.until && t.date > h.until);
+const hoursOn = (h, day) => (h.except?.[day] || h.hours).join("~");
+const firstLine = h => h.desc.split(/(?<=[.다요])\s/)[0];
+/* 이름을 물으면 자료에 있는 기본 정보만 알려 줘요 (확인이 필요한 시간 메모는 빼요) */
+function aboutHouse(text) {
+  const t = text.replace(/\s/g, "");
+  const h = [...LIST].sort((a, b) => b.name.length - a.name.length).find(h => t.includes(h.name.replace(/\s/g, "")));
+  if (!h) return false;
+  const days = "일월화수목금토", closed = h.closed.length ? h.closed.map(d => days[d]).join("·") + "요일에 쉬어요" : "쉬는 요일은 적혀 있지 않아요";
+  const lines = [`${h.name}은 ${where(h)}, ${h.addr}에 있어요.`, `여는 시간은 ${h.hours.join("~")}이고 ${closed}.`, `전화는 ${h.tel}이에요. ${h.book ? "예약하고 가야 하는 곳으로 적혀 있어요." : "예약 없이 갈 수 있는 곳으로 적혀 있어요."}`];
+  if (h.ask?.length) lines.push(`${h.ask.map(d => days[d]).join("·")}요일 영업은 저장된 정보로는 확실히 말씀드리기 어려워요.`);
+  add("bot", lines.join("\n"));
+  const menu = h.menu.filter(m => !/확인 필요/.test(m)).slice(0, 3);
+  if (menu.length) add("bot", "메뉴: " + menu.join(", "));
+  return true;
+}
+function ruleAsk() {
+  const steps = STEPS[R.mode], step = steps.find(s => !(s.key in R) && (!s.only || s.only(R)));
+  if (step) { R.wait = step.key; add("bot", step.ask(R)); quick(step.opts(R)); return; }
+  R.wait = null; pickRule();
+}
+function ruleHear(text) {
+  if (R?.ready) { // "추천하는 곳을 알려드릴까요?"에 대한 답
+    if (/^(네|응|좋|알려|예|yes|ok)/i.test(text.trim())) showRule(); else { add("bot", "알겠어요."); R = null; quick(START); }
+    return;
+  }
+  if (/조건\s*바꾸기/.test(text) && lastCourse) { R = { mode: "course", prov: lastCourse.prov }; add("bot", "다른 조건으로 다시 골라 드릴게요."); ruleAsk(); return; }
+  if (!R && /와이파이|wifi|콘센트|반려|강아지|애견|키즈|유모차|휠체어|노선|날씨|입장료|주차\s*요금|할인|쿠폰/i.test(text)) { add("bot", "저장된 정보에는 없어요."); quick(START); return; }
+  if (!R && aboutHouse(text)) return;
+  if (!R) {
+    if (/코스|일정|어디부터|묶어|돌아/.test(text)) R = { mode: "course" };
+    else if (/찾|추천|있어|어디|알려|찻집/.test(text) || provOf(text) || keyOf(WORDS.tea, text) || keyOf(WORDS.mood, text)) R = { mode: "find" };
+    else { add("bot", "저장된 정보에는 없어요. 찻집을 찾거나 코스를 짜 드릴 수 있어요."); quick(START); return; }
+  }
+  // 글에서 알아들을 수 있는 조건을 모두 채워요. 지금 묻던 조건을 못 알아들으면 다시 물어요
+  const waiting = R.wait;
+  const m = text.match(/(\d+)\s*(분|시간)/);
+  if (R.mode === "course" && m && !("time" in R)) { const hr = m[2] === "분" ? m[1] / 60 : +m[1]; R.time = m[0].replace(/\s+/g, ""); R.n = hr <= 2 ? 1 : hr <= 5 ? 2 : 3; }
+  for (const s of STEPS[R.mode]) {
+    if (s.key in R) continue;
+    if (s.key === waiting && s.key !== "prov" && text.trim() === ANY) { R[s.key] = null; continue; }
+    if (s.key === "area" && !R.prov) continue;
+    const v = s.hear(text, R); if (v) R[s.key] = v;
+  }
+  if (waiting && !(waiting in R)) { add("bot", "보기에서 골라 주세요."); }
+  ruleAsk();
+}
+function pickRule() {
+  const c = R, t = today(), inProv = LIST.filter(h => h.prov === c.prov), prov = PMAP[c.prov].ko;
+  const score = h => (openOn(h, t) ? 4 : 0) + (c.who === "혼자" && h.solo ? 3 : 0) + (h.quiet === "quiet" ? 1 : 0) + (c.move === "자가용·렌터카" && h.park === "yes" ? 1 : 0) - (h.book ? 1 : 0);
+  let pool = [], why = "";
+  if (c.mode === "find") {
+    // 차 종류와 분위기가 다 맞는 곳이 없으면 분위기를, 그래도 없으면 차 종류까지 빼고 찾아요
+    const fit = (h, loose) => (loose > 1 || !c.tea || h.tea.includes(c.tea)) && (loose > 0 || !c.mood || h.mood.includes(c.mood));
+    for (const loose of [0, 1, 2]) { pool = inProv.filter(h => fit(h, loose)); if (pool.length) { if (loose) why = `${prov}에는 ` + (loose === 1 ? `${MOODK[c.mood]} 분위기${c.tea ? `이면서 ${TEAK[c.tea]} 차를 내는` : "인"} 곳이 없어요.` : `${TEAK[c.tea]} 차를 내는 곳이 없어요.`); break; } }
+  } else {
+    pool = inProv.filter(h => openOn(h, t) && (!c.area || h.region === c.area));
+    if (!pool.length && c.area) { pool = inProv.filter(h => openOn(h, t)); why = `${PMAP[c.prov].areas[c.area][0]}에는 오늘 갈 수 있는 찻집이 없어요.`; }
+  }
+  pool.sort((a, b) => score(b) - score(a) || LIST.indexOf(a) - LIST.indexOf(b));
+  c.pool = pool; c.ready = true;
+  if (!pool.length) { add("bot", `오늘 ${prov}에서 갈 수 있는 찻집이 저장된 정보에 없어요. 다른 지역으로 다시 찾아볼까요?`); R = null; quick(START); return; }
+  if (why) { if (c.mode === "course") c.area = null; add("bot", `조건에 맞는 찻집이 저장된 정보에 없어요. ${why}\n가까운 대안이 있어요. 추천하는 곳을 알려드릴까요?`); }
+  else add("bot", c.mode === "course" ? "조건에 맞는 코스를 골랐어요. 추천하는 곳을 알려드릴까요?" : `조건에 맞는 찻집이 ${prov}에 ${pool.length}곳 있어요. 추천하는 곳을 알려드릴까요?`);
+  quick([YES, NO]);
+}
+function showRule() {
+  const c = R; R = null;
+  if (c.mode === "find") {
+    const picks = c.pool.slice(0, 3), t = today();
+    const tags = [PMAP[c.prov].ko, c.tea ? TEAK[c.tea] : "", c.mood ? MOODK[c.mood] : ""].filter(Boolean).join("|");
+    course(`찾기|${tags}\n` + picks.map((h, i) => `${i + 1}|${h.name}|${firstLine(h)}`).join("\n") + (picks.some(h => !openOn(h, t)) ? "\n메모|오늘 쉬는 곳도 있어요. 카드의 시간 옆을 확인해 주세요." : ""), "find");
+  } else {
+    const n = c.n || { "1~2시간": 1, "반나절": 2, "하루": 3 }[c.time] || 2;
+    let picks;
+    if (c.move === "자가용·렌터카" || c.area) { // 가까운 곳끼리 묶어요
+      picks = [c.pool[0]];
+      const near = (a, b) => Math.hypot(a.lat - b.lat, (a.lng - b.lng) * .8);
+      while (picks.length < n) { const rest = c.pool.filter(h => !picks.includes(h)); if (!rest.length) break; rest.sort((a, b) => near(a, picks[0]) - near(b, picks[0])); picks.push(rest[0]); }
+    } else { // 버스·택시, 걸어서인데 출발 지역을 정하지 않았으면 한 지역 안에서만 묶어요
+      const groups = Object.values(Object.groupBy ? Object.groupBy(c.pool, h => h.region) : c.pool.reduce((g, h) => ((g[h.region] ||= []).push(h), g), {}));
+      groups.sort((a, b) => Math.min(b.length, n) - Math.min(a.length, n));
+      picks = groups[0].slice(0, n);
+    }
+    const t = today();
+    picks.sort((a, b) => (a.except?.[t.day] || a.hours)[1].localeCompare((b.except?.[t.day] || b.hours)[1])); // 일찍 닫는 곳부터
+    const memo = [];
+    if (picks.length < n) memo.push(`조건에 맞는 곳이 ${picks.length}곳이라 ${picks.length}곳만 골랐어요.`);
+    if (c.who && c.who !== "혼자") memo.push(`${c.who}에게 맞는지는 저장된 정보에 없어서 따로 고려하지 않았어요.`);
+    memo.push("이동 시간과 거리는 저장된 정보에 없어요.");
+    lastCourse = c;
+    course([`코스|${PMAP[c.prov].ko}|${c.move || "상관없음"}|${c.time || "상관없음"}|${c.who || "상관없음"}`, ...picks.map((h, i) => `${i + 1}|${h.name}|${firstLine(h)}`), ...memo.map(m => "메모|" + m)].join("\n"), "rule");
+  }
+  quick(START);
+}
+
 async function talk(question) {
-  if (!question || busy || !ON) return;
+  if (!question || busy) return;
   document.querySelectorAll(".quick").forEach(x => x.remove()); lockCards();
   busy = true; send.disabled = true; q.value = "";
   add("me", question);
   const wait = add("bot", "생각하는 중…", "think");
   try {
+    if (!AI_ON) { // 규칙 도우미
+      await new Promise(r => setTimeout(r, 450));
+      wait.remove(); turns.push({ role: "user", text: question });
+      if (question === "찻집 찾기") { R = { mode: "find" }; ruleAsk(); }
+      else if (question === "코스 짜기") { R = { mode: "course" }; ruleAsk(); }
+      else ruleHear(question);
+      return;
+    }
     const answer = await ask(question);
     wait.remove(); if (!course(answer)) add("bot", answer);
     turns.push({ role: "user", text: question }, { role: "bot", text: answer });
-    if (!/^코스\s*\|/.test(answer) && !choices(answer) && /(알려\s?드릴까요\??|recommend\?)\s*$/i.test(answer)) quick(["네, 알려 주세요", "괜찮아요"]);
+    if (!/^코스\s*\|/.test(answer) && !choices(answer) && /(알려\s?드릴까요\??|recommend\?)\s*$/i.test(answer)) quick([YES, NO]);
   } catch (e) {
     wait.remove(); turns.push({ role: "user", text: question });
-    add("bot", "지금은 답하지 못했어요. 잠시 뒤에 다시 물어봐 주세요.", "note");
+    AI_ON = false; // 이제부터 규칙 도우미로 이어 가요
+    add("bot", "AI가 지금 답하지 못해서, 정해진 질문으로 찻집을 골라 드릴게요.", "note");
+    quick(START);
   } finally { busy = false; send.disabled = false; q.focus(); }
 }
 
@@ -205,15 +353,13 @@ async function loadData() {
   $("sub").textContent = `다실 지도에 저장된 찻집 ${LIST.length}곳의 정보로만 답해요.`;
 }
 
+let AI_ON = ON;
 add("bot", "안녕하세요, 차 추천 도우미예요. 궁금한 찻집을 물어보세요.");
-if (ON) {
-  quick(["예약 없이 갈 수 있는 한옥 찻집 있어요?", "서울 찻집 코스 짜 주세요"]);
-  loadData().catch(() => {});
-  q.focus();
-} else {
-  add("bot", "이 대화창은 시험 중이에요. 내 컴퓨터의 테스트 서버(http://localhost:8123/chat.html)로 열었을 때만 답할 수 있어요.", "note");
-  q.disabled = true; send.disabled = true;
-}
+loadData().then(() => {
+  if (AI_ON) quick(["예약 없이 갈 수 있는 한옥 찻집 있어요?", "서울 찻집 코스 짜 주세요"]);
+  else { add("bot", "찻집 이름을 쓰거나, 아래에서 골라 주세요. 정해진 질문으로 찻집과 코스를 골라 드려요."); quick(START); }
+}).catch(() => { add("bot", "찻집 정보를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.", "note"); q.disabled = true; send.disabled = true; });
+q.focus();
 $("f").addEventListener("submit", e => { e.preventDefault(); talk(q.value.trim()); });
 </script>
 </body>
