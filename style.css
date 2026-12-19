@@ -235,3 +235,11 @@ header.top .install{white-space:nowrap}
 @media(max-width:860px){#mine{grid-template-columns:minmax(0,1fr);min-height:0}}
 .ncount{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:#22282a;font-size:13px;font-weight:700;text-align:center;line-height:22px}
 @media(max-width:480px){.wideonly{display:none}.top{padding:0 10px}.brand{font-size:19px}nav a{padding:10px 5px;font-size:14px}#lang{margin-left:4px;padding:0 8px;font-size:14px}.ncount{min-width:18px;line-height:18px;padding:0 4px;font-size:12px}}
+/* 저장한 이미지 보기 */
+#mshot .shotwrap{padding:20px 22px 22px}
+.shothead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.shothead h2{font-size:22px}
+#mshot .x{min-width:44px;min-height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
+#shotBody img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.shotbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.shotbtns .btn{cursor:pointer;font:inherit;font-weight:500}

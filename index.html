@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="다실 지도">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261219a">
 </head>
 <body>
 <header class="top">
@@ -108,8 +108,8 @@
   <section class="lead-in">
     <h1 id="mTitle" tabindex="-1" data-en="My teahouses">내 찻집</h1>
     <p data-en="Keep the teahouses you want to visit, and the ones you've been to. Your list stays in this browser on this device only, with no sign-in.">가고 싶은 찻집은 찜하고, 다녀온 찻집은 '다녀왔어요'로 남겨 두세요. 로그인 없이 이 기기의 이 브라우저에만 저장돼요.</p>
-    <p data-en="Clearing your browser data erases the list. To keep it or move it to another phone, save it as a file.">브라우저 기록을 지우면 목록도 지워져요. 다른 휴대폰으로 옮기거나 보관하려면 파일로 저장하세요.</p>
-    <div class="mfile"><button class="btn" id="mSave" type="button" data-en="Save as a file">파일로 저장</button><label class="btn"><span data-en="Open a saved file">저장한 파일 불러오기</span><input id="mFile" type="file" accept=".json,application/json" hidden></label></div>
+    <p data-en="Clearing your browser data erases the list. To keep it, save it as an image.">브라우저 기록을 지우면 목록도 지워져요. 보관하려면 이미지로 저장하세요.</p>
+    <div class="mfile"><button class="btn" id="mSave" type="button" data-en="Save as an image">이미지로 저장</button><button class="btn" id="mOpen" type="button" data-en="View saved image">저장한 이미지 보기</button></div>
     <p id="mMsg" role="status"></p>
   </section>
   <section class="plan">
@@ -124,32 +124,43 @@
 </main>
 
 <dialog id="detail" aria-labelledby="dName"></dialog>
+<dialog id="mshot" aria-labelledby="shotTitle">
+  <div class="shotwrap">
+    <div class="shothead"><h2 id="shotTitle" data-en="Saved image">저장한 이미지</h2><button type="button" class="x" data-close aria-label="닫기" data-at="aria-label" data-en="Close">×</button></div>
+    <div id="shotBody"></div>
+    <div class="shotbtns">
+      <button type="button" class="btn main" id="shotAdd" hidden data-en="Add this list to My teahouses">이 그림의 목록을 내 찻집에 더하기</button>
+      <label class="btn"><span data-en="Open another image">다른 이미지 열기</span><input id="shotFile" type="file" accept="image/png,image/*" hidden></label>
+      <button type="button" class="btn" data-close data-en="Close">닫기</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="shot" aria-labelledby="sName"></dialog>
 
-<script src="data.js?v=20261218b"></script>
-<script src="data-seoul.js?v=20261218b"></script>
-<script src="data-jeonnam.js?v=20261218b"></script>
-<script src="data-gyeongnam.js?v=20261218b"></script>
-<script src="data-busan.js?v=20261218b"></script>
-<script src="data-gyeongbuk.js?v=20261218b"></script>
-<script src="data-jeonbuk.js?v=20261218b"></script>
-<script src="data-daegu.js?v=20261218b"></script>
-<script src="data-ulsan.js?v=20261218b"></script>
-<script src="data-gyeonggi.js?v=20261218b"></script>
-<script src="data-incheon.js?v=20261218b"></script>
-<script src="data-gangwon.js?v=20261218b"></script>
-<script src="data-chungbuk.js?v=20261218b"></script>
-<script src="data-chungnam.js?v=20261218b"></script>
-<script src="data-daejeon.js?v=20261218b"></script>
-<script src="data-sejong.js?v=20261218b"></script>
-<script src="data-gyeongnam-more.js?v=20261218b"></script>
-<script src="data-seoul-more.js?v=20261218b"></script>
-<script src="data-jeonnam-more.js?v=20261218b"></script>
-<script src="korea.js?v=20261218b"></script>
-<script src="regions.js?v=20261218b"></script>
-<script src="en.js?v=20261218b"></script>
-<script src="art.js?v=20261218b"></script>
-<script src="app.js?v=20261218b"></script>
-<script src="install.js?v=20261218b"></script>
+<script src="data.js?v=20261219a"></script>
+<script src="data-seoul.js?v=20261219a"></script>
+<script src="data-jeonnam.js?v=20261219a"></script>
+<script src="data-gyeongnam.js?v=20261219a"></script>
+<script src="data-busan.js?v=20261219a"></script>
+<script src="data-gyeongbuk.js?v=20261219a"></script>
+<script src="data-jeonbuk.js?v=20261219a"></script>
+<script src="data-daegu.js?v=20261219a"></script>
+<script src="data-ulsan.js?v=20261219a"></script>
+<script src="data-gyeonggi.js?v=20261219a"></script>
+<script src="data-incheon.js?v=20261219a"></script>
+<script src="data-gangwon.js?v=20261219a"></script>
+<script src="data-chungbuk.js?v=20261219a"></script>
+<script src="data-chungnam.js?v=20261219a"></script>
+<script src="data-daejeon.js?v=20261219a"></script>
+<script src="data-sejong.js?v=20261219a"></script>
+<script src="data-gyeongnam-more.js?v=20261219a"></script>
+<script src="data-seoul-more.js?v=20261219a"></script>
+<script src="data-jeonnam-more.js?v=20261219a"></script>
+<script src="korea.js?v=20261219a"></script>
+<script src="regions.js?v=20261219a"></script>
+<script src="en.js?v=20261219a"></script>
+<script src="art.js?v=20261219a"></script>
+<script src="app.js?v=20261219a"></script>
+<script src="install.js?v=20261219a"></script>
 </body>
 </html>

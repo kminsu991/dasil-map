@@ -426,22 +426,114 @@ function showMine() {
 }
 $("mQ").addEventListener("input", showMine);
 $("mForm").addEventListener("submit", e => e.preventDefault());
-/* 다른 기기로 옮기거나 지워질 때를 대비해 파일로 저장하고 불러오기 */
+/* ---------- 내 찻집을 그림(PNG)으로 저장하고 다시 보기 ----------
+   - 이미지로 저장: 찜한 곳과 다녀온 곳을 그림으로 그려 내려받아요. 마지막 그림은 이 기기에도 보관해요(localStorage "mineShot").
+   - 저장한 이미지 보기: 마지막으로 저장한 그림을 보여 줘요. 다른 그림 파일을 골라 볼 수도 있어요.
+   그림 파일 안에는 목록(찻집 id와 날짜)이 글자로 함께 들어 있어서, 그 그림으로 목록을 되살릴 수 있어요. */
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (const b of u8) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+/* PNG 안에 tEXt 칸("dasil-map")으로 목록을 넣고, 꺼내기 */
+function pngPut(buf, text) {
+  const u8 = new Uint8Array(buf), body = new TextEncoder().encode("dasil-map\0" + text);
+  const chunk = new Uint8Array(12 + body.length), dv = new DataView(chunk.buffer);
+  dv.setUint32(0, body.length); chunk.set([116, 69, 88, 116], 4); chunk.set(body, 8);
+  dv.setUint32(8 + body.length, crc32(chunk.subarray(4, 8 + body.length)));
+  const at = 33; // PNG 표시 8바이트 + IHDR 칸 25바이트 뒤
+  const out = new Uint8Array(u8.length + chunk.length); out.set(u8.subarray(0, at)); out.set(chunk, at); out.set(u8.subarray(at), at + chunk.length);
+  return out;
+}
+function pngGet(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer);
+  if (u8.length < 8 || u8[1] !== 80 || u8[2] !== 78 || u8[3] !== 71) return null;
+  for (let i = 8; i + 12 <= u8.length;) {
+    const len = dv.getUint32(i), type = String.fromCharCode(...u8.subarray(i + 4, i + 8));
+    if (type === "tEXt") { const t = new TextDecoder("latin1").decode(u8.subarray(i + 8, i + 8 + len)); if (t.startsWith("dasil-map\0")) return t.slice(10); }
+    if (type === "IEND") break;
+    i += 12 + len;
+  }
+  return null;
+}
+function drawShot() {
+  const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+  const by = id => HOUSES.find(h => h.id === id);
+  const fav = MINE.fav.map(by), been = Object.entries(MINE.been).sort((a, b) => b[1] < a[1] ? -1 : 1).map(([id, d]) => [by(id), d]);
+  const W = 1080, pad = 72, row = 84, sans = v("--sans"), serif = v("--serif");
+  const H = 320 + 110 + Math.max(fav.length, 1) * row + 110 + Math.max(been.length, 1) * row + 120;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const cut = (t, w) => { if (g.measureText(t).width <= w) return t; while (t && g.measureText(t + "…").width > w) t = t.slice(0, -1); return t + "…"; };
+  g.fillStyle = v("--paper"); g.fillRect(0, 0, W, H);
+  g.fillStyle = v("--deep"); g.fillRect(0, 0, W, 240);
+  g.fillStyle = v("--gold"); g.font = `600 28px ${sans}`; g.fillText(L("다실 지도", "Dasil Map"), pad, 90);
+  g.fillStyle = "#f3f4ef"; g.font = `700 64px ${serif}`; g.fillText(L("내 찻집", "My teahouses"), pad, 170);
+  g.fillStyle = "#c9d6d6"; g.font = `400 26px ${sans}`; g.fillText(L(`${dateText(today())}에 저장`, `Saved ${dateText(today())}`), pad, 214);
+  let y = 320;
+  const section = (title, items, sub, none) => {
+    g.fillStyle = v("--sea"); g.font = `700 38px ${serif}`; g.fillText(title, pad, y); y += 30;
+    g.fillStyle = v("--line"); g.fillRect(pad, y, W - pad * 2, 2); y += 20;
+    if (!items.length) { g.fillStyle = v("--soft"); g.font = `400 28px ${sans}`; g.fillText(none, pad, y + 44); y += row; }
+    items.forEach((it, i) => {
+      const h = Array.isArray(it) ? it[0] : it;
+      g.fillStyle = v("--ink"); g.font = `600 32px ${sans}`; g.fillText(cut(`${i + 1}. ${h.name}`, 600), pad, y + 40);
+      g.fillStyle = v("--soft"); g.font = `400 24px ${sans}`;
+      const right = sub(it); g.fillText(cut(right, 300), W - pad - Math.min(g.measureText(right).width, 300), y + 40);
+      g.fillText(cut(provName(h.prov) + " · " + areaName(h), 600), pad + 34, y + 72);
+      y += row;
+    });
+    y += 90;
+  };
+  section(L(`찜한 곳 ${fav.length}곳`, `Saved (${fav.length})`), fav, () => "", L("아직 찜한 곳이 없어요.", "No saved teahouses yet."));
+  section(L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`), been, it => dateText(it[1]), L("아직 다녀온 곳이 없어요.", "No visits yet."));
+  g.fillStyle = v("--soft"); g.font = `400 22px ${sans}`; g.fillText("kminsu991.github.io/dasil-map", pad, H - 50);
+  return c;
+}
+const keepShot = (url, date) => { try { localStorage.setItem("mineShot", JSON.stringify({ url, date })); return true; } catch { return false; } };
 $("mSave").onclick = () => {
-  const list = { app: "dasil-map", saved: today(), fav: MINE.fav, been: MINE.been };
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(list, null, 1)], { type: "application/json" }));
-  a.download = `dasil-map-my-list-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const c = drawShot();
+  c.toBlob(async blob => {
+    const data = JSON.stringify({ saved: today(), fav: MINE.fav, been: MINE.been });
+    const png = new Blob([pngPut(await blob.arrayBuffer(), data)], { type: "image/png" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(png); a.download = `dasil-map-my-list-${today()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(png); });
+    $("mMsg").textContent = keepShot(url, today())
+      ? L("이미지로 저장했어요. '저장한 이미지 보기'로 언제든 다시 볼 수 있어요.", "Saved as an image. Tap View saved image to see it again.")
+      : L("이미지로 내려받았어요. 그림이 커서 이 기기에는 보관하지 못했어요.", "Downloaded the image. It was too large to keep on this device.");
+  }, "image/png");
 };
-$("mFile").onchange = async e => {
+/* 저장한 그림 보여 주기 */
+const shotDlg = $("mshot");
+shotDlg.addEventListener("click", e => { if (e.target === shotDlg || e.target.closest("[data-close]")) shotDlg.close(); });
+let shotData = null;
+function showShot(url, date, data) {
+  shotData = data;
+  $("shotBody").innerHTML = url
+    ? `<p class="mnote">${date ? L(`${dateText(date)}에 저장한 이미지예요.`, `Image saved ${dateText(date)}.`) : ""}</p><img src="${url}" alt="${L("저장한 내 찻집 목록 그림", "Saved image of my teahouse list")}">`
+    : `<p>${L("아직 저장한 이미지가 없어요. 먼저 '이미지로 저장'을 눌러 주세요.", "No saved image yet. Tap Save as an image first.")}</p>`;
+  $("shotAdd").hidden = !data;
+  if (!shotDlg.open) shotDlg.showModal();
+}
+const listIn = buf => { let d = null; try { d = JSON.parse(pngGet(buf)); } catch {} return d && Array.isArray(d.fav) && d.been && typeof d.been === "object" ? d : null; };
+$("mOpen").onclick = () => {
+  let s = null; try { s = JSON.parse(localStorage.getItem("mineShot")); } catch {}
+  let data = null; try { data = listIn(Uint8Array.from(atob(s.url.split(",")[1]), c => c.charCodeAt(0)).buffer); } catch {}
+  showShot(s?.url, s?.date, data);
+};
+$("shotFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  let got; try { got = JSON.parse(await f.text()); } catch { got = null; }
-  if (!got || got.app !== "dasil-map" || !Array.isArray(got.fav) || typeof got.been !== "object") { $("mMsg").textContent = L("다실 지도에서 저장한 파일이 아니에요.", "This isn't a file saved from Dasil Map."); return; }
-  const fav = got.fav.filter(id => typeof id === "string" && known(id)), been = Object.entries(got.been || {}).filter(([id, d]) => known(id) && /^\d{4}-\d{2}-\d{2}$/.test(d));
+  if (!/^image\//.test(f.type)) return showShot(null);
+  const buf = await f.arrayBuffer();
+  const data = listIn(buf);
+  showShot(URL.createObjectURL(new Blob([buf], { type: f.type })), data?.saved, data);
+};
+/* 그림 안에 든 목록을 내 찻집에 더하기 (이미 있는 것은 그대로) */
+$("shotAdd").onclick = () => {
+  if (!shotData) return;
   let n = 0;
-  for (const id of fav) if (!isFav(id)) { MINE.fav.push(id); n++; }
-  for (const [id, d] of been) if (!isBeen(id)) { MINE.been[id] = d; n++; }
-  saveMine(); refreshMine(); $("mMsg").textContent = L(`${n}개를 더했어요. 이미 있던 것은 그대로 두었어요.`, `Added ${n}. Items you already had were kept.`);
+  for (const id of shotData.fav) if (typeof id === "string" && known(id) && !isFav(id)) { MINE.fav.push(id); n++; }
+  for (const [id, d] of Object.entries(shotData.been)) if (known(id) && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isBeen(id)) { MINE.been[id] = d; n++; }
+  saveMine(); refreshMine(); shotDlg.close();
+  $("mMsg").textContent = L(`그림 속 목록에서 ${n}개를 더했어요. 이미 있던 것은 그대로 두었어요.`, `Added ${n} from the image. Items you already had were kept.`);
 };
 document.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
 
