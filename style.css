@@ -254,4 +254,5 @@ header.top .install{white-space:nowrap}
 .langmenu button:hover,.langmenu button:focus-visible{background:#2c465014}
 .langmenu button[aria-checked=true]{font-weight:700;color:var(--sea)}
 .langmenu button[aria-checked=true]::before{content:"✓ "}
-@media(max-width:480px){.langbox{margin-left:4px}#lang{gap:4px}#lang svg{display:none}}
+#lang{justify-content:center;min-width:44px;padding:0 9px}
+@media(max-width:480px){.langbox{margin-left:4px}#lang{min-width:44px;padding:0 9px}}
