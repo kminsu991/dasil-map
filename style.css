@@ -243,3 +243,15 @@ header.top .install{white-space:nowrap}
 #shotBody img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin-top:8px}
 .shotbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .shotbtns .btn{cursor:pointer;font:inherit;font-weight:500}
+/* 언어 고르기 (단추 하나 + 작은 메뉴) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.langbox{position:relative;align-self:center;margin-left:8px}
+#lang{display:inline-flex;align-items:center;gap:6px;margin-left:0}
+#lang[aria-expanded=true]{background:var(--sea)}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:150px;padding:6px;border-radius:8px;background:var(--sheet);box-shadow:0 8px 24px #0004;display:flex;flex-direction:column}
+.langmenu[hidden]{display:none}
+.langmenu button{min-height:44px;padding:0 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;white-space:nowrap}
+.langmenu button:hover,.langmenu button:focus-visible{background:#2c465014}
+.langmenu button[aria-checked=true]{font-weight:700;color:var(--sea)}
+.langmenu button[aria-checked=true]::before{content:"✓ "}
+@media(max-width:480px){.langbox{margin-left:4px}#lang{gap:4px}#lang svg{display:none}}

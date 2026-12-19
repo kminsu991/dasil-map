@@ -1,7 +1,15 @@
 {
 const $ = id => document.getElementById(id);
 let lang = "ko";
-const L = (ko, en) => lang === "en" ? en : ko; // 지금 언어에 맞는 글 고르기
+/* ---------- 언어 ----------
+   한국어(ko), 영어(en), 중국어 간체(zh), 일본어(ja).
+   L(한국어, 영어, 중국어, 일본어): 중국어·일본어를 따로 주지 않으면 영어 글을 zh.js·ja.js의 T 사전에서 찾아 바꿔요.
+   사전에 없으면 영어로 보여요. zh.js, ja.js는 그 언어를 고를 때만 불러와요. */
+const LANGS = { ko: ["한국어", "ko"], en: ["English", "en"], zh: ["中文(简体)", "zh-Hans"], ja: ["日本語", "ja"] };
+const PACKS = { en: EN }; // 언어별 글 묶음 (zh, ja는 불러온 뒤에 생겨요)
+const P = () => PACKS[lang] || EN;
+const tr = s => typeof s === "string" ? (P().T?.[s] ?? s) : s;
+const L = (ko, en, zh, ja) => lang === "ko" ? ko : lang === "en" ? en : lang === "zh" ? (zh ?? tr(en)) : (ja ?? tr(en));
 const MOOD = { field:"차밭", hanok:"한옥·전통", garden:"정원", view:"전망", exotic:"이국적", neat:"단정한 실내" };
 const TEA = { green:["녹차·말차","#6f8f45"], black:["홍차·밀크티","#c2512b"], dark:["보이차·우롱차","#3c2a24"], herb:["꽃차·블렌딩","#dca52c"], hanbang:["쌍화차·대추차","#8c2f3c"] };
 const QUIET = { quiet:"조용한 편", mid:"보통", busy:"붐비는 편", none:"정보 부족" };
@@ -20,7 +28,7 @@ const areaPair = h => PROV[h.prov].areas?.[h.region] || [h.region, h.region];
 const areaName = h => L(...areaPair(h));
 let cur = null; // 지금 보는 시·도. null이면 전국
 const whereText = h => (cur ? "" : provName(h.prov) + " · ") + areaName(h);
-const enDate = s => { const [y, m, d] = s.match(/\d+/g).map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+const enDate = s => { const [y, m, d] = s.match(/\d+/g).map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(L("ko", "en-GB", "zh-CN", "ja-JP"), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 const checkedOf = id => L(PROV[id].checked, enDate(PROV[id].checked));
 
 /* ---------- 영업 상태 (한국 시각) ---------- */
@@ -35,12 +43,12 @@ function status(h) {
   if (h.until && date > h.until) return ["shut", L("이전 준비 중", "Relocating")];
   if (!t) return ["shut", L("오늘 휴무", "Closed today")];
   if (h.ask?.includes(day) && min < toMin(t[1])) return ["ask", L("영업 확인 필요", "Call to confirm")];
-  if (min < toMin(t[0])) return ["open", L(`오늘 ${t[0]}에 열어요`, `Opens today at ${t[0]}`)];
-  if (min < toMin(t[1])) return ["open", L(`${t[1]}까지 열어요`, `Open until ${t[1]}`)];
+  if (min < toMin(t[0])) return ["open", L(`오늘 ${t[0]}에 열어요`, `Opens today at ${t[0]}`, `今天 ${t[0]} 开门`, `本日 ${t[0]} 開店`)];
+  if (min < toMin(t[1])) return ["open", L(`${t[1]}까지 열어요`, `Open until ${t[1]}`, `营业至 ${t[1]}`, `${t[1]} まで営業`)];
   return ["shut", L("오늘 영업 끝", "Closed for today")];
 }
 const order = { open: 0, ask: 1, shut: 2 }, openFirst = (a, b) => order[status(a)[0]] - order[status(b)[0]];
-const dayName = d => L(DAY[d] + "요일", EN.DAY[d]);
+const dayName = d => L(DAY[d] + "요일", P().DAY[d]);
 const closedText = h => h.closed.length ? L("매주 ", "Every ") + h.closed.map(dayName).join(L(", ", " and ")) : L("정기 휴무 없음", "No regular days off");
 
 /* ---------- 먹색 그림 ---------- */
@@ -109,7 +117,7 @@ function elsewhere() {
   const by = {};
   for (const h of HOUSES) if (h.prov !== cur && words[h.id].toLowerCase().replace(/\s/g, "").includes(q)) by[h.prov] = (by[h.prov] || 0) + 1;
   const list = Object.entries(by).sort((a, b) => b[1] - a[1]);
-  return list.length ? `<p class="else">${L("다른 지역에 있어요:", "Found in other regions:")} ${list.map(([p, n]) => `<button type="button" class="link" data-go="${p}">${provName(p)} ${L(n + "곳", n)}</button>`).join(" ")}</p>` : "";
+  return list.length ? `<p class="else">${L("다른 지역에 있어요:", "Found in other regions:")} ${list.map(([p, n]) => `<button type="button" class="link" data-go="${p}">${provName(p)} ${L(n + "곳", n, n + "家", n + "軒")}</button>`).join(" ")}</p>` : "";
 }
 $("list").addEventListener("click", e => {
   const b = e.target.closest("[data-go]"); if (!b) return;
@@ -118,7 +126,7 @@ $("list").addEventListener("click", e => {
 function render(fit) {
   shown = filter().sort(openFirst); // 오늘 여는 곳부터
   const any = $("q").value || $("fRegion").value || $("fMood").value || $("fTea").value || on.size;
-  $("count").textContent = any ? L(`조건에 맞는 찻집 ${shown.length}곳`, `${shown.length} ${shown.length === 1 ? "teahouse matches" : "teahouses match"}`) : L(`찻집 ${shown.length}곳`, `${shown.length} teahouses`);
+  $("count").textContent = any ? L(`조건에 맞는 찻집 ${shown.length}곳`, `${shown.length} ${shown.length === 1 ? "teahouse matches" : "teahouses match"}`, `符合条件的茶馆 ${shown.length} 家`, `条件に合う茶房 ${shown.length} 軒`) : L(`찻집 ${shown.length}곳`, `${shown.length} teahouses`, `茶馆 ${shown.length} 家`, `茶房 ${shown.length} 軒`);
   $("reset").hidden = !any;
   $("list").innerHTML = shown.length ? shown.map(h => `<li>${card(h)}</li>`).join("")
     : `<li class="empty"><h2>${L("맞는 찻집이 없어요", "No teahouses match")}</h2><p>${L("조건을 하나 빼거나 지역을 넓혀 보세요.", "Try removing a filter or choosing a wider area.")}</p>${elsewhere()}</li>`;
@@ -205,7 +213,7 @@ function drawBase() {
   landPath = $("land");
   map.classList.toggle("nation", !cur); $("finder").classList.toggle("all", !cur);
   $("zoomBox").hidden = !cur; $("legend").hidden = !cur; $("soon").textContent = "";
-  map.setAttribute("aria-label", cur ? L(`${provName(cur)} 찻집 지도. 표시를 누르면 찻집 정보가 열립니다.`, `Map of ${provName(cur)} teahouses. Select a marker to open its details.`)
+  map.setAttribute("aria-label", cur ? L(`${provName(cur)} 찻집 지도. 표시를 누르면 찻집 정보가 열립니다.`, `Map of ${provName(cur)} teahouses. Select a marker to open its details.`, `${provName(cur)}茶馆地图。点击标记可查看茶馆信息。`, `${provName(cur)}の茶房マップ。マーカーを押すと茶房の情報が開きます。`)
     : L("전국 지도. 찻집이 있는 시·도를 누르면 그 지역 지도가 열립니다.", "Map of Korea. Select a highlighted region to open its map."));
 }
 
@@ -215,8 +223,8 @@ function scale() { // 화면 1px이 지도 좌표로 얼마인지
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-const wide = s => L(1, .56) * s.length; // 한글 한 글자 너비를 1로 본 글 길이
-const placeName = s => L(s, EN.PLACES[s] || s);
+const wide = s => L(1, .56, 1, 1) * s.length; // 한글 한 글자 너비를 1로 본 글 길이
+const placeName = s => L(s, P().PLACES[s] || EN.PLACES[s] || s);
 /* 전국 지도의 시·도 이름과 찻집 수 */
 function drawNation() {
   map.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
@@ -250,7 +258,7 @@ function drawNation() {
   });
   const tags = `<g pointer-events="none">${lines}</g>` + boxes.join("") + rest.join("");
   $("names").innerHTML = ""; $("pins").innerHTML = tags; pins = [];
-  map.querySelectorAll(".prov.live").forEach(g => g.setAttribute("aria-label", L(`${provName(g.dataset.p)} 찻집 ${HOUSES.filter(h => h.prov === g.dataset.p).length}곳 보기`, `See ${provName(g.dataset.p)} teahouses`)));
+  map.querySelectorAll(".prov.live").forEach(g => g.setAttribute("aria-label", L(`${provName(g.dataset.p)} 찻집 ${HOUSES.filter(h => h.prov === g.dataset.p).length}곳 보기`, `See ${provName(g.dataset.p)} teahouses`, `查看${provName(g.dataset.p)}的茶馆`, `${provName(g.dataset.p)}の茶房を見る`)));
 }
 function drawPins() {
   if (!cur) return drawNation();
@@ -295,7 +303,8 @@ function drawPins() {
       return (DISTRICTS[PROV[cur].code] || []).filter(d => d[0]).map(d => {
         const ko = d[0].replace(/^(.+?시).+구$/, "$1"), en = /[- ]/.test(d[1]) ? d[1].replace(/[- ](si|gun|gu)\b.*$/i, "") : d[1].replace(/^([A-Z][a-z]+?)(si|gun)([a-z]*gu)?$/, "$1");
         if (seen.has(ko)) return ""; seen.add(ko);
-        return place(L(ko, en), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true);
+        const loc = P().DIST?.[cur + ":" + ko] ?? P().DIST?.[ko] ?? en; // 중국어·일본어 이름표
+        return place(L(ko, en, loc, loc), d[2][0] * K, 6000 - d[2][1], 13, "#6a7a76", [0, 22, -20], true);
       }).join("");
     })();
 
@@ -303,7 +312,7 @@ function drawPins() {
     const many = g.list.length > 1, h = g.list[0], isHot = g.list.some(a => a.id === hot);
     const z = (many ? 1.45 : 1) * (isHot ? 1.25 : 1) * u, line = isHot ? "#e0ab35" : "#fff";
     const name = g.list.map(a => a.name).join(", ");
-    return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${esc(name)}${many ? L(` ${g.list.length}곳, 확대`, `. ${g.list.length} teahouses, zoom in`) : ""}"><title>${esc(name)}</title>
+    return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${esc(name)}${many ? L(` ${g.list.length}곳, 확대`, `. ${g.list.length} teahouses, zoom in`, `，${g.list.length} 家茶馆，放大`, `、茶房 ${g.list.length} 軒、拡大`) : ""}"><title>${esc(name)}</title>
       <circle cx="${g.x}" cy="${g.y}" r="${22 * u}" fill="transparent"/>
       <ellipse cx="${g.x}" cy="${g.y + 11 * z}" rx="${11 * z}" ry="${3 * z}" fill="#16242a" opacity=".3"/>
       <g class="ring" transform="translate(${g.x} ${g.y}) scale(${z})">${cupShape(many ? "#22363e" : colorOf(h), line, 2.6)}${many ? "" : `<path d="M-3-12q-3-3 0-6M3-12q-3-3 0-6" fill="none" stroke="#53645f" stroke-width="1.5" stroke-linecap="round"/>`}</g>
@@ -337,7 +346,7 @@ function tapPin(g) {
 /* 전국 지도에서 시·도 누르기 */
 function tapProv(id) {
   if (LIVE.includes(PROV[id])) { location.hash = "#" + id; return; }
-  $("soon").textContent = L(`${provName(id)}은(는) 아직 준비 중이에요. 지금은 ${LIVE.map(p => provName(p.id)).join(", ")}의 찻집을 볼 수 있어요.`, `${provName(id)} is coming soon. For now you can see teahouses in ${LIVE.map(p => provName(p.id)).join(" and ")}.`);
+  $("soon").textContent = L(`${provName(id)}은(는) 아직 준비 중이에요. 지금은 ${LIVE.map(p => provName(p.id)).join(", ")}의 찻집을 볼 수 있어요.`, `${provName(id)} is coming soon. For now you can see teahouses in ${LIVE.map(p => provName(p.id)).join(" and ")}.`, `${provName(id)}即将上线。目前可以查看${LIVE.map(p => provName(p.id)).join("、")}的茶馆。`, `${provName(id)}は準備中です。今は${LIVE.map(p => provName(p.id)).join("、")}の茶房を見られます。`);
 }
 let drag = null, moved = false;
 map.addEventListener("pointerdown", e => { if (cur) drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; moved = false; });
@@ -373,7 +382,7 @@ const dlg = $("detail");
 function openDetail(id) {
   const h = HOUSES.find(x => x.id === id), s = status(h), q = encodeURIComponent(PROV[h.prov].ko + " " + h.ko.name);
   const row = (a, b, c) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ""}</dd></div>`;
-  const ex = h.except ? Object.entries(h.except).map(([d, t]) => L(`${DAY[d]}요일은 ${t[0]}~${t[1]}`, `${EN.DAY[d]}s ${t[0]}–${t[1]}`)).join(", ") + ". " : "";
+  const ex = h.except ? Object.entries(h.except).map(([d, t]) => L(`${DAY[d]}요일은 ${t[0]}~${t[1]}`, `${EN.DAY[d]}s ${t[0]}–${t[1]}`, `${P().DAY[d]} ${t[0]}–${t[1]}`, `${P().DAY[d]}は ${t[0]}–${t[1]}`)).join(", ") + ". " : "";
   dlg.innerHTML = `<div class="shutbar"><button class="close" id="dClose">${L("닫기", "Close")}</button></div><div class="hero">${picture(h, true)}</div><div class="body">
     <h2 id="dName">${h.name}${L("", `<small lang="ko">${h.ko.name}</small>`)}</h2><p class="where">${provName(h.prov)} · ${areaName(h)} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
     <div class="marks">${markBtns(h.id)}</div>
@@ -388,7 +397,7 @@ function openDetail(id) {
     ${h.book ? row(L("예약", "Booking"), L("미리 예약하세요", "Please book ahead")) : ""}
     ${row(L("주소", "Address"), h.addr, L("", `<span lang="ko">${h.ko.addr}</span>`) + (h.approx ? L("", "<br>") + L("지도 표시는 길 이름 기준의 대략적인 위치예요.", "The map marker is approximate, based on the street name.") : ""))}
     ${h.tel ? row(L("전화", "Phone"), `<a href="tel:${h.tel}">${h.tel}</a>`) : ""}</dl>
-    <p class="srcs">${L("정보 출처", "Sources")}: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${L(x[0], EN.SOURCES[x[0]] || x[0])}</a>`).join(", ")} (${L(PROV[h.prov].checked + " 확인", "checked " + checkedOf(h.prov))})</p></div>
+    <p class="srcs">${L("정보 출처", "Sources")}: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${L(x[0], P().SOURCES[x[0]] || EN.SOURCES[x[0]] || x[0])}</a>`).join(", ")} (${L(PROV[h.prov].checked + " 확인", "checked " + checkedOf(h.prov), checkedOf(h.prov) + " 确认", checkedOf(h.prov) + " 確認")})</p></div>
     <div class="go dock">${h.tel ? `<a class="btn main" href="tel:${h.tel}">${L("전화하기", "Call")}</a>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${L("네이버 지도", "Naver Map")}</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">${L("카카오맵", "KakaoMap")}</a></div>`;
   dlg.showModal(); dlg.scrollTop = 0;
   $("dClose").onclick = () => dlg.close();
@@ -417,12 +426,12 @@ function showMine() {
   const q = $("mQ").value.trim().toLowerCase().replace(/\s/g, "");
   const found = q ? HOUSES.filter(h => words[h.id].toLowerCase().replace(/\s/g, "").includes(q)).slice(0, 10) : [];
   $("mFound").innerHTML = q ? (found.length ? found.map(h => mineCard(h)).join("") : `<li class="empty"><p>${L("맞는 찻집이 없어요. 이름의 일부만 넣어 보세요.", "No teahouses match. Try part of the name.")}</p></li>`) : "";
-  $("mFoundNote").textContent = q ? L(`찾은 찻집 ${found.length}곳${found.length === 10 ? " (앞의 10곳만 보여요. 더 자세히 적어 보세요)" : ""}`, `${found.length} found${found.length === 10 ? " (first 10 only; try a longer search)" : ""}`) : "";
-  $("mFavH").textContent = L(`찜한 곳 ${fav.length}곳`, `Saved (${fav.length})`);
-  $("mBeenH").textContent = L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`);
+  $("mFoundNote").textContent = q ? L(`찾은 찻집 ${found.length}곳${found.length === 10 ? " (앞의 10곳만 보여요. 더 자세히 적어 보세요)" : ""}`, `${found.length} found${found.length === 10 ? " (first 10 only; try a longer search)" : ""}`, `找到 ${found.length} 家${found.length === 10 ? "（只显示前 10 家，请输入更多文字）" : ""}`, `${found.length} 軒見つかりました${found.length === 10 ? "（最初の10軒のみ。もう少し詳しく入力してください）" : ""}`) : "";
+  $("mFavH").textContent = L(`찜한 곳 ${fav.length}곳`, `Saved (${fav.length})`, `收藏（${fav.length}）`, `保存（${fav.length}）`);
+  $("mBeenH").textContent = L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`, `去过（${been.length}）`, `訪問済み（${been.length}）`);
   const none = t => `<li class="empty"><p>${t}</p></li>`;
   $("mFav").innerHTML = fav.length ? fav.map(h => mineCard(h)).join("") : none(L("아직 없어요. 위에서 찻집을 찾아 '찜하기'를 눌러 보세요.", "Nothing yet. Find a teahouse above and tap Save."));
-  $("mBeen").innerHTML = been.length ? been.map(([h, d]) => mineCard(h, L(dateText(d) + "에 다녀옴", "Visited " + dateText(d)))).join("") : none(L("아직 없어요. 다녀온 찻집에서 '다녀왔어요'를 눌러 보세요.", "Nothing yet. Tap I've been on a teahouse you visited."));
+  $("mBeen").innerHTML = been.length ? been.map(([h, d]) => mineCard(h, L(dateText(d) + "에 다녀옴", "Visited " + dateText(d), dateText(d) + " 去过", dateText(d) + " 訪問"))).join("") : none(L("아직 없어요. 다녀온 찻집에서 '다녀왔어요'를 눌러 보세요.", "Nothing yet. Tap I've been on a teahouse you visited."));
 }
 $("mQ").addEventListener("input", showMine);
 $("mForm").addEventListener("submit", e => e.preventDefault());
@@ -466,7 +475,7 @@ function drawShot() {
   g.fillStyle = v("--deep"); g.fillRect(0, 0, W, 240);
   g.fillStyle = v("--gold"); g.font = `600 28px ${sans}`; g.fillText(L("다실 지도", "Dasil Map"), pad, 90);
   g.fillStyle = "#f3f4ef"; g.font = `700 64px ${serif}`; g.fillText(L("내 찻집", "My teahouses"), pad, 170);
-  g.fillStyle = "#c9d6d6"; g.font = `400 26px ${sans}`; g.fillText(L(`${dateText(today())}에 저장`, `Saved ${dateText(today())}`), pad, 214);
+  g.fillStyle = "#c9d6d6"; g.font = `400 26px ${sans}`; g.fillText(L(`${dateText(today())}에 저장`, `Saved ${dateText(today())}`, `${dateText(today())} 保存`, `${dateText(today())} 保存`), pad, 214);
   let y = 320;
   const section = (title, items, sub, none) => {
     g.fillStyle = v("--sea"); g.font = `700 38px ${serif}`; g.fillText(title, pad, y); y += 30;
@@ -482,8 +491,8 @@ function drawShot() {
     });
     y += 90;
   };
-  section(L(`찜한 곳 ${fav.length}곳`, `Saved (${fav.length})`), fav, () => "", L("아직 찜한 곳이 없어요.", "No saved teahouses yet."));
-  section(L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`), been, it => dateText(it[1]), L("아직 다녀온 곳이 없어요.", "No visits yet."));
+  section(L(`찜한 곳 ${fav.length}곳`, `Saved (${fav.length})`, `收藏（${fav.length}）`, `保存（${fav.length}）`), fav, () => "", L("아직 찜한 곳이 없어요.", "No saved teahouses yet."));
+  section(L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`, `去过（${been.length}）`, `訪問済み（${been.length}）`), been, it => dateText(it[1]), L("아직 다녀온 곳이 없어요.", "No visits yet."));
   g.fillStyle = v("--soft"); g.font = `400 22px ${sans}`; g.fillText("kminsu991.github.io/dasil-map", pad, H - 50);
   return c;
 }
@@ -508,7 +517,7 @@ let shotData = null;
 function showShot(url, date, data) {
   shotData = data;
   $("shotBody").innerHTML = url
-    ? `<p class="mnote">${date ? L(`${dateText(date)}에 저장한 이미지예요.`, `Image saved ${dateText(date)}.`) : ""}</p><img src="${url}" alt="${L("저장한 내 찻집 목록 그림", "Saved image of my teahouse list")}">`
+    ? `<p class="mnote">${date ? L(`${dateText(date)}에 저장한 이미지예요.`, `Image saved ${dateText(date)}.`, `${dateText(date)} 保存的图片。`, `${dateText(date)} に保存した画像です。`) : ""}</p><img src="${url}" alt="${L("저장한 내 찻집 목록 그림", "Saved image of my teahouse list")}">`
     : `<p>${L("아직 저장한 이미지가 없어요. 먼저 '이미지로 저장'을 눌러 주세요.", "No saved image yet. Tap Save as an image first.")}</p>`;
   $("shotAdd").hidden = !data;
   if (!shotDlg.open) shotDlg.showModal();
@@ -533,7 +542,7 @@ $("shotAdd").onclick = () => {
   for (const id of shotData.fav) if (typeof id === "string" && known(id) && !isFav(id)) { MINE.fav.push(id); n++; }
   for (const [id, d] of Object.entries(shotData.been)) if (known(id) && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isBeen(id)) { MINE.been[id] = d; n++; }
   saveMine(); refreshMine(); shotDlg.close();
-  $("mMsg").textContent = L(`그림 속 목록에서 ${n}개를 더했어요. 이미 있던 것은 그대로 두었어요.`, `Added ${n} from the image. Items you already had were kept.`);
+  $("mMsg").textContent = L(`그림 속 목록에서 ${n}개를 더했어요. 이미 있던 것은 그대로 두었어요.`, `Added ${n} from the image. Items you already had were kept.`, `已从图片中添加 ${n} 项，原有的项目保持不变。`, `画像から ${n} 件を追加しました。すでにあったものはそのままです。`);
 };
 document.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
 
@@ -558,7 +567,7 @@ const ASK = [
 const HOME = "https://kminsu991.github.io/dasil-map/";
 const SITE = /^https:$/.test(location.protocol) ? location.origin + location.pathname : HOME;
 async function send(title, text, hash, box) {
-  const url = SITE + L("", "?lang=en") + hash;
+  const url = SITE + L("", "?lang=en", "?lang=zh", "?lang=ja") + hash;
   if (navigator.share) {
     try { await navigator.share({ title, text, url }); return; }
     catch (e) { if (e.name === "AbortError") return; }
@@ -566,7 +575,7 @@ async function send(title, text, hash, box) {
   try { await navigator.clipboard.writeText(`${text}\n${url}`); box.textContent = L("내용과 링크를 복사했어요. 대화창에 붙여 넣어 보내세요.", "Text and link copied. Paste them into a chat to send."); }
   catch { box.textContent = L("이 주소를 보내 주세요. ", "Please send this link: ") + url; }
 }
-const share = t => send(L("다실 지도 나의 차 유형", "Dasil Map: My Tea Type"), L(`나는 ${t[0]}! 당신은 어떤 차일까요?`, `I got "${t[0]}". Which tea are you?`), "#quiz", $("told"));
+const share = t => send(L("다실 지도 나의 차 유형", "Dasil Map: My Tea Type"), L(`나는 ${t[0]}! 당신은 어떤 차일까요?`, `I got "${t[0]}". Which tea are you?`, `我是「${t[0]}」！你是哪种茶？`, `私は「${t[0]}」！あなたはどのお茶？`), "#quiz", $("told"));
 /* 찻집 그림을 사진에 넣을 수 있게 바꾸기 */
 async function pictureImage(h) {
   const box = document.createElement("div"), img = new Image(); box.innerHTML = picture(h);
@@ -634,7 +643,7 @@ async function save(best, t, places) {
   try {
     const photo = await resultPhoto(best, t, places), blob = await new Promise(r => photo.toBlob(r, "image/png"));
     const name = L("다실 지도 ", "Dasil Map ") + t[0] + ".png", file = new File([blob], name, { type: "image/png" });
-    const ready = inKakao && !onApple && `cards/${best}-${lang}.png`, data = photo.toDataURL("image/png");
+    const ready = inKakao && !onApple && `cards/${best}-${lang === "ko" ? "ko" : "en"}.png`, data = photo.toDataURL("image/png");
     const download = () => {
       const a = Object.assign(document.createElement("a"), { href: ready || (inKakao ? data : URL.createObjectURL(blob)), download: name });
       document.body.append(a); a.click(); a.remove();
@@ -675,14 +684,14 @@ function showQuiz(focus) {
   setCup(i / ASK.length, TEA[best][1]);
   if (qProv === null) qProv = LIVE.some(p => p.id === cur) ? cur : "";
   if (i < ASK.length) {
-    $("ask").innerHTML = `<p class="step">${L(`나의 차 유형 찾기, ${ASK.length}개 중 ${i + 1}번째 질문`, `Find your tea type, question ${i + 1} of ${ASK.length}`)}</p><h1 tabindex="-1">${L(ASK[i][0], EN.ASK[i][0])}</h1><div class="opts">${ASK[i][1].map((o, n) => `<button data-n="${n}">${L(o[0], EN.ASK[i][1][n])}</button>`).join("")}</div>${i ? `<button class="back" id="qBack">${L("이전 질문", "Previous question")}</button>` : ""}`;
+    $("ask").innerHTML = `<p class="step">${L(`나의 차 유형 찾기, ${ASK.length}개 중 ${i + 1}번째 질문`, `Find your tea type, question ${i + 1} of ${ASK.length}`, `寻找我的茶类型，第 ${i + 1} 题（共 ${ASK.length} 题）`, `わたしのお茶タイプ診断、${ASK.length}問中 ${i + 1}問目`)}</p><h1 tabindex="-1">${L(ASK[i][0], P().ASK[i][0])}</h1><div class="opts">${ASK[i][1].map((o, n) => `<button data-n="${n}">${L(o[0], P().ASK[i][1][n])}</button>`).join("")}</div>${i ? `<button class="back" id="qBack">${L("이전 질문", "Previous question")}</button>` : ""}`;
   } else {
     const t = TYPES[best], rank = h => CHIPS.reduce((a, c) => a + (want.has(c[0]) && c[2](h) ? 2 : 0), 0) + (h.tea[0] === best ? 1 : 0) + (h.quiet === "busy" ? -2 : 0);
     const day = now().date, sorted = HOUSES.filter(h => (!qProv || h.prov === qProv) && h.tea.includes(best)).sort((a, b) => openFirst(a, b) || rank(b) - rank(a) || luck(a.id, day) - luck(b.id, day));
     const three = qProv ? sorted.slice(0, 3) : sorted.filter((h, i, a) => a.findIndex(x => x.prov === h.prov) === i).slice(0, 3); // 전국이면 서로 다른 시·도에서 한 곳씩
     $("ask").innerHTML = `<p class="step">${L("당신은", "You are")}</p><h1 tabindex="-1">${t[0]}</h1><p class="say">${t[1]}</p><p class="say">${t[2]}</p><div class="go"><button class="btn main" id="qShare">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="qSave">${L("결과 저장", "Save result")}</button></div><p class="told" id="told" role="status"></p><h2>${L("이런 찻집은 어때요", "Teahouses for you")}</h2>
       <fieldset class="where-pick"><legend>${L("어느 지역에서 볼까요?", "Which region?")}</legend>${provPills("qp", qProv, true)}</fieldset>
-      <div class="picks">${three.length ? three.map(h => card(h)).join("") : `<p class="say">${L("이 지역에는 아직 이 차를 내는 찻집이 없어요.", "No teahouse in this region serves this tea yet.")}</p>`}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
+      <div class="picks">${three.length ? three.map(h => card(h)).join("") : `<p class="say">${L("이 지역에는 아직 이 차를 내는 찻집이 없어요.", "No teahouse in this region serves this tea yet.")}</p>`}</div><div class="go"><button class="btn" id="qAll">${L(`${TEA[best][0]} 찻집 모두 보기`, `See all: ${TEA[best][0]}`, `查看全部：${TEA[best][0]}`, `すべて見る：${TEA[best][0]}`)}</button><button class="btn" id="qAgain">${L("다시 해 보기", "Try again")}</button></div>`;
     $("ask").querySelector(".where-pick").onchange = e => { qProv = e.target.value; showQuiz(); };
     $("qAll").onclick = () => { wantTea = best; goFinder(qProv); };
     $("qShare").onclick = () => share(t);
@@ -713,14 +722,14 @@ function opts(i) {
   if (i === 3) return (p.today || []).map(a => [a[0], a[1], inArea(...a.slice(2))]).concat([["상관없어요", "Anywhere"]]);
   if (i === 5) return (p.starts || []).map(s => [s[0], s[1], null, s[2], s[3]]).concat([["아직 몰라요", "Not sure yet"]]);
   const here = HOUSES.filter(h => h.prov === tProv); // 이 시·도에 한 곳도 없는 보기(예: 서울의 차밭)는 빼요
-  return TODAY[i][2].map((o, n) => [o[0], EN.TODAY[i][1][n], o[1]]).filter(o => !o[2] || !tProv || here.some(o[2]));
+  return TODAY[i][2].map((o, n) => [o[0], P().TODAY[i][1][n], o[1]]).filter(o => !o[2] || !tProv || here.some(o[2]));
 }
 /* 출발하는 동네의 가운데에서 찻집까지 직선으로 잰 거리(km). 출발지를 모르면 0 */
 const START = 5, kmFrom = h => {
   const [, , , lat, lng] = opts(START)[answers[START]] || []; if (!lat) return 0;
   return Math.max(1, Math.round(Math.hypot((h.lat - lat) * 111, (h.lng - lng) * 111 * PROV[h.prov].K)));
 };
-const todayText = (i, n) => n === undefined ? L(TODAY[i][0], EN.TODAY[i][0]) : L(opts(i)[n][0], opts(i)[n][1]);
+const todayText = (i, n) => n === undefined ? L(TODAY[i][0], P().TODAY[i][0]) : L(opts(i)[n][0], opts(i)[n][1]);
 let answers = [], advised = false;
 
 /* 오늘 갈 수 있는 곳만 고르고, 남은 곳이 적은 밤에는 내일 여는 곳에서 고름 */
@@ -746,7 +755,7 @@ function advise() {
   const why = h => [1, 2, 3, 4].filter(i => hit(h, i)).map(i => i === 3 ? areaName(h) : todayText(i, answers[i])).concat(answers[0] === 0 && h.solo ? L("혼자 가기 좋음", "Good for going alone") : []).join(", ");
   const lack = (list, byAI) => { // 고른 것 가운데 어느 추천에도 없는 것
     const no = wish.filter(i => !list.some(h => hit(h, i))).map(i => todayText(i, answers[i]));
-    return no.length ? L(`고르신 것 가운데 찾지 못한 것: ${no.join(", ")}`, `Not found in these picks: ${no.join(", ")}`)
+    return no.length ? L(`고르신 것 가운데 찾지 못한 것: ${no.join(", ")}`, `Not found in these picks: ${no.join(", ")}`, `这些推荐中没有找到：${no.join("、")}`, `今回の候補に見つからなかったもの：${no.join("、")}`)
       : byAI || list.some(h => wish.every(i => hit(h, i))) ? "" : L("풍경, 차, 지역이 한 번에 다 맞는 곳은 없어서 가까운 곳으로 골랐어요.", "No open teahouse matches your view, tea and area all together, so these are the closest.");
   };
   return { ...from, best, why, lack };
@@ -809,7 +818,7 @@ async function askAI() {
   ai = got; showToday(location.hash === "#today");
 }
 /* 추천 카드와 그 아래의 전화 단추, 거리 */
-const pick = (h, s, why, i, km = 0) => `<div class="pick-row">${card(h, s, why, !i, i + 1)}<div class="reach">${h.tel ? `<a class="btn" href="tel:${h.tel}" aria-label="${h.name} ${L("전화", "phone")} ${h.tel}">${L("전화", "Call")} ${h.tel}</a>` : `<span>${L("확인된 전화번호가 없어요", "No confirmed phone number")}</span>`}${km ? `<span>${L(`직선거리 약 ${km}km`, `About ${km} km in a straight line`)}</span>` : ""}</div></div>`;
+const pick = (h, s, why, i, km = 0) => `<div class="pick-row">${card(h, s, why, !i, i + 1)}<div class="reach">${h.tel ? `<a class="btn" href="tel:${h.tel}" aria-label="${h.name} ${L("전화", "phone")} ${h.tel}">${L("전화", "Call")} ${h.tel}</a>` : `<span>${L("확인된 전화번호가 없어요", "No confirmed phone number")}</span>`}${km ? `<span>${L(`직선거리 약 ${km}km`, `About ${km} km in a straight line`, `直线距离约 ${km} 公里`, `直線距離で約 ${km} km`)}</span>` : ""}</div></div>`;
 /* AI가 쓴 글의 숫자(가격, 시간, 전화번호)가 찻집 자료에 있는지 보기 */
 const backed = (h, text) => { const facts = JSON.stringify(h) + " " + kmFrom(h) + "km"; return (text.match(/\d[\d,.:-]*\d/g) || []).every(n => facts.includes(n)); };
 function showToday(focus) {
@@ -817,7 +826,7 @@ function showToday(focus) {
   const { date, late } = tProv ? openPlaces() : { date: now().date };
   $("tDate").textContent = new Date(date).toLocaleDateString(L("ko-KR", "en-GB"), { timeZone: "UTC", month: "long", day: "numeric", weekday: "long" });
   $("tTitle").textContent = late ? L("내일의 찻집 추천", "Teahouse picks for tomorrow") : L("오늘의 찻집 추천", "Today's teahouse picks");
-  $("tSay").textContent = late ? L(`오늘 ${provName(tProv)}에는 들를 시간이 남은 찻집이 거의 없어요. 내일 여는 곳에서 골라 드려요.`, `Few teahouses in ${provName(tProv)} are open late enough to visit now, so we pick from those open tomorrow.`)
+  $("tSay").textContent = late ? L(`오늘 ${provName(tProv)}에는 들를 시간이 남은 찻집이 거의 없어요. 내일 여는 곳에서 골라 드려요.`, `Few teahouses in ${provName(tProv)} are open late enough to visit now, so we pick from those open tomorrow.`, `${provName(tProv)}今天还能去的茶馆很少，所以从明天营业的茶馆中为你挑选。`, `${provName(tProv)}で今から立ち寄れる茶房はほとんどないため、明日営業する茶房から選びます。`)
     : L("지역을 고르고 질문 여섯 개에 답하면 오늘 문 여는 찻집 가운데 잘 맞는 곳을 세 곳까지 골라 드려요.", "Choose a region and answer six questions, and we pick up to three teahouses open today.");
   const sent = sentPicks();
   $("tMap").hidden = !advised && !sent.length;
@@ -836,7 +845,7 @@ function showToday(focus) {
       <div class="go"><button class="btn" id="tSkip" type="button">${L("기다리지 않고 기본 추천 보기", "Skip and see standard picks")}</button></div>`;
     $("tSkip").onclick = () => { aiTurn++; ai = null; showToday(true); };
   } else if (advised) {
-    if (!late) $("tSay").textContent = L(`오늘 문 여는 ${provName(tProv)} 찻집 가운데 고른 답과 가장 잘 맞는 곳이에요.`, `These match your answers best among the ${provName(tProv)} teahouses open today.`);
+    if (!late) $("tSay").textContent = L(`오늘 문 여는 ${provName(tProv)} 찻집 가운데 고른 답과 가장 잘 맞는 곳이에요.`, `These match your answers best among the ${provName(tProv)} teahouses open today.`, `这些是今天营业的${provName(tProv)}茶馆中，最符合你回答的地方。`, `今日営業している${provName(tProv)}の茶房のうち、回答にいちばん合うお店です。`);
     const byAI = ai?.best, r = advise(), lack = r.lack(byAI || r.best, byAI), said = h => byAI && ai.reason[h.id]; if (byAI) r.best = byAI;
     const line = h => said(h) ? L("AI가 고른 까닭: ", "Why AI picked it: ") + esc(said(h)) : r.why(h) && L("고른 답과 맞는 점: ", "Matches: ") + r.why(h);
     if (byAI) $("tSay").textContent = L("AI가 고른 답과 바라는 점을 읽고 고른 곳이에요.", "AI read your answers and wishes and picked these.");
@@ -866,7 +875,7 @@ function showToday(focus) {
       if (!tProv) { $("tMiss").textContent = L("어느 지역에서 찾을지 먼저 골라 주세요.", "Please choose a region first."); $("tQp").querySelector("input").focus(); return; }
       const left = TODAY.map((q, i) => i).filter(i => answers[i] === undefined);
       if (left.length) {
-        $("tMiss").textContent = L(`아직 답하지 않은 질문이 있어요: ${left.map(i => i + 1 + "번").join(", ")}`, `Please answer question ${left.map(i => i + 1).join(", ")}.`);
+        $("tMiss").textContent = L(`아직 답하지 않은 질문이 있어요: ${left.map(i => i + 1 + "번").join(", ")}`, `Please answer question ${left.map(i => i + 1).join(", ")}.`, `还有问题没有回答：第 ${left.map(i => i + 1).join("、")} 题`, `まだ答えていない質問があります：${left.map(i => i + 1 + "問目").join("、")}`);
         $("tQ" + left[0]).querySelector("input").focus(); return;
       }
       advised = true; ai = null; if (AI) askAI(); showToday(true);
@@ -884,9 +893,9 @@ new IntersectionObserver(([e]) => $("toMap").classList.toggle("show", !e.isInter
 /* ---------- 첫 화면 글 ---------- */
 function setIntro() {
   const n = HOUSES.filter(inView).length, names = LIVE.map(p => provName(p.id));
-  $("lead").textContent = cur ? L(`${provName(cur)} 곳곳의 찻집 ${n}곳을 모았습니다.`, `${n} teahouses across ${provName(cur)}.`)
-    : LIVE.length === PROVS.length ? L(`전국 ${PROVS.length}개 시·도의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses across all ${PROVS.length} regions of Korea. Pick a region on the map.`)
-    : L(`지금은 ${names.join(", ")}의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses in ${names.join(" and ")} so far. Pick a region on the map.`);
+  $("lead").textContent = cur ? L(`${provName(cur)} 곳곳의 찻집 ${n}곳을 모았습니다.`, `${n} teahouses across ${provName(cur)}.`, `收录了${provName(cur)}各地的 ${n} 家茶馆。`, `${provName(cur)}各地の茶房 ${n} 軒を集めました。`)
+    : LIVE.length === PROVS.length ? L(`전국 ${PROVS.length}개 시·도의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses across all ${PROVS.length} regions of Korea. Pick a region on the map.`, `收录了韩国全部 ${PROVS.length} 个地区的 ${n} 家茶馆。请在地图上选择地区。`, `韓国全 ${PROVS.length} 地域の茶房 ${n} 軒。地図で地域を選んでください。`)
+    : L(`지금은 ${names.join(", ")}의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses in ${names.join(" and ")} so far. Pick a region on the map.`, `目前收录了${names.join("、")}的 ${n} 家茶馆。请在地图上选择地区。`, `今は${names.join("、")}の茶房 ${n} 軒があります。地図で地域を選んでください。`);
   $("back").hidden = !cur;
   $("checked").textContent = (cur ? [PROV[cur]] : LIVE).map(p => (cur ? "" : provName(p.id) + " ") + checkedOf(p.id)).join(", ");
   $("kostat").hidden = cur === "jeju";
@@ -897,44 +906,80 @@ function setIntro() {
 const copy = x => JSON.parse(JSON.stringify(x));
 const KO = copy({ MOOD, QUIET, PARK, TYPES });
 const teaKo = Object.fromEntries(Object.entries(TEA).map(([k, v]) => [k, v[0]])), chipKo = CHIPS.map(c => c[1]);
-const words = {}; // 검색은 어느 언어로 해도 찾게 두 언어를 함께 담음
+const words = {}; // 검색은 어느 언어로 해도 찾게 여러 언어를 함께 담음
 for (const h of HOUSES) {
   const e = EN.HOUSES[h.id] || {}, p = PROV[h.prov], a = areaPair(h);
   h.ko = { ...h };
   words[h.id] = [h.name, h.addr, p.ko, a[0], h.desc, ...h.menu, ...h.tea.map(t => TEA[t][0]),
     e.name, e.addr, p.en, a[1], e.desc, ...(e.menu || []), ...h.tea.map(t => EN.TEA[t])].join("");
 }
+/* zh.js, ja.js 불러오기: 영어 묶음(EN)을 바탕으로 그 언어 글을 덮어써요.
+   찻집 글은 H 사전(영어 문장 → 번역)으로 바꾸고, 없는 문장은 영어로 둬요. 이름과 주소는 영어 그대로예요. */
+const loading = {};
+function loadLang(l) {
+  if (l === "ko" || PACKS[l] || !LANGS[l]) return Promise.resolve();
+  return loading[l] ||= new Promise((ok, no) => {
+    const sc = document.createElement("script");
+    sc.src = `${l}.js?v=${document.querySelector('script[src*="app.js?v="]')?.getAttribute("src").split("v=")[1] || 1}`; // app.js와 같은 버전 표시
+    sc.onload = () => {
+      const X = self.I18N?.[l]; if (!X) return no();
+      const H = X.H || {}, t = v => Array.isArray(v) ? v.map(t) : typeof v === "string" ? (H[v] ?? v) : v;
+      const pack = { ...EN, ...X, T: X.T || {}, HOUSES: {} };
+      for (const id in EN.HOUSES) { const e = EN.HOUSES[id], o = {}; for (const k in e) o[k] = k === "name" || k === "addr" ? e[k] : t(e[k]); pack.HOUSES[id] = o; }
+      PACKS[l] = pack;
+      for (const h of HOUSES) { const e = pack.HOUSES[h.id] || {}; words[h.id] += [e.desc, ...(e.menu || []), ...h.tea.map(k => pack.TEA[k]), tr2(pack, PROV[h.prov].en), tr2(pack, areaPair(h)[1])].join(""); }
+      ok();
+    };
+    sc.onerror = () => { delete loading[l]; no(); };
+    document.head.append(sc);
+  });
+}
+const tr2 = (pack, s) => pack.T?.[s] ?? s;
 const fixed = [...document.querySelectorAll("[data-en]")].map(el => [el, el.dataset.at, el.dataset.at ? el.getAttribute(el.dataset.at) : el.innerHTML]);
 function applyLang() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = LANGS[lang][1];
   document.title = L("다실 지도", "Dasil Map");
   for (const [el, at, ko] of fixed) at ? el.setAttribute(at, L(ko, el.dataset.en)) : el.innerHTML = L(ko, el.dataset.en);
-  Object.assign(MOOD, L(KO, EN).MOOD); Object.assign(QUIET, L(KO, EN).QUIET);
-  Object.assign(PARK, L(KO, EN).PARK); Object.assign(TYPES, L(KO, EN).TYPES);
-  for (const k in TEA) TEA[k][0] = L(teaKo, EN.TEA)[k];
-  CHIPS.forEach((c, i) => c[1] = L(chipKo[i], EN.CHIPS[c[0]]));
-  for (const h of HOUSES) Object.assign(h, L(h.ko, EN.HOUSES[h.id]));
+  Object.assign(MOOD, L(KO, P()).MOOD); Object.assign(QUIET, L(KO, P()).QUIET);
+  Object.assign(PARK, L(KO, P()).PARK); Object.assign(TYPES, L(KO, P()).TYPES);
+  for (const k in TEA) TEA[k][0] = L(teaKo, P().TEA)[k];
+  CHIPS.forEach((c, i) => c[1] = L(chipKo[i], P().CHIPS[c[0]]));
+  for (const h of HOUSES) Object.assign(h, L(h.ko, P().HOUSES[h.id]));
   fillAreas();
   $("chips").innerHTML = CHIPS.map(c => `<button type="button" id="c-${c[0]}" data-k="${c[0]}" aria-pressed="${on.has(c[0])}">${c[1]}</button>`).join("");
   $("legend").innerHTML = Object.values(TEA).map(t => `<span>${cupIcon(t[1])}${t[0]}</span>`).join("") + `<span>${cupIcon("#66757a")}${L("차 종류 확인 필요", "Tea type unconfirmed")}</span>`;
-  $("lang").textContent = L("English", "한국어");
-  $("lang").lang = L("en", "ko");
+  $("langNow").textContent = LANGS[lang][0];
+  document.querySelectorAll("#langMenu [data-lang]").forEach(b => b.setAttribute("aria-checked", b.dataset.lang === lang));
   setIntro();
   navMine();
 }
 const keep = v => { try { return v ? localStorage.setItem("lang", v) : localStorage.getItem("lang"); } catch { return null; } };
-$("lang").onclick = () => {
-  lang = L("en", "ko"); keep(lang); applyLang(); render();
+/* 언어 단추 하나를 누르면 네 가지 언어 중에서 고르는 작은 메뉴가 열려요 */
+const langBtn = $("lang"), langMenu = $("langMenu");
+const menuOpen = open => { langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", open); if (open) (langMenu.querySelector('[aria-checked="true"]') || langMenu.querySelector("button")).focus(); };
+langBtn.onclick = () => menuOpen(langMenu.hidden);
+document.addEventListener("click", e => { if (!langMenu.hidden && !e.target.closest(".langbox")) menuOpen(false); });
+langMenu.addEventListener("keydown", e => {
+  const items = [...langMenu.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+  if (e.key === "Escape") { menuOpen(false); langBtn.focus(); }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
+});
+async function setLang(l) {
+  if (!LANGS[l]) l = "ko";
+  try { await loadLang(l); } catch { alert("Could not load this language. Please check your connection."); return; }
+  lang = l; keep(l); applyLang(); render();
   if (!$("quiz").hidden) showQuiz();
   if (!$("today").hidden) showToday();
   if (!$("mine").hidden) showMine();
-};
-const asked = new URLSearchParams(location.search).get("lang"); // 영어로 보낸 링크는 영어로 열기
-if (asked === "en" || asked === "ko") {
+}
+langMenu.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; menuOpen(false); langBtn.focus(); setLang(b.dataset.lang); });
+const asked = new URLSearchParams(location.search).get("lang"); // 언어를 정해 보낸 링크는 그 언어로 열기
+if (LANGS[asked]) {
   keep(asked);
   try { history.replaceState(null, "", location.pathname + location.hash); } catch {}
 }
-lang = (asked || keep()) === "en" ? "en" : "ko";
+const firstLang = LANGS[asked] ? asked : LANGS[keep()] ? keep() : "ko";
+lang = firstLang === "en" ? "en" : "ko"; // 중국어·일본어는 글 묶음을 불러온 뒤에 바꿔요 (맨 아래)
 
 /* ---------- 화면 전환 ----------
    #seoul, #jeju 처럼 시·도 id를 주소에 쓰면 그 시·도 지도가 열리고, 주소가 비면 전국 지도입니다. */
@@ -968,4 +1013,5 @@ addEventListener("hashchange", route);
 applyLang();
 drawBase(); render(false); // 다른 화면으로 먼저 열어도 지도가 준비되게
 route();
+if (firstLang === "zh" || firstLang === "ja") setLang(firstLang);
 }
