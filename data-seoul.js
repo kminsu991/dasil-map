@@ -38,11 +38,11 @@ HOUSES.push(...[
     solo:"혼자 오는 손님이 많은 곳으로 나와요.", src:[dc("KAJ26REO6aDj"),["에스콰이어 코리아","https://www.esquirekorea.co.kr/article/1904987"]] },
 
   { id:"tteulan", prov:"seoul", name:"뜰안", region:"insadong", lat:37.5736917, lng:126.9894, addr:"서울 종로구 수표로28길 17-35", tel:"0507-1333-7420",
-    hours:["11:00","22:00"], closed:[], ask:[1], hoursNote:"마지막 주문은 21:00이에요. 지금은 쉬는 날이 없다고 나오지만, 예전 자료에 월요일 휴무로 적힌 곳이 있어 확인이 필요해요.", tea:["hanbang","green"], mood:["hanok","garden"], scene:"garden",
+    hours:["12:00","22:00"], closed:[], hoursNote:"마지막 주문은 21:00이에요. 쉬는 날은 인스타그램으로 미리 알려요.", tea:["hanbang","green"], mood:["hanok","garden"], scene:"garden",
     desc:"익선동 골목 안 작은 마당이 있는 한옥 찻집. 직접 달인 한방차와 하동 녹차를 내요.",
     menu:["뜰안 대추차 9,500원","뜰안 십전대보차 11,000원","하동 지리산 녹차 9,000원"],
     quiet:"mid", quietNote:"차분하다는 후기가 있지만 익선동이라 붐비는 때도 있어요.", park:"none", parkNote:"주차 정보를 찾지 못했어요.",
-    src:[dc("RTV9ZBx62PA3"),["마리끌레르","https://www.marieclairekorea.com/?p=55117"]] },
+    src:[dc("RTV9ZBx62PA3"),["마리끌레르","https://www.marieclairekorea.com/?p=55117"],["카카오맵","https://place.map.kakao.com/7858535"]] },
 
   { id:"ssanghwa", prov:"seoul", name:"더쌍화", region:"dongdaemun", lat:37.5707402, lng:127.0057016, addr:"서울 종로구 종로 252-6, 1층", tel:"0502-500-5700",
     hours:["11:00","22:00"], closed:[], tea:["hanbang"], mood:["exotic","garden"], scene:"table",
