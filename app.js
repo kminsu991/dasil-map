@@ -890,14 +890,7 @@ function showToday(focus) {
       <div class="picks">${r.best.map((h, i) => pick(h, r.state(h), line(h), i, kmFrom(h))).join("")}</div>
       <div class="go"><button class="btn main" id="tSend" type="button">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="tHome" type="button">${L("첫 화면으로 가기", "Go to home")}</button><button class="btn" id="tClear" type="button">${L("처음부터 다시", "Start over")}</button></div><p class="told" id="tTold" role="status"></p>`;
     mini = r.best; drawMini();
-    if (todaySaved !== todayRun) { // 로그인했을 때만 서버에 남아요 (account.js). 언어를 바꿔 다시 그려도 한 번만
-      todaySaved = todayRun;
-      const ans = i => answers[i] == null ? null : opts(i)[answers[i]]?.[0] ?? null;
-      window.saveRecord?.({ from: "today", by: byAI ? "ai" : "rule",
-        conditions: { move: null, time: null, who: ans(0), area: [PROV[tProv]?.ko, ans(3)].filter(Boolean).join(" · "), extra: [ans(1), ans(2), ans(4), ans(5) && "출발: " + ans(5)].filter(Boolean) },
-        places: r.best.map((h, i) => ({ order: i + 1, id: h.id, name: h.ko.name, reason: said(h) || (r.why(h) ? "고른 답과 맞는 점: " + r.why(h) : null) })),
-        memo: lack ? lack.replace(/<[^>]*>/g, "") : null });
-    }
+    // 오늘의 추천 결과는 내 추천 기록에 남기지 않아요. 기록은 차 추천 도우미 코스만 남아요 (account.js)
     $("tSend").onclick = () => send($("tTitle").textContent, `${$("tDate").textContent} ${$("tTitle").textContent}\n` + r.best.map((h, i) => `${i + 1}. ${h.name} (${provName(h.prov)} ${areaName(h)})`).join("\n"), "#today-" + r.best.map(h => h.id).join("-"), $("tTold"));
     $("tHome").onclick = () => { advised = false; answers = []; aiNote = ""; goFinder(tProv); };
     $("tClear").onclick = () => { advised = false; answers = []; aiNote = ""; showToday(true); };
