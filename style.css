@@ -85,6 +85,8 @@ dd small{display:block;font-size:14px;color:var(--soft)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--sea);border-radius:6px;background:none;text-decoration:none;font-weight:500}
 .btn.main{background:var(--sea);color:#fff}
+.go.trio{flex-wrap:nowrap}.go.trio .btn{white-space:nowrap}
+@media (max-width:480px){.go.trio{gap:6px}.go.trio .btn{flex:1 1 auto;padding:0 8px;font-size:.92em}}
 .dock{position:sticky;bottom:0;margin:0;padding:12px clamp(18px,4vw,34px);background:var(--sheet);border-top:1px solid var(--line);flex-wrap:nowrap}
 .dock .btn{flex:1;padding:0 8px;white-space:nowrap}
 #shot{width:min(440px,calc(100vw - 24px))}
