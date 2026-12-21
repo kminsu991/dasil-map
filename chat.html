@@ -162,12 +162,21 @@ function course(answer, kind = "ai") { // kind: ai, rule (규칙 코스), find (
     ${isFind ? "" : `<div class="acts"><button type="button" class="main">이 코스로 정하기</button><button type="button">조건 바꾸기</button></div>`}</section>`;
   if (isFind) { log.appendChild(row); log.scrollTop = log.scrollHeight; return true; }
   const [pick, change] = row.querySelectorAll(".acts button"), box = row.querySelector(".course");
+  // 로그인했을 때만 서버에 추천 기록을 남겨요 (account.js). 로그인 없이 쓰면 아무것도 보내지 않아요.
+  // 규칙 코스의 조건은 [지역, 이동수단, 시간, 동행] 순서, AI 코스는 [이동수단, 시간, 동행, 지역] 순서예요.
+  const [area, move, time, who] = kind === "rule" ? cond : [cond[3], cond[0], cond[1], cond[2]];
+  const none = v => !v || v === "상관없음" ? null : v;
+  const rec = window.saveRecord?.({ from: "chat", by: kind === "rule" ? "rule" : "ai",
+    conditions: { move: none(move), time: none(time), who: none(who), area: none(area), extra: [] },
+    places: stops.map(([n, name, why]) => ({ order: +n, id: LIST.find(x => x.name === name)?.id, name, reason: why || null })).filter(p => p.id && p.order >= 1 && p.order <= 3),
+    memo: memo.join(" ") || null });
   pick.onclick = () => {
     if (busy) return;
     box.classList.add("done"); row.querySelector(".chosen").hidden = false; lockCards();
     const names = stops.map(s => s[1]), say = "좋아요. " + names.map((n, i) => (i ? "다음 " : names.length > 1 ? "먼저 " : "") + n).join(", ") + (names.length > 1 ? " 순서로 가요." : "에 가요.");
     add("me", "이 코스로 정할게요"); add("bot", say);
     turns.push({ role: "user", text: "이 코스로 정하기" }, { role: "bot", text: say });
+    rec?.then(id => id && window.markChosen?.(id)); // 내 추천 기록에 '정한 코스'로 표시
   };
   change.onclick = () => talk("조건 바꾸기");
   log.appendChild(row); log.scrollTop = log.scrollHeight;
@@ -439,7 +448,7 @@ async function talk(question) {
 /* 찻집 자료는 index.html이 읽는 data*.js와 regions.js를 그대로 읽어요. 지역을 더해도 여기는 고칠 필요가 없어요 */
 async function loadData() {
   const html = await (await fetch("index.html")).text();
-  const list = [...html.matchAll(/<script src="((?:data[^"]*|regions)\.js)"><\/script>/g)].map(m => m[1]);
+  const list = [...html.matchAll(/<script src="((?:data[^"?]*|regions)\.js(?:\?[^"]*)?)"><\/script>/g)].map(m => m[1]); // 뒤에 붙은 ?v=버전 도 함께 읽어요
   self.self = self;
   for (const src of list) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   LIST = window.eval("HOUSES"); PMAP = Object.fromEntries(window.eval("PROVS").map(p => [p.id, p])); makeTowns();
@@ -458,6 +467,7 @@ Promise.all([loadData(), useDb]).then(([, d]) => {
 q.focus();
 $("f").addEventListener("submit", e => { e.preventDefault(); talk(q.value.trim()); });
 </script>
+<script src="account.js"></script>
 <script src="install.js"></script>
 </body>
 </html>

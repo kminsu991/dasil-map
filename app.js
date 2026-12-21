@@ -63,7 +63,8 @@ const cupShape = (c, line, w) => `<path d="M-12-7H12C12 3 7 8 0 8S-12 3-12-7Z" f
 
 /* ---------- 필터 ---------- */
 /* ---------- 내 찻집 (찜, 다녀왔어요) ----------
-   로그인 없이 이 기기의 브라우저(localStorage "mine")에만 저장해요. { fav:[id…], been:{id:"2026-12-18"} } */
+   이 기기의 브라우저(localStorage "mine")에 저장해요. { fav:[id…], been:{id:"2026-12-18"} }
+   로그인하면 Supabase(my_places 표)에도 저장해서 다른 기기에서도 같은 목록을 봐요(아래 cloud, account.js). */
 const MINE = { fav: [], been: {} };
 try { Object.assign(MINE, JSON.parse(localStorage.getItem("mine")) || {}); } catch {}
 const known = id => HOUSES.some(h => h.id === id);
@@ -77,7 +78,41 @@ function toggleMine(kind, id) {
   else isBeen(id) ? delete MINE.been[id] : MINE.been[id] = today();
   if (!saveMine()) alert(L("이 브라우저에서는 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save your list. If you're in private mode, open the page normally."));
   refreshMine(id);
+  pushMine(id);
 }
+/* 로그인하면 내 찻집을 my_places 표에도 저장해요. account.js 가 window.jdCloud 를 만들어 줘요. 로그인하지 않으면 이 기기에만 남아요.
+   (제주다실의 app.js 와 같은 방식이에요) */
+const cloud = () => window.jdCloud?.on() ? window.jdCloud : null;
+const rowOf = id => ({ house_id: id, fav: isFav(id), been_on: MINE.been[id] || null });
+function pushMine(id) { const c = cloud(); if (c) isFav(id) || isBeen(id) ? c.put([rowOf(id)]) : c.del([id]); }
+/* 서버 목록과 이 기기 목록을 합쳐요: 찜은 어느 한쪽에만 있어도 남기고, 다녀온 날은 더 이른 날을 남겨요.
+   그다음 서버와 다른 것만 서버에 보내요 (저장에 실패했던 것도 이때 다시 보내져요). */
+let syncing = false;
+async function syncMine() {
+  const c = cloud(); if (!c || syncing) return;
+  syncing = true;
+  try {
+    const rows = await c.list(); if (!rows || !cloud()) return;
+    const server = {};
+    for (const r of rows) {
+      if (!known(r.house_id)) continue;
+      server[r.house_id] = r;
+      if (r.fav && !isFav(r.house_id)) MINE.fav.push(r.house_id);
+      if (r.been_on && (!isBeen(r.house_id) || r.been_on < MINE.been[r.house_id])) MINE.been[r.house_id] = r.been_on;
+    }
+    saveMine();
+    const ids = new Set([...MINE.fav, ...Object.keys(MINE.been)]);
+    const send = [...ids].filter(id => { const s = server[id]; return !s || s.fav !== isFav(id) || (s.been_on || null) !== (MINE.been[id] || null); }).map(rowOf);
+    if (send.length) await c.put(send);
+    refreshMine();
+  } finally { syncing = false; }
+}
+/* 로그인하면 합치고, 로그아웃하면 이 기기의 목록을 지워요 (서버에는 남아 있어서 다시 로그인하면 돌아와요) */
+addEventListener("jd-auth", e => {
+  const { id, why } = e.detail || {};
+  if (id) syncMine();
+  else if (why === "logout") { MINE.fav = []; MINE.been = {}; saveMine(); try { localStorage.removeItem("mineShot"); } catch {} refreshMine(); }
+});
 const CHIPS = [
   ["open", "오늘 여는 곳", h => status(h)[0] === "open"],
   ["quiet", "조용한 곳", h => h.quiet === "quiet"],
@@ -541,7 +576,7 @@ $("shotAdd").onclick = () => {
   let n = 0;
   for (const id of shotData.fav) if (typeof id === "string" && known(id) && !isFav(id)) { MINE.fav.push(id); n++; }
   for (const [id, d] of Object.entries(shotData.been)) if (known(id) && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isBeen(id)) { MINE.been[id] = d; n++; }
-  saveMine(); refreshMine(); shotDlg.close();
+  saveMine(); refreshMine(); shotDlg.close(); syncMine();
   $("mMsg").textContent = L(`그림 속 목록에서 ${n}개를 더했어요. 이미 있던 것은 그대로 두었어요.`, `Added ${n} from the image. Items you already had were kept.`, `已从图片中添加 ${n} 项，原有的项目保持不变。`, `画像から ${n} 件を追加しました。すでにあったものはそのままです。`);
 };
 document.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
@@ -730,7 +765,7 @@ const START = 5, kmFrom = h => {
   return Math.max(1, Math.round(Math.hypot((h.lat - lat) * 111, (h.lng - lng) * 111 * PROV[h.prov].K)));
 };
 const todayText = (i, n) => n === undefined ? L(TODAY[i][0], P().TODAY[i][0]) : L(opts(i)[n][0], opts(i)[n][1]);
-let answers = [], advised = false;
+let answers = [], advised = false, todayRun = 0, todaySaved = 0; // todayRun: 추천 받기를 누른 횟수 (같은 결과를 두 번 기록하지 않게)
 
 /* 오늘 갈 수 있는 곳만 고르고, 남은 곳이 적은 밤에는 내일 여는 곳에서 고름 */
 function openPlaces() {
@@ -855,6 +890,14 @@ function showToday(focus) {
       <div class="picks">${r.best.map((h, i) => pick(h, r.state(h), line(h), i, kmFrom(h))).join("")}</div>
       <div class="go"><button class="btn main" id="tSend" type="button">${L("친구에게 보내기", "Send to a friend")}</button><button class="btn" id="tHome" type="button">${L("첫 화면으로 가기", "Go to home")}</button><button class="btn" id="tClear" type="button">${L("처음부터 다시", "Start over")}</button></div><p class="told" id="tTold" role="status"></p>`;
     mini = r.best; drawMini();
+    if (todaySaved !== todayRun) { // 로그인했을 때만 서버에 남아요 (account.js). 언어를 바꿔 다시 그려도 한 번만
+      todaySaved = todayRun;
+      const ans = i => answers[i] == null ? null : opts(i)[answers[i]]?.[0] ?? null;
+      window.saveRecord?.({ from: "today", by: byAI ? "ai" : "rule",
+        conditions: { move: null, time: null, who: ans(0), area: [PROV[tProv]?.ko, ans(3)].filter(Boolean).join(" · "), extra: [ans(1), ans(2), ans(4), ans(5) && "출발: " + ans(5)].filter(Boolean) },
+        places: r.best.map((h, i) => ({ order: i + 1, id: h.id, name: h.ko.name, reason: said(h) || (r.why(h) ? "고른 답과 맞는 점: " + r.why(h) : null) })),
+        memo: lack ? lack.replace(/<[^>]*>/g, "") : null });
+    }
     $("tSend").onclick = () => send($("tTitle").textContent, `${$("tDate").textContent} ${$("tTitle").textContent}\n` + r.best.map((h, i) => `${i + 1}. ${h.name} (${provName(h.prov)} ${areaName(h)})`).join("\n"), "#today-" + r.best.map(h => h.id).join("-"), $("tTold"));
     $("tHome").onclick = () => { advised = false; answers = []; aiNote = ""; goFinder(tProv); };
     $("tClear").onclick = () => { advised = false; answers = []; aiNote = ""; showToday(true); };
@@ -878,7 +921,7 @@ function showToday(focus) {
         $("tMiss").textContent = L(`아직 답하지 않은 질문이 있어요: ${left.map(i => i + 1 + "번").join(", ")}`, `Please answer question ${left.map(i => i + 1).join(", ")}.`, `还有问题没有回答：第 ${left.map(i => i + 1).join("、")} 题`, `まだ答えていない質問があります：${left.map(i => i + 1 + "問目").join("、")}`);
         $("tQ" + left[0]).querySelector("input").focus(); return;
       }
-      advised = true; ai = null; if (AI) askAI(); showToday(true);
+      advised = true; ai = null; todayRun++; if (AI) askAI(); showToday(true);
     };
   }
   if (focus) { scrollTo(0, 0); (advised ? $("tHead") : $("tTitle")).focus({ preventScroll: true }); }
@@ -952,6 +995,7 @@ function applyLang() {
   document.querySelectorAll("#langMenu [data-lang]").forEach(b => b.setAttribute("aria-checked", b.dataset.lang === lang));
   setIntro();
   navMine();
+  dispatchEvent(new CustomEvent("jd-lang", { detail: lang })); // account.js 같은 다른 글도 바꾸게 알려요
 }
 const keep = v => { try { return v ? localStorage.setItem("lang", v) : localStorage.getItem("lang"); } catch { return null; } };
 /* 언어 단추 하나를 누르면 네 가지 언어 중에서 고르는 작은 메뉴가 열려요 */
@@ -1000,7 +1044,7 @@ function route() {
     showQuiz();
     if (then === "save" && picks.length === ASK.length) $("qSave").click();
   } else if (page === "today") showToday();
-  else if (page === "mine") { showMine(); $("mQ").value || $("mTitle").focus(); }
+  else if (page === "mine") { showMine(); $("mQ").value || $("mTitle").focus(); syncMine(); }
   else {
     const [id, house] = location.hash.slice(1).split("."), want = LIVE.some(p => p.id === id) ? id : null; // #seoul.sicha 처럼 찻집 id를 붙이면 그 찻집 상세가 열려요
     if (want !== cur || !ready) { ready = true; setProv(want); }
