@@ -291,3 +291,25 @@ header.top .install{white-space:nowrap}
 @media(max-width:640px){.acct-btn{margin-left:6px;padding:0 9px}.acct-btn .t{display:none}}
 @media(max-width:480px){.acct-btn{min-width:40px;margin-left:4px;padding:0 7px}}
 @media(max-width:370px){.acct-btn{min-width:36px;margin-left:3px;padding:0 5px}}
+
+/* 찻집 메모 */
+.mark.memo{gap:6px}
+.mark.memo.has{background:#efe6cf;border-color:#b08a3e;color:#5a4318}
+#memo .memowrap{padding:20px 22px 22px}
+#memo .shothead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#memo .shothead h2{margin:0;font-size:22px}
+#memo .x{min-width:44px;min-height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
+#memo .note{margin:6px 0;color:var(--muted,#5b6468);font-size:14px}
+.mfield{display:block;margin:16px 0 0}
+.mfield>span{display:block;margin-bottom:6px;font-weight:600}
+.mfield small{font-weight:400;color:var(--muted,#5b6468)}
+.mfield input[type=text],.mfield textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #b9c2c4;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.mfield textarea{resize:vertical;line-height:1.6}
+.mphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:10px}
+.mphotos:empty{display:none}
+.mphotos figure{position:relative;margin:0;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#e7e9e6}
+.mphotos img{width:100%;height:100%;object-fit:cover;display:block}
+.mphotos button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:#16242acc;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#memo .shotbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#memo .btn.danger{color:#a03a22;border-color:#a03a22}
+#memo .confirm{margin-top:18px;padding:12px 14px;border:1px solid #a03a22;border-radius:6px}#memo .confirm p{margin:0 0 4px}

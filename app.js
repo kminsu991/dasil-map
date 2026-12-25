@@ -438,22 +438,23 @@ function openDetail(id) {
   $("dClose").onclick = () => dlg.close();
 }
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-function markBtns(id) {
+function markBtns(id, memo = false) {
   return `<button type="button" class="mark" data-mark="fav" data-id="${id}" aria-pressed="${isFav(id)}">${isFav(id) ? "♥ " + L("찜했어요", "Saved") : "♡ " + L("찜하기", "Save")}</button>` +
+    (memo && isBeen(id) ? memoBtn(id) : "") +
     `<button type="button" class="mark" data-mark="been" data-id="${id}" aria-pressed="${isBeen(id)}">${isBeen(id) ? "✓ " + L("다녀왔어요", "Visited") + `<small>${dateText(MINE.been[id])}</small>` : L("다녀왔어요", "I've been")}</button>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (b) { e.stopPropagation(); toggleMine(b.dataset.mark, b.dataset.id); } }, true);
 /* 찜이나 다녀왔어요를 바꾸면 보이는 곳을 모두 새로 그림 */
 function refreshMine(id) {
-  new Set([...document.querySelectorAll(`.marks [data-id="${id}"]`)].map(b => b.parentNode)).forEach(m => m.innerHTML = markBtns(id));
+  new Set([...document.querySelectorAll(`.marks [data-id="${id}"]`)].map(b => b.parentNode)).forEach(m => m.innerHTML = markBtns(id, m.dataset.memo === "1"));
   if (!$("mine").hidden) showMine(); else if (!$("finder").hidden) render();
   navMine();
 }
 const navMine = () => { const n = MINE.fav.length + Object.keys(MINE.been).length; $("navMine").innerHTML = L("내 찻집", "My list") + (n ? ` <span class="ncount">${n}</span>` : ""); };
 
 /* ---------- 내 찻집 화면 (#mine) ---------- */
-function mineCard(h, sub) {
-  return `<li class="mrow"><button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${provName(h.prov)} · ${areaName(h)}</p>${sub ? `<p class="why">${sub}</p>` : ""}</div></button><div class="marks">${markBtns(h.id)}</div></li>`;
+function mineCard(h, sub, memo = false) {
+  return `<li class="mrow"><button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${provName(h.prov)} · ${areaName(h)}</p>${sub ? `<p class="why">${sub}</p>` : ""}</div></button><div class="marks"${memo ? ' data-memo="1"' : ""}>${markBtns(h.id, memo)}</div></li>`;
 }
 function showMine() {
   const by = id => HOUSES.find(h => h.id === id);
@@ -466,10 +467,119 @@ function showMine() {
   $("mBeenH").textContent = L(`다녀온 곳 ${been.length}곳`, `Visited (${been.length})`, `去过（${been.length}）`, `訪問済み（${been.length}）`);
   const none = t => `<li class="empty"><p>${t}</p></li>`;
   $("mFav").innerHTML = fav.length ? fav.map(h => mineCard(h)).join("") : none(L("아직 없어요. 위에서 찻집을 찾아 '찜하기'를 눌러 보세요.", "Nothing yet. Find a teahouse above and tap Save."));
-  $("mBeen").innerHTML = been.length ? been.map(([h, d]) => mineCard(h, L(dateText(d) + "에 다녀옴", "Visited " + dateText(d), dateText(d) + " 去过", dateText(d) + " 訪問"))).join("") : none(L("아직 없어요. 다녀온 찻집에서 '다녀왔어요'를 눌러 보세요.", "Nothing yet. Tap I've been on a teahouse you visited."));
+  $("mBeen").innerHTML = been.length ? been.map(([h, d]) => mineCard(h, L(dateText(d) + "에 다녀옴", "Visited " + dateText(d), dateText(d) + " 去过", dateText(d) + " 訪問"), true)).join("") : none(L("아직 없어요. 다녀온 찻집에서 '다녀왔어요'를 눌러 보세요.", "Nothing yet. Tap I've been on a teahouse you visited."));
 }
 $("mQ").addEventListener("input", showMine);
 $("mForm").addEventListener("submit", e => e.preventDefault());
+/* ---------- 찻집 메모 (다녀온 곳마다 하나) ----------
+   다녀온 곳 목록의 '메모 쓰기' 단추로 열어요. 마신 차, 그날의 맛과 느낌, 사진(4장까지)을 남겨요.
+   사진이 커서 localStorage 대신 이 기기의 IndexedDB("dasil-memo")에 저장해요. 로그인해도 서버로 보내지 않아요.
+   사진은 긴 변 1280px JPEG로 줄여서 저장해요. 메모가 있는 찻집 id는 localStorage "memoIds"에도 적어 둬서 단추 글자를 바로 그려요.
+   '다녀왔어요'를 해제해도 메모는 지우지 않아요. 다시 다녀왔어요를 누르면 그대로 보여요. */
+const MEMO_MAX_PHOTOS = 4;
+const memoIds = new Set((() => { try { return JSON.parse(localStorage.getItem("memoIds")) || []; } catch { return []; } })());
+const saveMemoIds = () => { try { localStorage.setItem("memoIds", JSON.stringify([...memoIds])); } catch {} };
+let memoDB = null;
+function memoOpen() {
+  if (memoDB) return memoDB;
+  memoDB = new Promise((ok, no) => {
+    try {
+      const r = indexedDB.open("dasil-memo", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("memos", { keyPath: "id" });
+      r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+    } catch (e) { no(e); }
+  });
+  memoDB.catch(() => { memoDB = null; });
+  return memoDB;
+}
+async function memoTx(mode, fn) {
+  const db = await memoOpen();
+  return new Promise((ok, no) => { const t = db.transaction("memos", mode), s = t.objectStore("memos"); const r = fn(s); t.oncomplete = () => ok(r?.result); t.onerror = () => no(t.error); t.onabort = () => no(t.error); });
+}
+const memoGet = id => memoTx("readonly", s => s.get(id));
+const memoPut = m => memoTx("readwrite", s => s.put(m));
+const memoDel = id => memoTx("readwrite", s => s.delete(id));
+/* 저장된 메모 id를 실제 DB와 맞춰요 (다른 탭에서 지웠거나 브라우저 데이터를 지운 경우) */
+memoOpen().then(() => memoTx("readonly", s => s.getAllKeys())).then(keys => {
+  const now = new Set(keys || []); const same = now.size === memoIds.size && [...now].every(k => memoIds.has(k));
+  if (!same) { memoIds.clear(); now.forEach(k => memoIds.add(k)); saveMemoIds(); if (!$("mine").hidden) showMine(); }
+}).catch(() => {});
+function memoBtn(id) {
+  const has = memoIds.has(id);
+  return `<button type="button" class="mark memo${has ? " has" : ""}" data-memo-id="${id}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg>${has ? L("메모 보기", "View note", "查看笔记", "メモを見る") : L("메모 쓰기", "Write a note", "写笔记", "メモを書く")}</button>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-memo-id]"); if (b) { e.stopPropagation(); openMemo(b.dataset.memoId); } }, true);
+/* 사진을 긴 변 1280px JPEG로 줄여요 (휴대폰 사진은 그대로면 몇 MB라서) */
+async function shrinkPhoto(file) {
+  let img;
+  try { img = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const w0 = img.width || img.naturalWidth, h0 = img.height || img.naturalHeight, k = Math.min(1, 1280 / Math.max(w0, h0));
+  const c = document.createElement("canvas"); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.82));
+}
+let memoDlg = null;
+async function openMemo(id) {
+  const h = HOUSES.find(x => x.id === id); if (!h) return;
+  if (!memoDlg) {
+    memoDlg = document.createElement("dialog"); memoDlg.id = "memo"; memoDlg.setAttribute("aria-labelledby", "memoTitle");
+    document.body.appendChild(memoDlg);
+    memoDlg.addEventListener("click", e => { if (e.target === memoDlg) memoDlg.close(); });
+    memoDlg.addEventListener("close", () => memoDlg.querySelectorAll("img[data-url]").forEach(i => URL.revokeObjectURL(i.src)));
+  }
+  let old = null;
+  try { old = await memoGet(id); } catch { alert(L("이 브라우저에서는 메모를 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save notes. If you're in private mode, open the page normally.", "此浏览器无法保存笔记。如果在无痕模式，请用普通模式打开。", "このブラウザではメモを保存できません。プライベートモードなら通常モードで開いてください。")); return; }
+  const photos = [...(old?.photos || [])];
+  const teas = [...new Set(h.menu.map(m => m.replace(/\s*[₩(（].*$/, "").trim()).filter(Boolean))];
+  const day = MINE.been[id] ? dateText(MINE.been[id]) : "";
+  memoDlg.innerHTML = `<form class="memowrap" method="dialog">
+    <div class="shothead"><h2 id="memoTitle">${L(`${h.name} 메모`, `Note: ${h.name}`, `笔记：${h.name}`, `メモ：${h.name}`)}</h2><button type="button" class="x" data-close aria-label="${L("닫기", "Close", "关闭", "閉じる")}">×</button></div>
+    ${day ? `<p class="note">${L(day + "에 다녀옴", "Visited " + day, day + " 去过", day + " 訪問")}</p>` : ""}
+    <label class="mfield"><span>${L("마신 차", "Tea I had", "喝了什么茶", "飲んだお茶")}</span><input id="memoTea" type="text" maxlength="100" list="memoTeas" autocomplete="off" placeholder="${L("예: 쌍화차", "e.g. green tea", "例：绿茶", "例：緑茶")}"></label>
+    <datalist id="memoTeas">${teas.map(t => `<option value="${esc(t)}">`).join("")}</datalist>
+    <label class="mfield"><span>${L("그날의 맛과 느낌", "How it tasted and felt", "当天的味道和感受", "その日の味と気分")}</span><textarea id="memoText" rows="5" maxlength="2000" placeholder="${L("향, 맛, 자리, 함께한 사람… 무엇이든 적어 보세요.", "Aroma, taste, the seat, who you were with… anything.", "香气、味道、座位、和谁一起……什么都可以写。", "香り、味、席、一緒にいた人…何でも書いてみてください。")}"></textarea></label>
+    <div class="mfield"><span>${L("사진", "Photos", "照片", "写真")} <small id="memoCount"></small></span><div class="mphotos" id="memoPhotos"></div>
+      <label class="btn" id="memoAdd"><span>${L("사진 넣기", "Add photos", "添加照片", "写真を追加")}</span><input id="memoFile" type="file" accept="image/*" multiple hidden></label></div>
+    <p class="note">${L("메모와 사진은 이 기기의 브라우저에만 저장돼요. 다른 기기에서는 보이지 않고, 브라우저 데이터를 지우면 함께 지워져요.", "Notes and photos are saved only in this browser on this device. They won't show on other devices and are erased if you clear your browser data.", "笔记和照片只保存在这台设备的浏览器里。其他设备看不到，清除浏览器数据时会一起删除。", "メモと写真はこの端末のブラウザにだけ保存されます。ほかの端末では見えず、ブラウザのデータを消すと一緒に消えます。")}</p>
+    <p class="note" id="memoMsg" role="status"></p>
+    <div class="shotbtns" id="memoBtns"><button type="button" class="btn main" id="memoSave">${L("저장", "Save", "保存", "保存")}</button>${old ? `<button type="button" class="btn danger" id="memoDelAsk">${L("메모 지우기", "Delete note", "删除笔记", "メモを消す")}</button>` : ""}<button type="button" class="btn" data-close>${L("닫기", "Close", "关闭", "閉じる")}</button></div>
+  </form>`;
+  const $m = s => memoDlg.querySelector(s);
+  $m("#memoTea").value = old?.tea || ""; $m("#memoText").value = old?.text || "";
+  memoDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => memoDlg.close());
+  const drawPhotos = () => {
+    memoDlg.querySelectorAll("img[data-url]").forEach(i => URL.revokeObjectURL(i.src));
+    $m("#memoPhotos").innerHTML = photos.map((p, i) => `<figure><img data-url src="${URL.createObjectURL(p)}" alt="${L(`사진 ${i + 1}`, `Photo ${i + 1}`, `照片 ${i + 1}`, `写真 ${i + 1}`)}"><button type="button" data-del="${i}" aria-label="${L(`사진 ${i + 1} 빼기`, `Remove photo ${i + 1}`, `移除照片 ${i + 1}`, `写真 ${i + 1} を外す`)}">×</button></figure>`).join("");
+    $m("#memoCount").textContent = `${photos.length}/${MEMO_MAX_PHOTOS}`;
+    $m("#memoAdd").hidden = photos.length >= MEMO_MAX_PHOTOS;
+    $m("#memoPhotos").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { photos.splice(+b.dataset.del, 1); drawPhotos(); });
+  };
+  drawPhotos();
+  $m("#memoFile").onchange = async e => {
+    const all = [...e.target.files], files = all.slice(0, MEMO_MAX_PHOTOS - photos.length); e.target.value = "";
+    $m("#memoMsg").textContent = L("사진을 줄이는 중…", "Preparing photos…", "正在处理照片……", "写真を準備しています…");
+    for (const f of files) { try { const b = await shrinkPhoto(f); if (b) photos.push(b); } catch {} }
+    $m("#memoMsg").textContent = all.length > files.length ? L(`사진은 ${MEMO_MAX_PHOTOS}장까지 넣을 수 있어요.`, `You can add up to ${MEMO_MAX_PHOTOS} photos.`, `最多可添加 ${MEMO_MAX_PHOTOS} 张照片。`, `写真は${MEMO_MAX_PHOTOS}枚まで追加できます。`) : "";
+    drawPhotos();
+  };
+  $m("#memoSave").onclick = async () => {
+    const tea = $m("#memoTea").value.trim(), text = $m("#memoText").value.trim();
+    try {
+      if (!tea && !text && !photos.length) { if (old) await memoDel(id); memoIds.delete(id); }
+      else { await memoPut({ id, tea, text, photos, visited: MINE.been[id] || null, created: old?.created || new Date().toISOString(), updated: new Date().toISOString() }); memoIds.add(id); }
+      saveMemoIds(); memoDlg.close(); refreshMine(id);
+    } catch {
+      $m("#memoMsg").textContent = L("저장하지 못했어요. 기기 저장 공간이 모자라면 사진을 줄여 보세요.", "Couldn't save. If your device is low on space, try fewer photos.", "未能保存。如果设备空间不足，请减少照片。", "保存できませんでした。端末の空きが少なければ写真を減らしてください。");
+    }
+  };
+  if (old) $m("#memoDelAsk").onclick = () => {
+    $m("#memoBtns").outerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="memoAsk"><p id="memoAsk">${L("이 메모와 사진을 지울까요? 지우면 되돌릴 수 없어요.", "Delete this note and its photos? This cannot be undone.", "要删除这条笔记和照片吗？删除后无法恢复。", "このメモと写真を消しますか？消すと元に戻せません。")}</p><div class="shotbtns"><button type="button" class="btn danger" id="memoDel">${L("지우기", "Delete", "删除", "消す")}</button><button type="button" class="btn" data-close>${L("그만두기", "Cancel", "取消", "やめる")}</button></div></div>`;
+    memoDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => memoDlg.close());
+    $m("#memoDel").onclick = async () => { try { await memoDel(id); } catch {} memoIds.delete(id); saveMemoIds(); memoDlg.close(); refreshMine(id); };
+  };
+  memoDlg.showModal(); memoDlg.scrollTop = 0;
+}
 /* ---------- 내 찻집을 그림(PNG)으로 저장하고 다시 보기 ----------
    - 이미지로 저장: 찜한 곳과 다녀온 곳을 그림으로 그려 내려받아요. 마지막 그림은 이 기기에도 보관해요(localStorage "mineShot").
    - 저장한 이미지 보기: 마지막으로 저장한 그림을 보여 줘요. 다른 그림 파일을 골라 볼 수도 있어요.
