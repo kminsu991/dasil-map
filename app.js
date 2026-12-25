@@ -471,14 +471,18 @@ function showMine() {
 }
 $("mQ").addEventListener("input", showMine);
 $("mForm").addEventListener("submit", e => e.preventDefault());
-/* ---------- 찻집 메모 (다녀온 곳마다 하나) ----------
-   다녀온 곳 목록의 '메모 쓰기' 단추로 열어요. 마신 차, 그날의 맛과 느낌, 사진(4장까지)을 남겨요.
-   사진이 커서 localStorage 대신 이 기기의 IndexedDB("dasil-memo")에 저장해요. 로그인해도 서버로 보내지 않아요.
-   사진은 긴 변 1280px JPEG로 줄여서 저장해요. 메모가 있는 찻집 id는 localStorage "memoIds"에도 적어 둬서 단추 글자를 바로 그려요.
-   '다녀왔어요'를 해제해도 메모는 지우지 않아요. 다시 다녀왔어요를 누르면 그대로 보여요. */
+/* ---------- 찻집 메모 (다녀온 날마다 하나씩) ----------
+   다녀온 곳 목록의 '새 메모' 단추로 써요. 저장한 메모는 그 단추 밑에 날짜 단추로 쌓이고, 날짜를 누르면 다시 보고 고칠 수 있어요.
+   메모 하나: 다녀온 날, 마신 차, 그날의 맛과 느낌, 사진(4장까지).
+   사진이 커서 localStorage 대신 이 기기의 IndexedDB("dasil-memo", 표 "memos")에 저장해요. 로그인해도 서버로 보내지 않아요.
+   표의 한 줄은 찻집 하나: { id: 찻집 id, entries: [{ key, date, tea, text, photos, created, updated }] }
+   (예전 한 찻집 한 메모 모양 { id, tea, text, photos, visited } 은 읽을 때 entries 하나로 바꿔요.)
+   날짜 단추를 바로 그리려고 localStorage "memoDates"에 { 찻집 id: [{ key, date }] } 를 함께 적어 둬요.
+   '다녀왔어요'를 해제해도 메모는 지우지 않아요. */
 const MEMO_MAX_PHOTOS = 4;
-const memoIds = new Set((() => { try { return JSON.parse(localStorage.getItem("memoIds")) || []; } catch { return []; } })());
-const saveMemoIds = () => { try { localStorage.setItem("memoIds", JSON.stringify([...memoIds])); } catch {} };
+const memoDates = (() => { try { return JSON.parse(localStorage.getItem("memoDates")) || {}; } catch { return {}; } })();
+const saveMemoDates = () => { try { localStorage.setItem("memoDates", JSON.stringify(memoDates)); } catch {} };
+try { localStorage.removeItem("memoIds"); } catch {} // 예전 이름
 let memoDB = null;
 function memoOpen() {
   if (memoDB) return memoDB;
@@ -496,19 +500,34 @@ async function memoTx(mode, fn) {
   const db = await memoOpen();
   return new Promise((ok, no) => { const t = db.transaction("memos", mode), s = t.objectStore("memos"); const r = fn(s); t.oncomplete = () => ok(r?.result); t.onerror = () => no(t.error); t.onabort = () => no(t.error); });
 }
-const memoGet = id => memoTx("readonly", s => s.get(id));
-const memoPut = m => memoTx("readwrite", s => s.put(m));
-const memoDel = id => memoTx("readwrite", s => s.delete(id));
-/* 저장된 메모 id를 실제 DB와 맞춰요 (다른 탭에서 지웠거나 브라우저 데이터를 지운 경우) */
-memoOpen().then(() => memoTx("readonly", s => s.getAllKeys())).then(keys => {
-  const now = new Set(keys || []); const same = now.size === memoIds.size && [...now].every(k => memoIds.has(k));
-  if (!same) { memoIds.clear(); now.forEach(k => memoIds.add(k)); saveMemoIds(); if (!$("mine").hidden) showMine(); }
-}).catch(() => {});
-function memoBtn(id) {
-  const has = memoIds.has(id);
-  return `<button type="button" class="mark memo${has ? " has" : ""}" data-memo-id="${id}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg>${has ? L("메모 보기", "View note", "查看笔记", "メモを見る") : L("메모 쓰기", "Write a note", "写笔记", "メモを書く")}</button>`;
+const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const upgradeRow = r => !r ? null : r.entries ? r : { id: r.id, entries: (r.tea || r.text || r.photos?.length) ? [{ key: newKey(), date: r.visited || (r.created || "").slice(0, 10) || today(), tea: r.tea || "", text: r.text || "", photos: r.photos || [], created: r.created || null, updated: r.updated || null }] : [] };
+const memoRow = async id => upgradeRow(await memoTx("readonly", s => s.get(id))) || { id, entries: [] };
+const byDate = (a, b) => a.date === b.date ? (a.created < b.created ? 1 : -1) : a.date < b.date ? 1 : -1; // 최근 날짜 먼저
+async function memoWrite(row) {
+  row.entries.sort(byDate);
+  if (row.entries.length) await memoTx("readwrite", s => s.put(row)); else await memoTx("readwrite", s => s.delete(row.id));
+  if (row.entries.length) memoDates[row.id] = row.entries.map(e => ({ key: e.key, date: e.date })); else delete memoDates[row.id];
+  saveMemoDates();
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-memo-id]"); if (b) { e.stopPropagation(); openMemo(b.dataset.memoId); } }, true);
+/* 날짜 단추 목록을 실제 DB와 맞춰요 (예전 모양 바꾸기, 다른 탭에서 고친 것, 브라우저 데이터를 지운 경우) */
+memoOpen().then(() => memoTx("readonly", s => s.getAll())).then(async rows => {
+  const fresh = {}, before = JSON.stringify(memoDates);
+  for (const r0 of rows || []) { const r = upgradeRow(r0); if (r !== r0) await memoWrite(r); if (r.entries.length) fresh[r.id] = r.entries.sort(byDate).map(e => ({ key: e.key, date: e.date })); }
+  if (JSON.stringify(fresh) !== before) { for (const k in memoDates) delete memoDates[k]; Object.assign(memoDates, fresh); saveMemoDates(); if (!$("mine").hidden) showMine(); }
+}).catch(() => {});
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDate = d => { const [y, m, dd] = d.split("-").map(Number); return L(`${y}. ${m}. ${dd}.`, `${dd} ${MON[m - 1]} ${y}`, `${y}年${m}月${dd}日`, `${y}年${m}月${dd}日`); };
+/* 날짜 단추에는 올해면 연도를 빼요 (휴대폰에서 한 줄에 여러 개 들어가게) */
+const chipDate = d => { const [y, m, dd] = d.split("-").map(Number); return y !== new Date().getFullYear() ? shortDate(d) : L(`${m}월 ${dd}일`, `${dd} ${MON[m - 1]}`, `${m}月${dd}日`, `${m}月${dd}日`); };
+const MEMO_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg>`;
+/* 찜하기 옆: 새 메모 단추, 그 밑: 저장한 메모의 날짜 단추들 */
+function memoBtn(id) {
+  const list = memoDates[id] || [];
+  return `<button type="button" class="mark memo" data-memo-id="${id}">${MEMO_ICON}${L("새 메모", "New note", "新笔记", "新しいメモ")}</button>` +
+    (list.length ? `<div class="memodates" role="group" aria-label="${L("저장한 메모", "Saved notes", "已保存的笔记", "保存したメモ")}">${list.map(e => `<button type="button" class="mdate" data-memo-id="${id}" data-memo-key="${e.key}" aria-label="${L(`${shortDate(e.date)} 메모 보기`, `Open note from ${shortDate(e.date)}`, `查看 ${shortDate(e.date)} 的笔记`, `${shortDate(e.date)} のメモを見る`)}">${MEMO_ICON}${chipDate(e.date)}</button>`).join("")}</div>` : "");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-memo-id]"); if (b) { e.stopPropagation(); openMemo(b.dataset.memoId, b.dataset.memoKey || null); } }, true);
 /* 사진을 긴 변 1280px JPEG로 줄여요 (휴대폰 사진은 그대로면 몇 MB라서) */
 async function shrinkPhoto(file) {
   let img;
@@ -520,7 +539,8 @@ async function shrinkPhoto(file) {
   return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.82));
 }
 let memoDlg = null;
-async function openMemo(id) {
+/* key가 없으면 새 메모, 있으면 그 날짜의 메모를 열어 보고 고쳐요 */
+async function openMemo(id, key) {
   const h = HOUSES.find(x => x.id === id); if (!h) return;
   if (!memoDlg) {
     memoDlg = document.createElement("dialog"); memoDlg.id = "memo"; memoDlg.setAttribute("aria-labelledby", "memoTitle");
@@ -528,24 +548,27 @@ async function openMemo(id) {
     memoDlg.addEventListener("click", e => { if (e.target === memoDlg) memoDlg.close(); });
     memoDlg.addEventListener("close", () => memoDlg.querySelectorAll("img[data-url]").forEach(i => URL.revokeObjectURL(i.src)));
   }
-  let old = null;
-  try { old = await memoGet(id); } catch { alert(L("이 브라우저에서는 메모를 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save notes. If you're in private mode, open the page normally.", "此浏览器无法保存笔记。如果在无痕模式，请用普通模式打开。", "このブラウザではメモを保存できません。プライベートモードなら通常モードで開いてください。")); return; }
+  let row;
+  try { row = await memoRow(id); } catch { alert(L("이 브라우저에서는 메모를 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save notes. If you're in private mode, open the page normally.", "此浏览器无法保存笔记。如果在无痕模式，请用普通模式打开。", "このブラウザではメモを保存できません。プライベートモードなら通常モードで開いてください。")); return; }
+  const old = key ? row.entries.find(e => e.key === key) : null;
+  if (key && !old) { await memoWrite(row); refreshMine(id); return; } // 다른 곳에서 지운 메모
   const photos = [...(old?.photos || [])];
   const teas = [...new Set(h.menu.map(m => m.replace(/\s*[₩(（].*$/, "").trim()).filter(Boolean))];
-  const day = MINE.been[id] ? dateText(MINE.been[id]) : "";
   memoDlg.innerHTML = `<form class="memowrap" method="dialog">
-    <div class="shothead"><h2 id="memoTitle">${L(`${h.name} 메모`, `Note: ${h.name}`, `笔记：${h.name}`, `メモ：${h.name}`)}</h2><button type="button" class="x" data-close aria-label="${L("닫기", "Close", "关闭", "閉じる")}">×</button></div>
-    ${day ? `<p class="note">${L(day + "에 다녀옴", "Visited " + day, day + " 去过", day + " 訪問")}</p>` : ""}
+    <div class="shothead"><h2 id="memoTitle">${old ? L(`${h.name} 메모`, `Note: ${h.name}`, `笔记：${h.name}`, `メモ：${h.name}`) : L(`${h.name} 새 메모`, `New note: ${h.name}`, `新笔记：${h.name}`, `新しいメモ：${h.name}`)}</h2><button type="button" class="x" data-close aria-label="${L("닫기", "Close", "关闭", "閉じる")}">×</button></div>
+    <label class="mfield"><span>${L("다녀온 날", "Date of visit", "去的日期", "訪れた日")}</span><input id="memoDate" type="date" required max="${today()}"></label>
     <label class="mfield"><span>${L("마신 차", "Tea I had", "喝了什么茶", "飲んだお茶")}</span><input id="memoTea" type="text" maxlength="100" list="memoTeas" autocomplete="off" placeholder="${L("예: 쌍화차", "e.g. green tea", "例：绿茶", "例：緑茶")}"></label>
     <datalist id="memoTeas">${teas.map(t => `<option value="${esc(t)}">`).join("")}</datalist>
     <label class="mfield"><span>${L("그날의 맛과 느낌", "How it tasted and felt", "当天的味道和感受", "その日の味と気分")}</span><textarea id="memoText" rows="5" maxlength="2000" placeholder="${L("향, 맛, 자리, 함께한 사람… 무엇이든 적어 보세요.", "Aroma, taste, the seat, who you were with… anything.", "香气、味道、座位、和谁一起……什么都可以写。", "香り、味、席、一緒にいた人…何でも書いてみてください。")}"></textarea></label>
     <div class="mfield"><span>${L("사진", "Photos", "照片", "写真")} <small id="memoCount"></small></span><div class="mphotos" id="memoPhotos"></div>
       <label class="btn" id="memoAdd"><span>${L("사진 넣기", "Add photos", "添加照片", "写真を追加")}</span><input id="memoFile" type="file" accept="image/*" multiple hidden></label></div>
+    ${old?.updated ? `<p class="note">${L("마지막으로 고친 날", "Last edited", "最后修改", "最終更新")}: ${shortDate(old.updated.slice(0, 10))}</p>` : ""}
     <p class="note">${L("메모와 사진은 이 기기의 브라우저에만 저장돼요. 다른 기기에서는 보이지 않고, 브라우저 데이터를 지우면 함께 지워져요.", "Notes and photos are saved only in this browser on this device. They won't show on other devices and are erased if you clear your browser data.", "笔记和照片只保存在这台设备的浏览器里。其他设备看不到，清除浏览器数据时会一起删除。", "メモと写真はこの端末のブラウザにだけ保存されます。ほかの端末では見えず、ブラウザのデータを消すと一緒に消えます。")}</p>
     <p class="note" id="memoMsg" role="status"></p>
-    <div class="shotbtns" id="memoBtns"><button type="button" class="btn main" id="memoSave">${L("저장", "Save", "保存", "保存")}</button>${old ? `<button type="button" class="btn danger" id="memoDelAsk">${L("메모 지우기", "Delete note", "删除笔记", "メモを消す")}</button>` : ""}<button type="button" class="btn" data-close>${L("닫기", "Close", "关闭", "閉じる")}</button></div>
+    <div class="shotbtns" id="memoBtns"><button type="button" class="btn main" id="memoSave">${old ? L("고친 내용 저장", "Save changes", "保存修改", "変更を保存") : L("메모 저장", "Save note", "保存笔记", "メモを保存")}</button>${old ? `<button type="button" class="btn danger" id="memoDelAsk">${L("이 메모 지우기", "Delete this note", "删除这条笔记", "このメモを消す")}</button>` : ""}<button type="button" class="btn" data-close>${L("닫기", "Close", "关闭", "閉じる")}</button></div>
   </form>`;
   const $m = s => memoDlg.querySelector(s);
+  $m("#memoDate").value = old?.date || today();
   $m("#memoTea").value = old?.tea || ""; $m("#memoText").value = old?.text || "";
   memoDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => memoDlg.close());
   const drawPhotos = () => {
@@ -564,19 +587,22 @@ async function openMemo(id) {
     drawPhotos();
   };
   $m("#memoSave").onclick = async () => {
-    const tea = $m("#memoTea").value.trim(), text = $m("#memoText").value.trim();
+    const date = $m("#memoDate").value, tea = $m("#memoTea").value.trim(), text = $m("#memoText").value.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $m("#memoMsg").textContent = L("다녀온 날을 골라 주세요.", "Please choose the date of your visit.", "请选择去的日期。", "訪れた日を選んでください。"); $m("#memoDate").focus(); return; }
+    if (!tea && !text && !photos.length) { $m("#memoMsg").textContent = L("마신 차, 맛과 느낌, 사진 중 하나는 남겨 주세요.", "Add a tea, a few words or a photo first.", "请至少写下茶名、感受或添加照片。", "お茶、感想、写真のどれかを入れてください。"); return; }
     try {
-      if (!tea && !text && !photos.length) { if (old) await memoDel(id); memoIds.delete(id); }
-      else { await memoPut({ id, tea, text, photos, visited: MINE.been[id] || null, created: old?.created || new Date().toISOString(), updated: new Date().toISOString() }); memoIds.add(id); }
-      saveMemoIds(); memoDlg.close(); refreshMine(id);
+      const now = new Date().toISOString(), fresh = await memoRow(id); // 열어 둔 사이 다른 탭에서 바뀌었을 수 있어서 다시 읽어요
+      const entry = { key: old?.key || newKey(), date, tea, text, photos, created: old?.created || now, updated: old ? now : null };
+      fresh.entries = fresh.entries.filter(e => e.key !== entry.key).concat(entry);
+      await memoWrite(fresh); memoDlg.close(); refreshMine(id);
     } catch {
       $m("#memoMsg").textContent = L("저장하지 못했어요. 기기 저장 공간이 모자라면 사진을 줄여 보세요.", "Couldn't save. If your device is low on space, try fewer photos.", "未能保存。如果设备空间不足，请减少照片。", "保存できませんでした。端末の空きが少なければ写真を減らしてください。");
     }
   };
   if (old) $m("#memoDelAsk").onclick = () => {
-    $m("#memoBtns").outerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="memoAsk"><p id="memoAsk">${L("이 메모와 사진을 지울까요? 지우면 되돌릴 수 없어요.", "Delete this note and its photos? This cannot be undone.", "要删除这条笔记和照片吗？删除后无法恢复。", "このメモと写真を消しますか？消すと元に戻せません。")}</p><div class="shotbtns"><button type="button" class="btn danger" id="memoDel">${L("지우기", "Delete", "删除", "消す")}</button><button type="button" class="btn" data-close>${L("그만두기", "Cancel", "取消", "やめる")}</button></div></div>`;
+    $m("#memoBtns").outerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="memoAsk"><p id="memoAsk">${L(`${shortDate(old.date)} 메모와 사진을 지울까요? 지우면 되돌릴 수 없어요.`, `Delete the note from ${shortDate(old.date)} and its photos? This cannot be undone.`, `要删除 ${shortDate(old.date)} 的笔记和照片吗？删除后无法恢复。`, `${shortDate(old.date)} のメモと写真を消しますか？消すと元に戻せません。`)}</p><div class="shotbtns"><button type="button" class="btn danger" id="memoDel">${L("지우기", "Delete", "删除", "消す")}</button><button type="button" class="btn" data-close>${L("그만두기", "Cancel", "取消", "やめる")}</button></div></div>`;
     memoDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => memoDlg.close());
-    $m("#memoDel").onclick = async () => { try { await memoDel(id); } catch {} memoIds.delete(id); saveMemoIds(); memoDlg.close(); refreshMine(id); };
+    $m("#memoDel").onclick = async () => { try { const fresh = await memoRow(id); fresh.entries = fresh.entries.filter(e => e.key !== old.key); await memoWrite(fresh); } catch {} memoDlg.close(); refreshMine(id); };
   };
   memoDlg.showModal(); memoDlg.scrollTop = 0;
 }

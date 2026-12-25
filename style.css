@@ -294,10 +294,13 @@ header.top .install{white-space:nowrap}
 
 /* 찻집 메모 */
 .mark.memo{gap:6px}
-.mark.memo.has{background:#efe6cf;border-color:#b08a3e;color:#5a4318}
+.memodates{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin:-2px 0 2px}
+.mdate{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 11px;border:1px solid #b08a3e;border-radius:999px;background:#efe6cf;color:#5a4318;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mdate svg{width:15px;height:15px}
 #memo .memowrap{padding:20px 22px 22px}
 #memo .shothead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #memo .shothead h2{margin:0;font-size:22px}
+.mfield input[type=date]{width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid #b9c2c4;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
 #memo .x{min-width:44px;min-height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
 #memo .note{margin:6px 0;color:var(--muted,#5b6468);font-size:14px}
 .mfield{display:block;margin:16px 0 0}
