@@ -1,0 +1,39 @@
+name: Supabase 멈춤 막기
+
+# 무료 Supabase 는 일주일쯤 거의 쓰지 않으면 저절로 멈춰요. 하루 세 번 짧게 접속해서 멈출 가능성을 줄여요.
+# - account.js 에 있는 공개용(publishable) 키만 써요. 비밀 키는 필요 없어요.
+# - 로그인하지 않고 물어보기 때문에 데이터베이스가 "권한 없음(42501)"이라고 답하는 것이 정상이에요.
+#   그래서 누구의 기록도 읽거나 바꾸지 않아요.
+# - 공개 저장소가 60일 동안 바뀌지 않으면 GitHub 가 이 예약을 꺼요. Actions 화면에서 다시 켜면 돼요.
+on:
+  schedule:
+    - cron: "17 0,8,16 * * *" # 한국 시각 오전 9:17, 오후 5:17, 새벽 1:17
+  workflow_dispatch: # Actions 화면에서 직접 눌러 실행
+  push: # 이 파일을 고쳐 올리면 바로 한 번 시험해요
+    branches: [main]
+    paths: [".github/workflows/keep-supabase-awake.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.repository == 'kminsu991/dasil-map'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 데이터베이스에 짧게 접속하기
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' account.js | head -1)
+          KEY=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' account.js | head -1)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "::error::account.js 에서 주소나 공개용 키를 찾지 못했어요."; exit 1; fi
+          for i in 1 2 3; do
+            CODE=$(curl -sS -m 30 -o body.txt -w '%{http_code}' -H "apikey: $KEY" "$URL/rest/v1/my_places?select=house_id&limit=1" || true)
+            echo "시도 $i: HTTP $CODE"
+            if grep -q '"42501"' body.txt 2>/dev/null; then echo "데이터베이스가 답했어요 (권한 없음이 정상이에요)."; exit 0; fi
+            sleep 20
+          done
+          echo "::error::데이터베이스가 예상한 답을 하지 않았어요. Supabase 가 멈췄는지 확인해 주세요."
+          head -c 300 body.txt || true
+          exit 1
