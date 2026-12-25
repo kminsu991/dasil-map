@@ -10,6 +10,7 @@
      '내 추천 기록'에서 목록을 보고, 하나를 열어 자세히 보고, 지울 수 있어요. 로그인 없이 쓰면 아무것도 보내지 않아요.
    - 여기에는 공개용 키(publishable)만 있어요. 이 키로는 접근 규칙(RLS) 때문에 자기 기록만 읽고 쓸 수 있어요.
      관리자용 키(secret / service_role)는 절대 이 파일이나 저장소에 넣지 마세요.
+   - 로그인하면 찻집 메모(마신 차, 맛과 느낌, 사진)도 place_memos 표와 memo-photos 저장소에 올려요(supabase-memos.sql).
    - 브라우저에는 로그인 정보(localStorage 'dm_auth')와, 이번 창에서 '로그인 없이 쓰기'를 골랐다는 표시만 남아요. */
 (() => {
   window.saveRecord = () => null; window.markChosen = () => {};
@@ -259,6 +260,47 @@
       const t = await token(), list = placeIds(ids); if (!t || !list) return false;
       const r = await call("/rest/v1/my_places?house_id=in.(" + list + ")", { method: "DELETE", token: t });
       return r.status >= 200 && r.status < 300;
+    }
+  };
+
+  // 찻집 메모(place_memos 표)와 사진(memo-photos 저장소). 표와 저장소는 supabase-memos.sql 로 만들어요.
+  // 아직 만들지 않았으면 list() 가 null 을 돌려주고, app.js 는 메모를 이 기기에만 남겨요.
+  const uid = t => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub || null; } catch { return null; } };
+  const okay = r => r.status >= 200 && r.status < 300;
+  const MEMO_COLS = "memo_key,house_id,visit_on,tea,body,photos,created_at,updated_at";
+  window.jdCloud.memo = {
+    async list() {
+      const t = await token(); if (!t) return null;
+      const r = await call("/rest/v1/place_memos?select=" + MEMO_COLS + "&order=visit_on.desc&limit=1000", { token: t });
+      return r.status === 200 ? r.data : null;
+    },
+    async put(row) { // row: { memo_key, house_id, visit_on, tea, body, photos } → 서버의 updated_at 또는 null
+      const t = await token(); if (!t) return null;
+      const r = await call("/rest/v1/place_memos?on_conflict=user_id,memo_key&select=updated_at", { method: "POST", token: t, prefer: "resolution=merge-duplicates,return=representation", body: [row] });
+      return okay(r) ? (r.data?.[0]?.updated_at || null) : null;
+    },
+    async del(key) {
+      const t = await token(); if (!t || !/^[a-z0-9]{6,32}$/.test(key)) return false;
+      return okay(await call("/rest/v1/place_memos?memo_key=eq." + key, { method: "DELETE", token: t }));
+    },
+    async upload(name, blob) { // → '사용자 id/이름.jpg' 또는 null
+      const t = await token(), u = t && uid(t); if (!u || !/^[a-z0-9-]{1,60}$/.test(name)) return null;
+      const path = u + "/" + name + ".jpg";
+      try {
+        const r = await fetch(SB + "/storage/v1/object/memo-photos/" + path, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "image/jpeg", "x-upsert": "true" }, body: blob });
+        return r.ok ? path : null;
+      } catch { return null; }
+    },
+    async download(path) { // → Blob 또는 null
+      const t = await token(); if (!t) return null;
+      try {
+        const r = await fetch(SB + "/storage/v1/object/authenticated/memo-photos/" + path.split("/").map(encodeURIComponent).join("/"), { headers: { apikey: KEY, Authorization: "Bearer " + t } });
+        return r.ok ? await r.blob() : null;
+      } catch { return null; }
+    },
+    async remove(paths) {
+      const t = await token(); if (!t || !paths.length) return !paths.length;
+      return okay(await call("/storage/v1/object/memo-photos", { method: "DELETE", token: t, body: { prefixes: paths } }));
     }
   };
 

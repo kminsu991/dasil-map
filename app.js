@@ -501,7 +501,8 @@ async function memoTx(mode, fn) {
   return new Promise((ok, no) => { const t = db.transaction("memos", mode), s = t.objectStore("memos"); const r = fn(s); t.oncomplete = () => ok(r?.result); t.onerror = () => no(t.error); t.onabort = () => no(t.error); });
 }
 const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const upgradeRow = r => !r ? null : r.entries ? r : { id: r.id, entries: (r.tea || r.text || r.photos?.length) ? [{ key: newKey(), date: r.visited || (r.created || "").slice(0, 10) || today(), tea: r.tea || "", text: r.text || "", photos: r.photos || [], created: r.created || null, updated: r.updated || null }] : [] };
+const fixPaths = r => { r.entries.forEach(e => { if (!Array.isArray(e.paths) || e.paths.length !== e.photos.length) e.paths = e.photos.map(() => null); }); return r; };
+const upgradeRow = r => !r ? null : r.entries ? fixPaths(r) : fixPaths({ id: r.id, entries: (r.tea || r.text || r.photos?.length) ? [{ key: newKey(), date: r.visited || (r.created || "").slice(0, 10) || today(), tea: r.tea || "", text: r.text || "", photos: r.photos || [], created: r.created || null, updated: r.updated || null }] : [] });
 const memoRow = async id => upgradeRow(await memoTx("readonly", s => s.get(id))) || { id, entries: [] };
 const byDate = (a, b) => a.date === b.date ? (a.created < b.created ? 1 : -1) : a.date < b.date ? 1 : -1; // 최근 날짜 먼저
 async function memoWrite(row) {
@@ -511,11 +512,88 @@ async function memoWrite(row) {
   saveMemoDates();
 }
 /* 날짜 단추 목록을 실제 DB와 맞춰요 (예전 모양 바꾸기, 다른 탭에서 고친 것, 브라우저 데이터를 지운 경우) */
-memoOpen().then(() => memoTx("readonly", s => s.getAll())).then(async rows => {
+const memoReady = memoOpen().then(() => memoTx("readonly", s => s.getAll())).then(async rows => {
   const fresh = {}, before = JSON.stringify(memoDates);
   for (const r0 of rows || []) { const r = upgradeRow(r0); if (r !== r0) await memoWrite(r); if (r.entries.length) fresh[r.id] = r.entries.sort(byDate).map(e => ({ key: e.key, date: e.date })); }
   if (JSON.stringify(fresh) !== before) { for (const k in memoDates) delete memoDates[k]; Object.assign(memoDates, fresh); saveMemoDates(); if (!$("mine").hidden) showMine(); }
 }).catch(() => {});
+/* ---- 로그인하면 메모도 서버(place_memos 표, memo-photos 저장소)에 올려요 ----
+   메모 하나의 서버 상태: cloud(서버와 같음), stamp(서버 updated_at), paths(사진마다 서버 경로 또는 null), serverPaths(서버 줄이 가리키는 사진).
+   - 저장하면 먼저 이 기기에 남기고(cloud=false), 로그인했으면 바로 올려요. 못 올리면 다음 로그인·새로고침 때 다시 올려요.
+   - 로그인하면 합쳐요: 이 기기에서 쓰거나 고친 것은 올리고, 서버에만 있는 것은 받고, 서버에서 지운 것은 이 기기에서도 지워요.
+     사진은 메모를 열 때 받아서 이 기기에 보관해요.
+   - 로그아웃하면 서버에 올라간 메모는 이 기기에서 지워요(다시 로그인하면 돌아와요). 아직 못 올린 메모는 남겨요.
+   - 표와 저장소를 아직 만들지 않았으면(supabase-memos.sql) 서버 요청이 실패하고, 메모는 지금처럼 이 기기에만 남아요. */
+let memoServerOk = false;
+const memoCloud = () => window.jdCloud?.on() && window.jdCloud.memo ? window.jdCloud.memo : null;
+const memoGone = () => { try { return JSON.parse(localStorage.getItem("memoGone")) || []; } catch { return []; } };
+const setMemoGone = g => { try { g.length ? localStorage.setItem("memoGone", JSON.stringify(g)) : localStorage.removeItem("memoGone"); } catch {} };
+async function pushEntry(houseId, e) { // 성공하면 e를 서버 상태로 고치고 true
+  const c = memoCloud(); if (!c) return false;
+  const paths = [];
+  for (let i = 0; i < e.photos.length; i++) {
+    let p = e.paths?.[i] || null;
+    if (!p && e.photos[i]) { p = await c.upload(e.key + "-" + Math.random().toString(36).slice(2, 8), e.photos[i]); if (!p) return false; }
+    paths.push(p);
+  }
+  const keep = paths.filter(Boolean);
+  const stamp = await c.put({ memo_key: e.key, house_id: houseId, visit_on: e.date, tea: e.tea || null, body: e.text || null, photos: keep });
+  if (!stamp) return false;
+  const dropped = (e.serverPaths || []).filter(p => !keep.includes(p)); if (dropped.length) c.remove(dropped);
+  e.paths = paths; e.serverPaths = keep; e.stamp = stamp; e.cloud = true; memoServerOk = true;
+  return true;
+}
+async function keepEntry(houseId, e) { // 서버 상태가 바뀐 메모를 이 기기에도 고쳐 둬요 (그사이 지웠으면 그대로)
+  const row = await memoRow(houseId), i = row.entries.findIndex(x => x.key === e.key);
+  if (i >= 0) { row.entries[i] = { ...row.entries[i], paths: e.paths, serverPaths: e.serverPaths, stamp: e.stamp, cloud: e.cloud, photos: e.photos }; await memoWrite(row); }
+}
+const fromServer = (sv, old) => {
+  const same = old && JSON.stringify((old.paths || []).filter(Boolean)) === JSON.stringify(sv.photos);
+  return { key: sv.memo_key, date: sv.visit_on, tea: sv.tea || "", text: sv.body || "", photos: same ? old.photos : sv.photos.map(() => null), paths: same ? old.paths : [...sv.photos], serverPaths: [...sv.photos], created: sv.created_at, updated: sv.updated_at && sv.updated_at.slice(0, 19) !== (sv.created_at || "").slice(0, 19) ? sv.updated_at : null, stamp: sv.updated_at, cloud: true };
+};
+let memoSyncing = false;
+async function syncMemos() {
+  if (memoSyncing) return; memoSyncing = true;
+  try {
+    await memoReady.catch(() => {});
+    const c = memoCloud(); if (!c) return;
+    const left = [];
+    for (const g of memoGone()) { if (await c.del(g.key)) { if (g.paths?.length) await c.remove(g.paths); } else left.push(g); }
+    setMemoGone(left);
+    const rows = await c.list(); if (!Array.isArray(rows) || !memoCloud()) return;
+    memoServerOk = true;
+    const server = new Map(rows.map(r => [r.memo_key, r])), skip = new Set(left.map(g => g.key)), seen = new Set();
+    const houses = new Map(((await memoTx("readonly", st => st.getAll())) || []).map(r0 => { const r = upgradeRow(r0); return [r.id, r]; }));
+    for (const r of houses.values()) {
+      const out = [];
+      for (const e of r.entries) {
+        seen.add(e.key);
+        const sv = server.get(e.key);
+        if (!e.cloud) { await pushEntry(r.id, e); out.push(e); } // 이 기기에서 쓰거나 고친 것
+        else if (!sv) continue; // 다른 기기에서 지운 것
+        else out.push(sv.updated_at === e.stamp ? e : fromServer(sv, e)); // 다른 기기에서 고친 것
+      }
+      r.entries = out;
+    }
+    for (const sv of rows) {
+      if (seen.has(sv.memo_key) || skip.has(sv.memo_key) || !known(sv.house_id)) continue;
+      const r = houses.get(sv.house_id) || { id: sv.house_id, entries: [] };
+      r.entries.push(fromServer(sv, null)); houses.set(sv.house_id, r);
+    }
+    for (const r of houses.values()) await memoWrite(r);
+    if (!$("mine").hidden) showMine();
+  } catch {} finally { memoSyncing = false; }
+}
+async function dropCloudMemos() { // 로그아웃: 서버에 올라간 메모는 이 기기에서 지워요
+  try {
+    await memoReady.catch(() => {});
+    const all = (await memoTx("readonly", st => st.getAll())) || [];
+    for (const r0 of all) { const r = upgradeRow(r0); r.entries = r.entries.filter(e => !e.cloud); await memoWrite(r); }
+    memoServerOk = false;
+    if (!$("mine").hidden) showMine();
+  } catch {}
+}
+addEventListener("jd-auth", e => { const { id, why } = e.detail || {}; if (id) syncMemos(); else if (why === "logout") dropCloudMemos(); });
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const shortDate = d => { const [y, m, dd] = d.split("-").map(Number); return L(`${y}. ${m}. ${dd}.`, `${dd} ${MON[m - 1]} ${y}`, `${y}年${m}月${dd}日`, `${y}年${m}月${dd}日`); };
 /* 날짜 단추에는 올해면 연도를 빼요 (휴대폰에서 한 줄에 여러 개 들어가게) */
@@ -552,7 +630,7 @@ async function openMemo(id, key) {
   try { row = await memoRow(id); } catch { alert(L("이 브라우저에서는 메모를 저장할 수 없어요. 개인정보 보호 모드라면 일반 모드로 열어 주세요.", "This browser can't save notes. If you're in private mode, open the page normally.", "此浏览器无法保存笔记。如果在无痕模式，请用普通模式打开。", "このブラウザではメモを保存できません。プライベートモードなら通常モードで開いてください。")); return; }
   const old = key ? row.entries.find(e => e.key === key) : null;
   if (key && !old) { await memoWrite(row); refreshMine(id); return; } // 다른 곳에서 지운 메모
-  const photos = [...(old?.photos || [])];
+  const photos = [...(old?.photos || [])], paths = [...(old?.paths || photos.map(() => null))];
   const teas = [...new Set(h.menu.map(m => m.replace(/\s*[₩(（].*$/, "").trim()).filter(Boolean))];
   memoDlg.innerHTML = `<form class="memowrap" method="dialog">
     <div class="shothead"><h2 id="memoTitle">${old ? L(`${h.name} 메모`, `Note: ${h.name}`, `笔记：${h.name}`, `メモ：${h.name}`) : L(`${h.name} 새 메모`, `New note: ${h.name}`, `新笔记：${h.name}`, `新しいメモ：${h.name}`)}</h2><button type="button" class="x" data-close aria-label="${L("닫기", "Close", "关闭", "閉じる")}">×</button></div>
@@ -563,7 +641,9 @@ async function openMemo(id, key) {
     <div class="mfield"><span>${L("사진", "Photos", "照片", "写真")} <small id="memoCount"></small></span><div class="mphotos" id="memoPhotos"></div>
       <label class="btn" id="memoAdd"><span>${L("사진 넣기", "Add photos", "添加照片", "写真を追加")}</span><input id="memoFile" type="file" accept="image/*" multiple hidden></label></div>
     ${old?.updated ? `<p class="note">${L("마지막으로 고친 날", "Last edited", "最后修改", "最終更新")}: ${shortDate(old.updated.slice(0, 10))}</p>` : ""}
-    <p class="note">${L("메모와 사진은 이 기기의 브라우저에만 저장돼요. 다른 기기에서는 보이지 않고, 브라우저 데이터를 지우면 함께 지워져요.", "Notes and photos are saved only in this browser on this device. They won't show on other devices and are erased if you clear your browser data.", "笔记和照片只保存在这台设备的浏览器里。其他设备看不到，清除浏览器数据时会一起删除。", "メモと写真はこの端末のブラウザにだけ保存されます。ほかの端末では見えず、ブラウザのデータを消すと一緒に消えます。")}</p>
+    <p class="note">${memoCloud() && memoServerOk
+      ? L("로그인한 아이디에도 저장돼서, 다른 기기나 브라우저에서 같은 아이디로 로그인하면 보여요.", "Also saved to your account, so you'll see it when you log in on another device or browser.", "也会保存到你的账号，在其他设备或浏览器用同一账号登录即可看到。", "アカウントにも保存されるので、ほかの端末やブラウザで同じIDでログインすると見られます。")
+      : L("메모와 사진은 이 기기의 브라우저에 저장돼요. 로그인하면 아이디에도 저장돼서 다른 기기에서도 볼 수 있어요.", "Notes and photos are saved in this browser on this device. Log in to also save them to your account and see them on other devices.", "笔记和照片保存在这台设备的浏览器里。登录后也会保存到账号，在其他设备上也能看到。", "メモと写真はこの端末のブラウザに保存されます。ログインするとアカウントにも保存され、ほかの端末でも見られます。")}</p>
     <p class="note" id="memoMsg" role="status"></p>
     <div class="shotbtns" id="memoBtns"><button type="button" class="btn main" id="memoSave">${old ? L("고친 내용 저장", "Save changes", "保存修改", "変更を保存") : L("메모 저장", "Save note", "保存笔记", "メモを保存")}</button>${old ? `<button type="button" class="btn danger" id="memoDelAsk">${L("이 메모 지우기", "Delete this note", "删除这条笔记", "このメモを消す")}</button>` : ""}<button type="button" class="btn" data-close>${L("닫기", "Close", "关闭", "閉じる")}</button></div>
   </form>`;
@@ -573,16 +653,22 @@ async function openMemo(id, key) {
   memoDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => memoDlg.close());
   const drawPhotos = () => {
     memoDlg.querySelectorAll("img[data-url]").forEach(i => URL.revokeObjectURL(i.src));
-    $m("#memoPhotos").innerHTML = photos.map((p, i) => `<figure><img data-url src="${URL.createObjectURL(p)}" alt="${L(`사진 ${i + 1}`, `Photo ${i + 1}`, `照片 ${i + 1}`, `写真 ${i + 1}`)}"><button type="button" data-del="${i}" aria-label="${L(`사진 ${i + 1} 빼기`, `Remove photo ${i + 1}`, `移除照片 ${i + 1}`, `写真 ${i + 1} を外す`)}">×</button></figure>`).join("");
+    $m("#memoPhotos").innerHTML = photos.map((p, i) => `<figure>${p ? `<img data-url src="${URL.createObjectURL(p)}" alt="${L(`사진 ${i + 1}`, `Photo ${i + 1}`, `照片 ${i + 1}`, `写真 ${i + 1}`)}">` : `<span class="mwait">${memoCloud() ? L("불러오는 중…", "Loading…", "加载中……", "読み込み中…") : L("로그인하면 보여요", "Log in to see", "登录后可见", "ログインで表示")}</span>`}<button type="button" data-del="${i}" aria-label="${L(`사진 ${i + 1} 빼기`, `Remove photo ${i + 1}`, `移除照片 ${i + 1}`, `写真 ${i + 1} を外す`)}">×</button></figure>`).join("");
     $m("#memoCount").textContent = `${photos.length}/${MEMO_MAX_PHOTOS}`;
     $m("#memoAdd").hidden = photos.length >= MEMO_MAX_PHOTOS;
-    $m("#memoPhotos").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { photos.splice(+b.dataset.del, 1); drawPhotos(); });
+    $m("#memoPhotos").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { photos.splice(+b.dataset.del, 1); paths.splice(+b.dataset.del, 1); drawPhotos(); });
   };
   drawPhotos();
+  // 다른 기기에서 올린 사진은 처음 열 때 받아서 이 기기에 보관해요
+  if (old && photos.some((p, i) => !p && paths[i]) && memoCloud()) (async () => {
+    let got = false;
+    for (let i = 0; i < photos.length; i++) if (!photos[i] && paths[i]) { const b = await memoCloud()?.download(paths[i]); if (b && memoDlg.open && $m("#memoPhotos")) { photos[i] = b; got = true; drawPhotos(); } }
+    if (got) { try { const row = await memoRow(id), e = row.entries.find(x => x.key === old.key); if (e && JSON.stringify(e.paths) === JSON.stringify(old.paths)) { e.photos = e.photos.map((p, i) => p || (paths[i] === e.paths[i] ? photos[i] : p)); await memoWrite(row); } } catch {} }
+  })();
   $m("#memoFile").onchange = async e => {
     const all = [...e.target.files], files = all.slice(0, MEMO_MAX_PHOTOS - photos.length); e.target.value = "";
     $m("#memoMsg").textContent = L("사진을 줄이는 중…", "Preparing photos…", "正在处理照片……", "写真を準備しています…");
-    for (const f of files) { try { const b = await shrinkPhoto(f); if (b) photos.push(b); } catch {} }
+    for (const f of files) { try { const b = await shrinkPhoto(f); if (b) { photos.push(b); paths.push(null); } } catch {} }
     $m("#memoMsg").textContent = all.length > files.length ? L(`사진은 ${MEMO_MAX_PHOTOS}장까지 넣을 수 있어요.`, `You can add up to ${MEMO_MAX_PHOTOS} photos.`, `最多可添加 ${MEMO_MAX_PHOTOS} 张照片。`, `写真は${MEMO_MAX_PHOTOS}枚まで追加できます。`) : "";
     drawPhotos();
   };
@@ -592,9 +678,10 @@ async function openMemo(id, key) {
     if (!tea && !text && !photos.length) { $m("#memoMsg").textContent = L("마신 차, 맛과 느낌, 사진 중 하나는 남겨 주세요.", "Add a tea, a few words or a photo first.", "请至少写下茶名、感受或添加照片。", "お茶、感想、写真のどれかを入れてください。"); return; }
     try {
       const now = new Date().toISOString(), fresh = await memoRow(id); // 열어 둔 사이 다른 탭에서 바뀌었을 수 있어서 다시 읽어요
-      const entry = { key: old?.key || newKey(), date, tea, text, photos, created: old?.created || now, updated: old ? now : null };
+      const entry = { key: old?.key || newKey(), date, tea, text, photos, paths, serverPaths: old?.serverPaths || [], stamp: old?.stamp || null, cloud: false, created: old?.created || now, updated: old ? now : null };
       fresh.entries = fresh.entries.filter(e => e.key !== entry.key).concat(entry);
       await memoWrite(fresh); memoDlg.close(); refreshMine(id);
+      if (memoCloud()) pushEntry(id, entry).then(ok => ok && keepEntry(id, entry)).catch(() => {}); // 로그인했으면 바로 올려요
     } catch {
       $m("#memoMsg").textContent = L("저장하지 못했어요. 기기 저장 공간이 모자라면 사진을 줄여 보세요.", "Couldn't save. If your device is low on space, try fewer photos.", "未能保存。如果设备空间不足，请减少照片。", "保存できませんでした。端末の空きが少なければ写真を減らしてください。");
     }
@@ -602,7 +689,15 @@ async function openMemo(id, key) {
   if (old) $m("#memoDelAsk").onclick = () => {
     $m("#memoBtns").outerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="memoAsk"><p id="memoAsk">${L(`${shortDate(old.date)} 메모와 사진을 지울까요? 지우면 되돌릴 수 없어요.`, `Delete the note from ${shortDate(old.date)} and its photos? This cannot be undone.`, `要删除 ${shortDate(old.date)} 的笔记和照片吗？删除后无法恢复。`, `${shortDate(old.date)} のメモと写真を消しますか？消すと元に戻せません。`)}</p><div class="shotbtns"><button type="button" class="btn danger" id="memoDel">${L("지우기", "Delete", "删除", "消す")}</button><button type="button" class="btn" data-close>${L("그만두기", "Cancel", "取消", "やめる")}</button></div></div>`;
     memoDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => memoDlg.close());
-    $m("#memoDel").onclick = async () => { try { const fresh = await memoRow(id); fresh.entries = fresh.entries.filter(e => e.key !== old.key); await memoWrite(fresh); } catch {} memoDlg.close(); refreshMine(id); };
+    $m("#memoDel").onclick = async () => {
+      try { const fresh = await memoRow(id); fresh.entries = fresh.entries.filter(e => e.key !== old.key); await memoWrite(fresh); } catch {}
+      memoDlg.close(); refreshMine(id);
+      if (old.stamp || old.cloud) { // 서버에 올라간 메모면 서버에서도 지워요. 못 지우면 다음에 다시 지워요
+        const c = memoCloud(), gone = { key: old.key, paths: old.serverPaths || [] };
+        const ok = c && await c.del(old.key).catch(() => false);
+        if (ok) { if (gone.paths.length) c.remove(gone.paths); } else setMemoGone(memoGone().filter(g => g.key !== old.key).concat(gone));
+      }
+    };
   };
   memoDlg.showModal(); memoDlg.scrollTop = 0;
 }
