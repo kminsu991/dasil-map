@@ -330,3 +330,7 @@ header.top .install{white-space:nowrap}
 /* 좁은 휴대폰에서 위쪽 줄이 겹치지 않게 */
 @media(max-width:400px){.top{padding:0 8px}.brand{font-size:17px}nav a{padding:10px 4px;font-size:13px}#lang,.acct-btn{min-width:38px;padding:0 6px}.langbox,.acct-btn{margin-left:3px}}
 @media(max-width:370px){.brand{font-size:16px}nav a{padding:10px 3px}html[lang=ja] nav a,html[lang=en] nav a{letter-spacing:-.02em}#lang,.acct-btn{min-width:36px;padding:0 5px}.ncount{min-width:16px;padding:0 3px;font-size:11px}}
+/* 내 찻집: 누구의 기록인지 알려 주는 줄 */
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding:12px 14px;border:1px solid #8fa5a8;border-radius:6px;line-height:1.6}
+.who[hidden]{display:none}.who span{flex:1 1 240px}
+.who .btn{min-height:44px;padding:0 14px;border:1px solid var(--paper);color:var(--paper);background:none}.who .btn.danger{background:#a03a22;border-color:#a03a22;color:#fff}

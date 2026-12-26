@@ -173,7 +173,7 @@ function syncMine() {
 let laterT = 0;
 function later() { clearTimeout(laterT); laterT = setTimeout(() => { if (cloud() && document.visibilityState === "visible" && navigator.onLine !== false) syncAll(); }, 20000); }
 const syncAll = () => Promise.all([syncMine(), syncMemos()]);
-addEventListener("jd-auth", () => { mineReady.then(ownMine); ownNotes(); syncAll(); });
+addEventListener("jd-auth", () => { mineReady.then(() => { ownMine(); if (!$("mine").hidden) showMine(); }); ownNotes(); syncAll(); });
 /* 로그아웃하기 전에 못 올린 것을 한 번 더 올려 보고, 그래도 남은 개수를 알려 줘요 (account.js 가 물어봐요) */
 window.jdBeforeLogout = async () => {
   if (navigator.onLine !== false) await Promise.race([syncAll(), new Promise(ok => setTimeout(ok, 8000))]);
@@ -526,7 +526,29 @@ const navMine = () => { const n = new Set([...MINE.fav, ...Object.keys(MINE.been
 function mineCard(h, sub, memo = false) {
   return `<li class="mrow"><button class="card" data-id="${h.id}">${picture(h)}<div><h2>${h.name}</h2><p class="where">${provName(h.prov)} · ${areaName(h)}</p>${sub ? `<p class="why">${sub}</p>` : ""}</div></button><div class="marks"${memo ? ' data-memo="1"' : ""}>${markBtns(h.id, memo)}</div></li>`;
 }
+/* 지금 보이는 기록이 누구 것인지 알려 주는 줄: 로그인했으면 아이디, 아니면 이 기기의 기록이라고 알리고 로그인·지우기 단추를 보여 줘요 */
+function whoLine() {
+  const box = $("mWho"), c = window.jdCloud, id = c?.id(), any = MINE.fav.length || Object.keys(MINE.been).length || Object.keys(memoDates).length;
+  if (!c || !id && !any && !c.lapsed()) { box.hidden = true; return; }
+  box.hidden = false;
+  if (id) { box.textContent = L(`${id}님으로 로그인했어요. 기록은 아이디에 저장돼요.`, `Logged in as ${id}. Your records are saved to your ID.`, `已登录：${id}。记录会保存到你的账号。`, `${id} さんでログイン中です。記録はIDに保存されます。`); return; }
+  box.innerHTML = `<span>${any ? L("로그인하지 않았어요. 아래는 로그인 없이 이 기기에 저장한 기록이에요.", "You're not logged in. These records are saved on this device only.", "你尚未登录。以下是未登录时保存在这台设备上的记录。", "ログインしていません。下はログインせずにこの端末に保存した記録です。") : L("로그인이 풀려서 기록을 숨겼어요. 다시 로그인하면 보여요.", "You were logged out, so your records are hidden. Log in to see them.", "登录已失效，记录已隐藏。重新登录后即可看到。", "ログインが切れたため記録を隠しました。もう一度ログインすると見られます。")}</span>
+    <button type="button" class="btn" id="wLogin">${L("로그인", "Log in", "登录", "ログイン")}</button>${any ? `<button type="button" class="btn" id="wClear">${L("이 기기에서 지우기", "Erase from this device", "从这台设备删除", "この端末から消す")}</button>` : ""}`;
+  $("wLogin").onclick = () => c.login();
+  if (any) $("wClear").onclick = () => {
+    box.innerHTML = `<span>${L("이 기기에 있는 찜, 다녀왔어요, 메모와 사진을 모두 지울까요? 아이디에 저장된 기록은 지워지지 않아요. 아이디에 저장하지 않은 것은 되돌릴 수 없어요.", "Erase the saved teahouses, visits, notes and photos on this device? Records saved to an ID are not affected. Anything not saved to an ID cannot be recovered.", "要删除这台设备上的收藏、去过、笔记和照片吗？已保存到账号的记录不受影响，未保存到账号的内容无法恢复。", "この端末の保存、訪問、メモと写真をすべて消しますか？IDに保存した記録は消えません。IDに保存していないものは元に戻せません。")}</span><button type="button" class="btn danger" id="wYes">${L("지우기", "Erase", "删除", "消す")}</button><button type="button" class="btn" id="wNo">${L("그만두기", "Cancel", "取消", "やめる")}</button>`;
+    $("wNo").onclick = whoLine; $("wNo").focus();
+    $("wYes").onclick = async () => {
+      if (curOwner()) return whoLine(); // 그사이 다른 탭에서 로그인했어요
+      putMine(null); META.base = {}; saveMine(); try { localStorage.removeItem("mineShot"); localStorage.removeItem("mine"); } catch {}
+      for (const r of await memoAll()) if (r.entries.some(e => !e.owner)) await memoEdit(r.id, row => { row.entries = row.entries.filter(e => e.owner); });
+      for (const k of [...draftKeys]) if (k.startsWith("draft:-:")) { draftKeys.delete(k); await kv.del(k).catch(() => {}); }
+      refreshMine(); $("mMsg").textContent = L("이 기기의 기록을 지웠어요.", "Records on this device were erased.", "已删除这台设备上的记录。", "この端末の記録を消しました。");
+    };
+  };
+}
 function showMine() {
+  whoLine();
   const by = id => HOUSES.find(h => h.id === id);
   const fav = MINE.fav.map(by), been = Object.entries(MINE.been).sort((a, b) => b[1] < a[1] ? -1 : 1).map(([id, d]) => [by(id), d]);
   for (const id in memoDates) if (memoDates[id].length && !isBeen(id) && known(id)) been.push([by(id), null]); // 메모만 남은 곳도 보여 줘요
@@ -646,8 +668,9 @@ async function ownNotes() {
   await memoReady;
   const cur = curOwner();
   for (const r of await memoAll()) {
-    if (!r.entries.some(e => cur && !e.owner || e.owner && e.owner !== cur && e.cloud)) continue;
-    await memoEdit(r.id, row => { row.entries = row.entries.filter(e => !(e.owner && e.owner !== cur && e.cloud)); if (cur) for (const e of row.entries) if (!e.owner) e.owner = cur; });
+    const away = e => e.cloud && (e.owner ? e.owner !== cur : !cur); // 서버에 있는 남의 메모 (주인 표시가 없던 예전 것도 서버에 올라갔으면 아이디의 것이에요)
+    if (!r.entries.some(e => cur && !e.owner || away(e))) continue;
+    await memoEdit(r.id, row => { row.entries = row.entries.filter(e => !away(e)); if (cur) for (const e of row.entries) if (!e.owner) e.owner = cur; });
   }
   if (!cur) memoServerOk = false;
   await drawDates();
@@ -855,7 +878,7 @@ async function openMemo(id, key) {
       await memoEdit(id, r => {
         const cur = r.entries.find(e => e.key === k), rest = r.entries.filter(e => e.key !== k);
         // stamp 는 이 창을 열 때 보던 것을 써요. 그사이 다른 기기의 새 내용이 들어왔으면 올릴 때 알아채고 둘 다 남겨요
-        const entry = { ...(cur || {}), key: k, owner: cur?.owner || curOwner(), date, tea, text, photos: items.map(x => x.photo), paths: items.map(x => x.path), names: items.map(x => x.name), serverPaths: cur?.serverPaths || old?.serverPaths || [], stamp: old?.stamp || null, rev: newKey(), cloud: false, created: old?.created || now, updated: old ? now : null };
+        const entry = { ...(cur || {}), key: k, owner: cur?.owner || old?.owner || curOwner(), date, tea, text, photos: items.map(x => x.photo), paths: items.map(x => x.path), names: items.map(x => x.name), serverPaths: cur?.serverPaths || old?.serverPaths || [], stamp: old?.stamp || null, rev: newKey(), cloud: false, created: old?.created || now, updated: old ? now : null };
         r.entries = [...rest, entry];
       });
       dropDraft(); memoDlg.close(); refreshMine(id);

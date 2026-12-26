@@ -12,7 +12,9 @@
      관리자용 키(secret / service_role)는 절대 이 파일이나 저장소에 넣지 마세요.
    - 로그인하면 찻집 메모(마신 차, 맛과 느낌, 사진)도 place_memos 표와 memo-photos 저장소에 올려요(supabase-memos.sql).
    - 브라우저(localStorage)에 남는 것: 로그인 정보 'dm_auth', 처음 창에서 고른 것 'dm_mode'(한 번 고르면 다시 묻지 않아요),
-     이 기기에 있는 목록과 메모의 주인 'dm_owner'(Supabase 사용자 id). 로그아웃을 누르면 dm_owner 를 지우고, 로그인이 저절로 풀렸을 때는 남겨 둬요.
+     이 기기에 있는 목록과 메모의 주인 'dm_owner'(Supabase 사용자 id). 로그아웃하거나 로그인이 저절로 풀리면 지워서 그 사람의 기록을 숨겨요.
+     저절로 풀렸을 때는 'dm_expired'를 남겨서, 내 찻집 화면에 다시 로그인하라고 알려 줘요.
+   - 로그아웃은 지금 기기만 해요(scope=local). 다른 기기의 로그인은 그대로예요.
    - 서버에 잠깐 문제가 있거나 인터넷이 끊긴 것만으로는 로그아웃하지 않아요. 서버가 로그인을 분명히 거절했을 때(400·401·403)만 풀어요.
    - 창(dialog)을 열면 뒤로 가기 한 번으로 닫히게 해요(맨 위 showModal 부분). */
 
@@ -80,6 +82,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = (v) => { try { return v === undefined ? localStorage.getItem("dm_mode") : localStorage.setItem("dm_mode", v); } catch { return null; } };
   const owner = (v) => { try { if (v === undefined) return localStorage.getItem("dm_owner"); v ? localStorage.setItem("dm_owner", v) : localStorage.removeItem("dm_owner"); } catch { return null; } };
+  const lapsed = (v) => { try { if (v === undefined) return !!localStorage.getItem("dm_expired"); v ? localStorage.setItem("dm_expired", "1") : localStorage.removeItem("dm_expired"); } catch { return false; } };
   const uid = t => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub || null; } catch { return null; } };
   const auth = (v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem("dm_auth") || "null"); v ? localStorage.setItem("dm_auth", JSON.stringify(v)) : localStorage.removeItem("dm_auth"); } catch { return null; } };
   const cut = (s, n) => s == null || s === "" ? null : String(s).slice(0, n);
@@ -102,7 +105,7 @@
   const keep = d => {
     if (!d?.access_token) return null;
     const s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Date.now() / 1000 + (d.expires_in || 3600)), id: (d.user?.email || "").split("@")[0] || auth()?.id || "" };
-    auth(s); owner(uid(s.access_token)); return s;
+    auth(s); owner(uid(s.access_token)); lapsed(false); return s;
   };
   const fresh = s => s.expires_at * 1000 - 60000 > Date.now();
   // 토큰이 곧 끝나면 새로 받아요. 여러 요청이 한꺼번에 와도(다른 탭 포함) 한 번만 받아요.
@@ -142,7 +145,7 @@
       const s = r.status === 200 && keep(r.data);
       return s ? { id: s.id } : { error: code(r) };
     }
-    if (path === "logout") { const t = auth()?.access_token; auth(null); owner(null); if (t) await call("/auth/v1/logout", { method: "POST", token: t }); return { ok: true }; }
+    if (path === "logout") { const t = auth()?.access_token; auth(null); owner(null); lapsed(false); if (t) await call("/auth/v1/logout?scope=local", { method: "POST", token: t }); return { ok: true }; }
     const t = await token(); if (!t) return { error: "need_login" };
     let r;
     if (path === "records" && !body) {
@@ -199,11 +202,11 @@
     if (act) { const b = document.createElement("button"); b.type = "button"; b.textContent = act[0]; b.onclick = () => { toastEl.hidden = true; act[1](); }; toastEl.append(b); }
     toastT = setTimeout(() => { toastEl.hidden = true; }, act ? 12000 : 4500);
   };
-  // 서버가 로그인을 거절했어요. 이 기기의 목록과 메모는 그대로 두고(dm_owner 유지) 다시 로그인하라고 알려 줘요
+  // 서버가 로그인을 거절했어요. 그 사람의 기록은 숨기고(못 올린 것은 app.js 가 보관해요) 다시 로그인하라고 알려 줘요
   function expired() {
-    auth(null); if (!me) return;
+    auth(null); owner(null); lapsed(true); if (!me) return;
     me = null; cache = []; label(); tell("expired");
-    toast(T("로그인이 풀렸어요. 저장한 것은 이 기기에 그대로 있어요.", "You were logged out. What you saved is still on this device.", "登录已失效。你保存的内容仍在这台设备上。", "ログインが切れました。保存したものはこの端末に残っています。"), [T("다시 로그인", "Log in again", "重新登录", "もう一度ログイン"), () => show("login")]);
+    toast(T("로그인이 풀렸어요. 다시 로그인하면 내 기록이 보여요.", "You were logged out. Log in again to see your records.", "登录已失效。重新登录后即可看到你的记录。", "ログインが切れました。もう一度ログインすると記録が見られます。"), [T("다시 로그인", "Log in again", "重新登录", "もう一度ログイン"), () => show("login")]);
   }
 
   // 첫 화면으로: 다실 지도 첫 화면(index.html)에서는 맨 위 찻집 찾기 화면, 차 도우미(chat.html)에서는 그 자리에 머물러요
@@ -316,6 +319,7 @@
   const tell = why => dispatchEvent(new CustomEvent("jd-auth", { detail: { id: me, why } }));
   const placeIds = ids => ids.filter(x => /^[a-z0-9-]{1,40}$/.test(x)).join(",");
   window.jdCloud = {
+    id: () => me, lapsed: () => !me && lapsed(), login: () => show("login"), // 내 찻집 화면의 로그인 안내
     on: () => !!me,
     async list() {
       const t = await token(); if (!t) return null;
@@ -382,7 +386,7 @@
   // 다른 화면(차 도우미)이나 다른 탭에서 로그인·로그아웃하고 돌아왔을 때 맞춰요
   function recheck() {
     const id = auth()?.id || null; if (id === me) return false;
-    me = id; cache = []; label(); tell(id ? "login" : owner() ? "expired" : "logout");
+    me = id; cache = []; label(); tell(id ? "login" : lapsed() ? "expired" : "logout");
     if (me && dlg.open && view !== "mine" && view !== "one") dlg.close();
     return true;
   }
@@ -393,7 +397,7 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wake(); });
   addEventListener("storage", e => { if (e.key === "dm_auth") recheck(); });
 
-  if (auth()) owner(uid(auth().access_token));
+  if (auth()) owner(uid(auth().access_token)); else if (owner()) { owner(null); lapsed(true); } // 로그인이 풀린 채로 다시 열었어요
   label(); tell("start"); if (me) token();
   // 처음 온 사람에게만 한 번 물어봐요. 찻집 상세 창이 먼저 열렸으면(공유 링크) 그 창을 닫은 뒤에 물어요
   const quiet = fn => { const d = document.querySelector("dialog[open]"); d && d !== dlg ? d.addEventListener("close", () => setTimeout(() => quiet(fn), 50), { once: true }) : fn(); };
