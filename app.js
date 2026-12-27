@@ -29,7 +29,14 @@ const areaName = h => L(...areaPair(h));
 let cur = null; // 지금 보는 시·도. null이면 전국
 const whereText = h => (cur ? "" : provName(h.prov) + " · ") + areaName(h);
 const enDate = s => { const [y, m, d] = s.match(/\d+/g).map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(L("ko", "en-GB", "zh-CN", "ja-JP"), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
-const checkedOf = id => L(PROV[id].checked, enDate(PROV[id].checked));
+/* 정보 확인일. 나중에 넣은 찻집은 자료 파일의 checked에 따로 적고, 없으면 시·도의 날짜를 씁니다. */
+const checkedKo = h => h.checked || PROV[h.prov].checked;
+const checkedOf = h => L(checkedKo(h), enDate(checkedKo(h)));
+const checkedList = houses => {
+  const days = list => [...new Set(list.map(checkedKo))].sort().map(d => L(d, enDate(d)));
+  const old = days(houses.filter(h => !h.checked)).join(", "), more = days(houses.filter(h => h.checked)).join(", ");
+  return more ? L(`${old} (나중에 넣은 곳은 ${more})`, `${old} (teahouses added later: ${more})`, `${old}（后来新增的茶馆：${more}）`, `${old}（あとから追加した茶房：${more}）`) : old;
+};
 
 /* ---------- 영업 상태 (한국 시각) ---------- */
 function now() {
@@ -502,7 +509,7 @@ function openDetail(id) {
     ${h.book ? row(L("예약", "Booking"), L("미리 예약하세요", "Please book ahead")) : ""}
     ${row(L("주소", "Address"), h.addr, L("", `<span lang="ko">${h.ko.addr}</span>`) + (h.approx ? L("", "<br>") + L("지도 표시는 길 이름 기준의 대략적인 위치예요.", "The map marker is approximate, based on the street name.") : ""))}
     ${h.tel ? row(L("전화", "Phone"), `<a href="tel:${h.tel}">${h.tel}</a>`) : ""}</dl>
-    <p class="srcs">${L("정보 출처", "Sources")}: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${L(x[0], P().SOURCES[x[0]] || EN.SOURCES[x[0]] || x[0])}</a>`).join(", ")} (${L(PROV[h.prov].checked + " 확인", "checked " + checkedOf(h.prov), checkedOf(h.prov) + " 确认", checkedOf(h.prov) + " 確認")})</p></div>
+    <p class="srcs">${L("정보 출처", "Sources")}: ${h.src.map(x => `<a target="_blank" rel="noopener" href="${x[1]}">${L(x[0], P().SOURCES[x[0]] || EN.SOURCES[x[0]] || x[0])}</a>`).join(", ")} (${L(checkedOf(h) + " 확인", "checked " + checkedOf(h), checkedOf(h) + " 确认", checkedOf(h) + " 確認")})</p></div>
     <div class="go dock">${h.tel ? `<a class="btn main" href="tel:${h.tel}">${L("전화하기", "Call")}</a>` : ""}<a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${L("네이버 지도", "Naver Map")}</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">${L("카카오맵", "KakaoMap")}</a></div>`;
   dlg.showModal(); dlg.scrollTop = 0;
   $("dClose").onclick = () => dlg.close();
@@ -1365,7 +1372,7 @@ function setIntro() {
     : LIVE.length === PROVS.length ? L(`전국 ${PROVS.length}개 시·도의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses across all ${PROVS.length} regions of Korea. Pick a region on the map.`, `收录了韩国全部 ${PROVS.length} 个地区的 ${n} 家茶馆。请在地图上选择地区。`, `韓国全 ${PROVS.length} 地域の茶房 ${n} 軒。地図で地域を選んでください。`)
     : L(`지금은 ${names.join(", ")}의 찻집 ${n}곳이 있어요. 지도에서 지역을 골라 보세요.`, `${n} teahouses in ${names.join(" and ")} so far. Pick a region on the map.`, `目前收录了${names.join("、")}的 ${n} 家茶馆。请在地图上选择地区。`, `今は${names.join("、")}の茶房 ${n} 軒があります。地図で地域を選んでください。`);
   $("back").hidden = !cur;
-  $("checked").textContent = (cur ? [PROV[cur]] : LIVE).map(p => (cur ? "" : provName(p.id) + " ") + checkedOf(p.id)).join(", ");
+  $("checked").textContent = checkedList(HOUSES.filter(inView));
   $("kostat").hidden = cur === "jeju";
 }
 
