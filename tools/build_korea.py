@@ -44,11 +44,26 @@ def centroid(r):
         a += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c
     return [round(cx / (3*a)), round(cy / (3*a))]
 
+# 2023년 7월 1일 군위군이 경북에서 대구로 옮겨졌습니다. 자료는 2013년 것이라 여기서 군위를 대구(22)에 붙이고 경북(37)에서 뺍니다.
+def move_gunwi(P, M):
+    from shapely.geometry import shape as geo, mapping  # pip install shapely
+    e = .004  # 두 자료의 경계가 조금 어긋난 틈(약 400m)을 메움
+    big = lambda g, m: max(getattr(g, 'geoms', [g]), key=lambda x: x.area) if m else g
+    prov = {f['properties']['code']: f for f in P['features']}
+    gun = next(f for f in M['features'] if f['properties']['name'] == '군위군')
+    daegu = geo(prov['22']['geometry']).buffer(e, join_style=2).union(geo(gun['geometry']).buffer(e, join_style=2)).buffer(-e, join_style=2)
+    daegu = big(daegu, True)
+    rest = geo(prov['37']['geometry']).difference(daegu)
+    rest = type(rest)([g for g in rest.geoms if g.buffer(-e).area > 0 or g.centroid.x > 130]) if rest.geom_type == 'MultiPolygon' else rest
+    prov['22']['geometry'], prov['37']['geometry'] = mapping(daegu), mapping(rest)
+    gun['properties']['code'] = '22' + gun['properties']['code'][2:]
+M = json.load(open(src + '/skorea_municipalities_geo_simple.json'))
+move_gunwi(P, M)
+
 shape = {}
 for f in P['features']:
     rs = rings_of(f['geometry'], 25, 2500)
     shape[f['properties']['code']] = enc(rs)
-M = json.load(open(src + '/skorea_municipalities_geo_simple.json'))
 # 원본 자료의 영어 이름이 틀린 곳 (철원군이 Gongju-si로 들어가 있음)
 EN_FIX = {"철원군": "Cheorwon-gun"}
 
