@@ -1,0 +1,92 @@
+{
+"prov": "gyeongnam",
+"provKo": "경남",
+"provEn": "Gyeongnam",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "damohamyang",
+"area": "jinju",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Damo",
+"desc": [
+"함양 개평한옥마을의 찻집. 손수 달인 대추차와 우유를 섞은 대추밀크차, 구기자국화차를 좌식 자리에서 마셔요.",
+"A teahouse in Gaepyeong Hanok Village, Hamyang. Hand-simmered jujube tea, jujube milk tea and goji-chrysanthemum tea, with floor seating."
+],
+"menu": [
+[
+"대추차 8,000원",
+"Jujube tea ₩8,000"
+],
+[
+"대추밀크차 8,500원",
+"Jujube milk tea ₩8,500"
+],
+[
+"구기자국화차 6,500원",
+"Goji and chrysanthemum tea ₩6,500"
+]
+],
+"raw": {
+"rid": "HgBHGUaq7R0z",
+"name": "다모",
+"addr": "경남 함양군 지곡면 병곡지곡로 917",
+"tel": "055-962-7100",
+"lat": 35.5664537,
+"lng": 127.769633,
+"week": "일:10:00-18:00 월:X 화:X 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "jeomteo",
+"area": "jinju",
+"tea": [
+"herb",
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "garden",
+"nameEn": "Jeomteo",
+"desc": [
+"거창 북상면 계곡 끝자락의 찻집. 오미자차와 당귀차, 복분자차처럼 산에서 나는 재료로 만든 차를 4천 원에 내요.",
+"A teahouse at the far end of a valley in Buksang-myeon, Geochang. Omija, angelica and bokbunja teas from mountain ingredients for ₩4,000."
+],
+"menu": [
+[
+"오미자차 4,000원",
+"Omija tea ₩4,000"
+],
+[
+"당귀차 4,000원",
+"Angelica root tea ₩4,000"
+],
+[
+"복분자차 4,000원",
+"Bokbunja (black raspberry) tea ₩4,000"
+]
+],
+"raw": {
+"rid": "mRJLt2syVgIc",
+"name": "점터",
+"addr": "경남 거창군 북상면 산수병곡길 625",
+"tel": "",
+"lat": 35.8143196,
+"lng": 127.7707311,
+"week": "일:10:00-21:30 월:10:00-21:30 화:10:00-21:30 수:10:00-21:30 목:10:00-21:30 금:10:00-21:30 토:10:00-21:30",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

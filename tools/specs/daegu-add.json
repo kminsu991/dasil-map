@@ -1,0 +1,92 @@
+{
+"prov": "daegu",
+"provKo": "대구",
+"provEn": "Daegu",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "taepyeong",
+"area": "west",
+"tea": [
+"hanbang",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Taepyeong Dawon",
+"desc": [
+"대구체육관로의 차분한 찻집. 국산 대추를 달인 대추차와 한방약차, 유기농 제주 청귤차를 내요.",
+"A calm teahouse on Daegucheyukgwan-ro. Jujube tea from Korean jujubes, herbal medicinal tea and organic Jeju green tangerine tea."
+],
+"menu": [
+[
+"대추차 (가격 확인 필요)",
+"Jujube tea (price to be confirmed)"
+],
+[
+"한방약차 (가격 확인 필요)",
+"Herbal medicinal tea (price to be confirmed)"
+],
+[
+"청귤차 (가격 확인 필요)",
+"Green tangerine tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "jbNPZJsyV8BK",
+"name": "태평다원",
+"addr": "대구광역시 북구 대구체육관로 18",
+"tel": "053-290-5000",
+"lat": 35.8912072,
+"lng": 128.6021773,
+"week": "일:X 월:11:50-20:50 화:11:50-20:50 수:11:50-20:50 목:11:50-20:50 금:11:50-20:50 토:11:50-20:50",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "hayanmindeulle",
+"area": "west",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Hayan Mindeulle",
+"desc": [
+"대구 북구 구암로의 조용한 전통찻집. 생강청을 넣은 국산 대추차와 연근차, 보리순차를 좌식 자리에서 마셔요.",
+"A quiet traditional teahouse on Guam-ro, Buk-gu, Daegu. Korean jujube tea with ginger syrup, lotus root tea and barley sprout tea, with floor seating."
+],
+"menu": [
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"연근차 6,000원",
+"Lotus root tea ₩6,000"
+],
+[
+"보리순차 6,000원",
+"Barley sprout tea ₩6,000"
+]
+],
+"raw": {
+"rid": "eBA05EwLbWlz",
+"name": "하얀민들레",
+"addr": "대구광역시 북구 구암로60길 23",
+"tel": "053-311-1018",
+"lat": 35.9373478,
+"lng": 128.5693013,
+"week": "일:12:00-22:00(L21:30) 월:12:00-22:00(L21:30) 화:12:00-22:00(L21:30) 수:12:00-22:00(L21:30) 목:12:00-22:00(L21:30) 금:12:00-22:00(L21:30) 토:12:00-22:00(L21:30)",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

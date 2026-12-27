@@ -1,0 +1,176 @@
+{
+"prov": "gyeongbuk",
+"provKo": "경북",
+"provEn": "Gyeongbuk",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "solchae",
+"area": "andong",
+"tea": [
+"herb",
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Cheongsong Flower Tea Solchae",
+"desc": [
+"주왕산 가까이의 꽃차 찻집. 꽃차 명인이 직접 기른 꽃으로 만든 수제 꽃차와 사과쌍화차를 내요. 분재 정원이 있어요.",
+"A flower tea house near Juwangsan. Handmade flower tea by a flower tea master from home-grown blooms, plus apple ssanghwa tea, with a bonsai garden."
+],
+"menu": [
+[
+"수제꽃차 6,500원",
+"Handmade flower tea ₩6,500"
+],
+[
+"사과쌍화차 7,000원",
+"Apple ssanghwa tea ₩7,000"
+],
+[
+"꽃물올리브정과 4,000원",
+"Flower-infused olive jeonggwa ₩4,000"
+]
+],
+"raw": {
+"rid": "L6dysMw4xYbx",
+"name": "청송꽃차이야기 솔채",
+"addr": "경북 청송군 주왕산면 교하로 380-16",
+"tel": "0507-1425-0463",
+"lat": 36.3834603,
+"lng": 129.1258135,
+"week": "일:10:00-22:00 월:10:00-22:00 화:10:00-22:00 수:10:00-22:00 목:10:00-22:00 금:10:00-22:00 토:10:00-22:00",
+"tags": "",
+"mood": ""
+},
+"parkNote": [
+"매장 주차장이 있다는 후기가 있어요.",
+"A review says there is a car park."
+]
+},
+{
+"id": "baeknyeoninyeon",
+"area": "andong",
+"tea": [
+"herb",
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Baeknyeon Inyeon",
+"desc": [
+"봉화 다덕약수탕 근처의 정원 찻집. 국화차와 연잎차, 도라지차, 직접 담근 유자차를 5천 원에 내요. 오후 3시에 닫아요.",
+"A garden teahouse near Dadeok Mineral Spring, Bonghwa. Chrysanthemum, lotus leaf, bellflower root and homemade yuja tea for ₩5,000. It closes at 3 p.m."
+],
+"menu": [
+[
+"국화차 5,000원",
+"Chrysanthemum tea ₩5,000"
+],
+[
+"연잎차 5,000원",
+"Lotus leaf tea ₩5,000"
+],
+[
+"수제유자차 5,000원",
+"Homemade yuja tea ₩5,000"
+]
+],
+"raw": {
+"rid": "qnfYsAExf64b",
+"name": "백년인연",
+"addr": "경북 봉화군 봉성면 시거리길 6",
+"tel": "054-672-2507",
+"lat": 36.9141484,
+"lng": 128.8261075,
+"week": "일:11:00-15:00 월:X 화:11:00-15:00 수:11:00-15:00 목:11:00-15:00 금:11:00-15:00 토:11:00-15:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "ansimdang",
+"area": "andong",
+"tea": [
+"green",
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "hanok",
+"nameEn": "Ansimdang",
+"desc": [
+"봉화 청량산 청량사의 찻집. 작설차와 대추차, 솔바람차를 4천 원에 내요.",
+"The teahouse at Cheongnyangsa Temple on Cheongnyangsan, Bonghwa. Jakseol green tea, jujube tea and Solbaram tea for ₩4,000."
+],
+"menu": [
+[
+"작설차 4,000원",
+"Jakseol green tea ₩4,000"
+],
+[
+"대추차 4,000원",
+"Jujube tea ₩4,000"
+],
+[
+"솔바람차 4,000원",
+"Solbaram tea ₩4,000"
+]
+],
+"raw": {
+"rid": "QLBbDjJ5iFcG",
+"name": "안심당",
+"addr": "경북 봉화군 명호면 북곡리 239",
+"tel": "054-673-6389",
+"lat": 36.7888685,
+"lng": 128.9189725,
+"week": "일:10:00-17:00 월:X 화:10:00-17:00 수:10:00-17:00 목:10:00-17:00 금:10:00-17:00 토:10:00-17:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "cheongdam1942",
+"area": "gimcheon",
+"tea": [
+"herb"
+],
+"mood": [
+"hanok",
+"garden"
+],
+"scene": "hanok",
+"nameEn": "Cheongdam 1942",
+"desc": [
+"성주 대가면의 한옥 찻집. 열두 띠에 맞춰 나만의 차를 섞어 보는 체험과 전통 다과를 즐겨요. 금·토·일에만 열어요.",
+"A hanok teahouse in Daega-myeon, Seongju. Blend your own tea based on the twelve zodiac animals and enjoy traditional sweets. Open Friday to Sunday only."
+],
+"menu": [
+[
+"나만의 12지신 블렌딩 티 체험 29,000원",
+"Twelve-zodiac tea blending ₩29,000"
+]
+],
+"raw": {
+"rid": "7E0wUsSCgizs",
+"name": "청담1942",
+"addr": "경북 성주군 대가면 칠봉2길 36-16",
+"tel": "0507-1439-1942",
+"lat": 35.9000276,
+"lng": 128.229873,
+"week": "일:12:00-18:00(L17:40) 월:X 화:X 수:X 목:X 금:12:00-18:00(L17:40) 토:12:00-18:00(L17:40)",
+"tags": "",
+"mood": ""
+},
+"cls": [
+"차를 직접 섞어 보는 체험이 있어요.",
+"You can blend your own tea."
+]
+}
+]
+}

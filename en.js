@@ -10,7 +10,7 @@ const EN = {
   DAY: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
   PLACES: { "한라산":"Hallasan", "새별오름":"Saebyeol Oreum", "거문오름":"Geomun Oreum", "다랑쉬오름":"Darangshi Oreum", "따라비오름":"Ttarabi Oreum", "수월봉":"Suwolbong", "송악산":"Songaksan", "산방산":"Sanbangsan", "성산일출봉":"Seongsan Ilchulbong",
     "제주시":"Jeju City", "애월":"Aewol", "한림":"Hallim", "조천":"Jocheon", "구좌":"Gujwa", "성산":"Seongsan", "표선":"Pyoseon", "남원":"Namwon", "서귀포":"Seogwipo", "중문":"Jungmun", "대정":"Daejeong" },
-  SOURCES: { "다이닝코드":"DiningCode", "야놀자 여행":"Yanolja", "도바나":"Official site", "인스타그램":"Instagram", "보그 코리아":"Vogue Korea", "당근":"Karrot", "마리끌레르":"Marie Claire Korea", "또제주":"Ddo Jeju", "서울신문":"Seoul Shinmun", "유동룡미술관":"Itami Jun Museum", "야원":"Official site", "올티스":"Official site", "비짓제주":"Visit Jeju", "폴레":"Polle", "대한민국 구석구석":"VisitKorea", "맘맘":"MomMom", "수망다원":"Official site", "테이블링":"Tabling", "한국경제":"Korea Economic Daily", "취다선":"Official site",
+  SOURCES: { "다이닝코드":"DiningCode", "야놀자 여행":"Yanolja", "도바나":"Official site", "향산재문화원":"Official site", "인스타그램":"Instagram", "보그 코리아":"Vogue Korea", "당근":"Karrot", "마리끌레르":"Marie Claire Korea", "또제주":"Ddo Jeju", "서울신문":"Seoul Shinmun", "유동룡미술관":"Itami Jun Museum", "야원":"Official site", "올티스":"Official site", "비짓제주":"Visit Jeju", "폴레":"Polle", "대한민국 구석구석":"VisitKorea", "맘맘":"MomMom", "수망다원":"Official site", "테이블링":"Tabling", "한국경제":"Korea Economic Daily", "취다선":"Official site",
     "에스콰이어 코리아":"Esquire Korea", "내 손안에 서울":"Seoul Metropolitan Government", "케이트립팁스":"KTripTips" },
 
   TYPES: {

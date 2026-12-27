@@ -1,0 +1,544 @@
+{
+"prov": "seoul",
+"provKo": "서울",
+"provEn": "Seoul",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "myeonggeumtang",
+"area": "north",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "table",
+"nameEn": "Myeonggeumtang",
+"desc": [
+"은평한옥마을 들머리의 전통찻집. 창밖으로 한옥마을과 북한산을 보며 쌍화차와 대추차에 떡을 곁들여요.",
+"A traditional teahouse at the entrance to Eunpyeong Hanok Village. Look out over the hanok roofs and Bukhansan with ssanghwa tea, jujube tea and rice cakes."
+],
+"menu": [
+[
+"쌍화차 9,000원",
+"Ssanghwa tea ₩9,000"
+],
+[
+"대추차 9,000원",
+"Jujube tea ₩9,000"
+],
+[
+"치즈가래떡 7,000원",
+"Cheese rice cake stick ₩7,000"
+]
+],
+"raw": {
+"rid": "tAhq4jzyjI7o",
+"name": "명금탕",
+"addr": "서울특별시 은평구 진관길 5",
+"tel": "02-739-0394",
+"lat": 37.6423072,
+"lng": 126.9391412,
+"week": "일:10:00-21:00 월:10:00-21:00 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:10:00-21:00",
+"tags": "무료주차",
+"mood": "경관/야경이좋은 5조용한 3서민적인 3지역주민이찾는 3깔끔한 3예쁜 2"
+}
+},
+{
+"id": "ungcha",
+"area": "north",
+"tea": [
+"green",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Ungcha",
+"desc": [
+"은평구 갈현로의 조용한 찻집. 녹차 특우전과 보이차 같은 잎차를 우려 마시고, 하루 차 수업도 들을 수 있어요.",
+"A quiet teahouse on Galhyeon-ro, Eunpyeong-gu. Brew loose-leaf teas such as first-flush green tea and pu-erh, or join a one-day tea class."
+],
+"menu": [
+[
+"녹차 특우전 12,000원",
+"First-flush green tea ₩12,000"
+],
+[
+"보이차 8,000원",
+"Pu-erh tea ₩8,000"
+]
+],
+"raw": {
+"rid": "Ggdnj24rsJ7Q",
+"name": "웅차",
+"addr": "서울특별시 은평구 갈현로1길 7-1, 1층",
+"tel": "0507-1437-2571",
+"lat": 37.5992603,
+"lng": 126.9092912,
+"week": "일:X 월:X 화:12:00-19:30(L18:30) 수:12:00-19:30(L18:30) 목:12:00-19:30(L18:30) 금:12:00-19:30(L18:30) 토:12:00-19:30(L18:30)",
+"tags": "주차불가",
+"mood": "조용한 2"
+},
+"cls": [
+"하루 차 수업(원데이클래스)이 있어요.",
+"One-day tea classes are available."
+]
+},
+{
+"id": "tanjeong",
+"area": "mapo",
+"tea": [
+"green",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Tea House Tannjeong",
+"desc": [
+"연희동 골목의 반지하 티하우스. 다기에 직접 우리는 잎차와 우롱 밀크티, 제주 말차 푸딩을 내요.",
+"A half-basement tea house in a Yeonhui-dong alley. Loose-leaf tea you brew yourself, oolong milk tea and Jeju matcha pudding."
+],
+"menu": [
+[
+"잎차 1인 세트 15,000원",
+"Loose-leaf tea set for one ₩15,000"
+],
+[
+"우롱 밀크티 (아이스) 8,500원",
+"Oolong milk tea (iced) ₩8,500"
+],
+[
+"말차 푸딩 5,000원",
+"Matcha pudding ₩5,000"
+]
+],
+"raw": {
+"rid": "amqefKAMFyAu",
+"name": "탄정",
+"addr": "서울특별시 서대문구 연희로11가길 8-8",
+"tel": "",
+"lat": 37.5682048,
+"lng": 126.9289885,
+"week": "일:13:00-18:00 월:13:00-18:00 화:X 수:X 목:13:00-18:00 금:13:00-18:00 토:13:00-18:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "tearena",
+"area": "mapo",
+"tea": [
+"black"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Tea Arena",
+"desc": [
+"연희맛로의 홍차 티룸. 포트넘앤메이슨과 마리아주 프레르 같은 여러 브랜드의 홍차에 스콘과 클로티드 크림을 곁들여요.",
+"A black tea room on Yeonhuimat-ro. Teas from brands such as Fortnum & Mason and Mariage Frères with scones and clotted cream."
+],
+"menu": [
+[
+"브랜드 티 8,000원",
+"Brand-name tea ₩8,000"
+],
+[
+"로열 밀크티 9,000원",
+"Royal milk tea ₩9,000"
+],
+[
+"스콘 4,500원",
+"Scone ₩4,500"
+]
+],
+"raw": {
+"rid": "xhR7hNQe3VZH",
+"name": "티아레나",
+"addr": "서울특별시 서대문구 연희맛로 43-2",
+"tel": "0507-1354-7584",
+"lat": 37.5687964,
+"lng": 126.9311049,
+"week": "일:12:00-21:00(L20:00) 월:X 화:X 수:12:00-21:00(L20:00) 목:12:00-21:00(L20:00) 금:12:00-21:00(L20:00) 토:12:00-21:00(L20:00)",
+"tags": "주차불가",
+"mood": "고급스러운 2예쁜 2조용한 2격식있는 1이국적/이색적 1지역주민이찾는 1"
+}
+},
+{
+"id": "ranbi",
+"area": "mapo",
+"tea": [
+"dark",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Ranbi",
+"desc": [
+"홍제역 근처 2층의 대만풍 찻집. 보이차와 대만 홍차, 자스민 밀크티에 두유 푸딩 또우화를 곁들여요.",
+"A Taiwanese-style teahouse on the second floor near Hongje Station. Pu-erh, Taiwanese black tea and jasmine milk tea with douhua, a soy milk pudding."
+],
+"menu": [
+[
+"대만홍차 9,000원",
+"Taiwanese black tea ₩9,000"
+],
+[
+"밀크티 7,000원",
+"Milk tea ₩7,000"
+],
+[
+"또우화 9,000원",
+"Douhua (soy milk pudding) ₩9,000"
+]
+],
+"raw": {
+"rid": "UN5leDJRLv4x",
+"name": "란비",
+"addr": "서울특별시 서대문구 통일로39가길 31, 2층",
+"tel": "070-4099-4135",
+"lat": 37.5893259,
+"lng": 126.9425327,
+"week": "일:12:00-22:00(L21:30) 월:X 화:X 수:10:00-19:00(L18:30) 목:10:00-19:00(L18:30) 금:12:00-22:00(L21:30) 토:12:00-22:00(L21:30)",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "laoshanghai",
+"area": "mapo",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Lao Shanghai",
+"desc": [
+"신촌 2층의 중국차 찻집. 중국차와 대만차, 보이차를 자리마다 놓인 다구로 천천히 우려 마셔요.",
+"A Chinese tea house on the second floor in Sinchon. Brew Chinese, Taiwanese and pu-erh teas slowly with the tea set at your table."
+],
+"menu": [
+[
+"중국차 7,000원",
+"Chinese tea ₩7,000"
+],
+[
+"대만차 7,000원",
+"Taiwanese tea ₩7,000"
+],
+[
+"보이차 8,000원",
+"Pu-erh tea ₩8,000"
+]
+],
+"raw": {
+"rid": "S9zhC5TFvkbE",
+"name": "라오상하이",
+"addr": "서울특별시 서대문구 연세로12길 27, 2층",
+"tel": "0507-1406-1542",
+"lat": 37.5591219,
+"lng": 126.9385205,
+"week": "일:13:00-21:00 월:13:00-21:00 화:13:00-21:00 수:13:00-21:00 목:13:00-21:00 금:13:00-21:00 토:13:00-21:00",
+"tags": "",
+"mood": "조용한 3예쁜 1가성비좋은 1서민적인 1"
+}
+},
+{
+"id": "tianpang",
+"area": "mapo",
+"tea": [
+"black"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Tianpang",
+"desc": [
+"이화여대 앞 2층의 홍차 전문 찻집. 영국식 로열 밀크티와 얼그레이 밀크티에 구움과자를 곁들여요.",
+"A black tea house on the second floor near Ewha Womans University. British-style royal milk tea and Earl Grey milk tea with baked sweets."
+],
+"menu": [
+[
+"영국식 로열 밀크티 8,400원",
+"British-style royal milk tea ₩8,400"
+],
+[
+"로얄 얼그레이 밀크티 8,400원",
+"Royal Earl Grey milk tea ₩8,400"
+],
+[
+"구움과자세트 15,000원",
+"Baked sweets set ₩15,000"
+]
+],
+"raw": {
+"rid": "slgiHfQs8bzN",
+"name": "티앙팡",
+"addr": "서울특별시 서대문구 이화여대길 34, 2층",
+"tel": "0507-1378-4196",
+"lat": 37.5584482,
+"lng": 126.9460515,
+"week": "일:12:00-22:30 월:12:00-22:30 화:12:00-22:30 수:12:00-22:30 목:12:00-22:30 금:12:00-22:30 토:12:00-22:30",
+"tags": "",
+"mood": "조용한 12예쁜 10이국적/이색적 8고급스러운 7"
+}
+},
+{
+"id": "dajeongdo",
+"area": "north",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"hanok"
+],
+"scene": "table",
+"nameEn": "Dajeongdo Byeongin Yang",
+"desc": [
+"수유동 4·19 카페거리의 전통찻집. 한옥처럼 꾸민 자리에서 대추차와 오미자차, 수정과를 마셔요.",
+"A traditional teahouse on the 4.19 cafe street, Suyu-dong. Jujube tea, omija tea and sujeonggwa in a hanok-style room."
+],
+"menu": [
+[
+"대추차 9,500원",
+"Jujube tea ₩9,500"
+],
+[
+"오미자차 8,500원",
+"Omija tea ₩8,500"
+],
+[
+"수정과 8,300원",
+"Sujeonggwa (cinnamon punch) ₩8,300"
+]
+],
+"raw": {
+"rid": "o1ak0J6IaIVG",
+"name": "다정도 병인 양",
+"addr": "서울특별시 강북구 4.19로 41-1, 2층",
+"tel": "0507-1300-4190",
+"lat": 37.6469921,
+"lng": 127.0097024,
+"week": "일:11:00-22:00 월:11:00-22:00 화:11:00-22:00 수:11:00-22:00 목:11:00-22:00 금:11:00-22:00 토:11:00-22:00",
+"tags": "무료주차",
+"mood": "깔끔한 3지역주민이찾는 3고급스러운 2조용한 2격식있는 1가성비좋은 1"
+},
+"hoursNote": [
+"어린이는 들어갈 수 없는 곳(노키즈존)이라고 나와 있어요.",
+"Listed as a no-kids zone."
+]
+},
+{
+"id": "ongisadang",
+"area": "southwest",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Teahouse Ongi",
+"desc": [
+"동작구 사당로의 티하우스. 12가지 한약재로 만든 쌍화차와 꿀로 단맛을 낸 수정과를 직접 만들어요.",
+"A tea house on Sadang-ro, Dongjak-gu. Homemade ssanghwa tea with 12 herbs and sujeonggwa sweetened with honey."
+],
+"menu": [
+[
+"수제 쌍화차 10,000원",
+"Homemade ssanghwa tea ₩10,000"
+],
+[
+"수제 수정과 9,000원",
+"Homemade sujeonggwa ₩9,000"
+]
+],
+"raw": {
+"rid": "fdyF9EhDgGwH",
+"name": "티하우스 온기",
+"addr": "서울특별시 동작구 사당로 251, 1층",
+"tel": "0507-1346-5235",
+"lat": 37.4835029,
+"lng": 126.9756202,
+"week": "일:12:00-21:30 월:12:00-21:30 화:12:00-21:30 수:12:00-21:30 목:12:00-21:30 금:12:00-21:30 토:12:00-21:30",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "jeongwoo",
+"area": "southwest",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Jeongwoo Tea House",
+"desc": [
+"사당역 근처의 작은 티하우스. 보이 생차와 숙차, 호지차 밀크티, 말차와 요구르트를 섞은 말구르트를 내요.",
+"A small tea house near Sadang Station. Raw and ripe pu-erh, hojicha milk tea and a matcha yogurt drink."
+],
+"menu": [
+[
+"보이생차 12,000원",
+"Raw pu-erh tea ₩12,000"
+],
+[
+"보이숙차 8,500원",
+"Ripe pu-erh tea ₩8,500"
+],
+[
+"호지차 밀크티 7,000원",
+"Hojicha milk tea ₩7,000"
+]
+],
+"raw": {
+"rid": "WT9wmk5b8CL2",
+"name": "정우 티하우스",
+"addr": "서울특별시 동작구 동작대로9가길 18-1, 1층",
+"tel": "0507-1325-5642",
+"lat": 37.4796419,
+"lng": 126.9795018,
+"week": "일:12:00-20:00(L19:00) 월:12:00-20:00(L19:00) 화:X 수:X 목:12:00-20:00(L19:00) 금:12:00-21:00(L20:00) 토:12:00-21:00(L20:00)",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "jiyusangdo",
+"area": "southwest",
+"tea": [
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Jiyu Tea Sangdo",
+"desc": [
+"상도동 2층의 보이차 전문점. 설명을 들으며 오늘의 보이차를 한 주전자 마시고, 처음 만나는 보이차 체험도 할 수 있어요.",
+"A pu-erh specialist on the second floor in Sangdo-dong. Have a pot of the day's pu-erh with an explanation, or try the beginner tasting."
+],
+"menu": [
+[
+"오늘의 보이차 (한 주전자) 10,000원",
+"Pu-erh of the day (one pot) ₩10,000"
+],
+[
+"처음 만나는 보이차 체험 39,000원",
+"Beginner pu-erh tasting ₩39,000"
+]
+],
+"raw": {
+"rid": "gx4DJv66tlMY",
+"name": "지유명차 상도점",
+"addr": "서울특별시 동작구 상도로 332, 2층",
+"tel": "02-3280-8380",
+"lat": 37.4985257,
+"lng": 126.9513016,
+"week": "일:X 월:11:00-19:00 화:11:00-19:00 수:11:00-19:00 목:11:00-19:00 금:11:00-19:00 토:11:00-19:00",
+"tags": "",
+"mood": "조용한 1예쁜 1격식있는 1"
+},
+"cls": [
+"하루 차 수업(원데이 티클래스)이 있어요.",
+"One-day tea classes are available."
+]
+},
+{
+"id": "dongyangsurak",
+"area": "north",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dongyang Teahouse Suraksan",
+"desc": [
+"수락산역 근처의 넓은 전통찻집. 13가지 약재를 달인 쌍화차와 오미자 음료에 다과가 함께 나와요.",
+"A roomy traditional teahouse near Suraksan Station. Ssanghwa tea simmered with 13 herbs and omija drinks, served with small sweets."
+],
+"menu": [
+[
+"전통 쌍화차 7,000원",
+"Traditional ssanghwa tea ₩7,000"
+],
+[
+"오미자 에이드 6,000원",
+"Omija ade ₩6,000"
+]
+],
+"raw": {
+"rid": "uBCoWff9GcdR",
+"name": "동양찻집 수락산점",
+"addr": "서울특별시 노원구 동일로 1642",
+"tel": "0507-1384-1106",
+"lat": 37.6748975,
+"lng": 127.055544,
+"week": "일:11:00-21:30(L21:00) 월:11:00-21:30(L21:00) 화:11:00-21:30(L21:00) 수:11:00-21:30(L21:00) 목:11:00-21:30(L21:00) 금:11:00-21:30(L21:00) 토:11:00-21:30(L21:00)",
+"tags": "무료주차",
+"mood": "캐주얼한 3깔끔한 3지역주민이찾는 3고급스러운 2조용한 1시끌벅적한 1"
+}
+},
+{
+"id": "sansuhwa",
+"area": "yongsan",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Sansuhwa Tea House",
+"desc": [
+"한남동의 잎차 전문 티하우스. 보이차와 백모단, 보성녹차, 이무산 고수차를 다식과 함께 즐겨요.",
+"A loose-leaf tea house in Hannam-dong. Pu-erh, Bai Mu Dan, Boseong green tea and Yiwu mountain tea with small tea sweets."
+],
+"menu": [
+[
+"보이차 15,000원",
+"Pu-erh tea ₩15,000"
+],
+[
+"백모단 15,000원",
+"Bai Mu Dan white tea ₩15,000"
+],
+[
+"보성녹차 13,000원",
+"Boseong green tea ₩13,000"
+]
+],
+"raw": {
+"rid": "IteBBkIRjBIu",
+"name": "산수화",
+"addr": "서울특별시 용산구 한남대로20길 21-14",
+"tel": "02-749-3138",
+"lat": 37.5353125,
+"lng": 127.0089137,
+"week": "일:X 월:X 화:12:00-19:00 수:12:00-19:00 목:12:00-19:00 금:12:00-19:00 토:12:00-19:00",
+"tags": "발렛",
+"mood": ""
+}
+}
+]
+}

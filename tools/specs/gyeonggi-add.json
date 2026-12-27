@@ -1,0 +1,340 @@
+{
+"prov": "gyeonggi",
+"provKo": "경기",
+"provEn": "Gyeonggi",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "nugak",
+"area": "anyang",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Swieoganeun Nugak",
+"desc": [
+"안양 삼막마을 2층의 넓은 전통찻집. 쌍화차와 대추차, 생강차를 편한 값에 내요.",
+"A roomy traditional teahouse on the second floor in Sammak Village, Anyang. Ssanghwa, jujube and ginger tea at easy prices."
+],
+"menu": [
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+],
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"생강차 5,500원",
+"Ginger tea ₩5,500"
+]
+],
+"raw": {
+"rid": "Y0I5aRg9zNmM",
+"name": "쉬어가는누각",
+"addr": "경기 안양시 만안구 삼막로 51-3, 2층",
+"tel": "0507-1310-0335",
+"lat": 37.4240786,
+"lng": 126.9126761,
+"week": "일:11:00-22:00(L21:30) 월:11:00-22:00(L21:30) 화:11:00-22:00(L21:30) 수:11:00-22:00(L21:30) 목:11:00-22:00(L21:30) 금:11:00-22:00(L21:30) 토:11:00-22:00(L21:30)",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "arigotgan",
+"area": "anyang",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Arigotgan Teahouse",
+"desc": [
+"의왕 백운호수 근처, 덩굴이 우거진 전통찻집. 쌍화차와 약차, 메리골드·구절초 꽃차에 수제 한과를 곁들여요.",
+"A vine-covered traditional teahouse near Baegun Lake, Uiwang. Ssanghwa tea, herbal teas and marigold or gujeolcho flower tea with homemade Korean sweets."
+],
+"menu": [
+[
+"쌍화차 8,000원",
+"Ssanghwa tea ₩8,000"
+],
+[
+"꽃차 9,000원",
+"Flower tea ₩9,000"
+],
+[
+"약차 10,000원",
+"Herbal tea ₩10,000"
+]
+],
+"raw": {
+"rid": "IjjAX4DsKEXI",
+"name": "아리곳간 전통찻집",
+"addr": "경기 의왕시 학현로 170-66",
+"tel": "031-423-6464",
+"lat": 37.3844851,
+"lng": 127.0087703,
+"week": "일:10:00-21:00 월:10:00-21:00 화:10:00-21:00 수:10:00-21:00 목:10:00-21:00 금:10:00-21:00 토:10:00-21:00",
+"tags": "무료주차",
+"mood": "서민적인 2조용한 2가성비좋은 1숨은맛집 1예쁜 1경관/야경이좋은 1지역주민이찾는 1"
+}
+},
+{
+"id": "jeongrok",
+"area": "anyang",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Jeongnok",
+"desc": [
+"의왕 부곡동의 차분한 찻집. 대추차와 쌍화차, 꽃차와 꽃으로 만든 에이드를 좌식 자리에서 마셔요.",
+"A calm teahouse in Bugok, Uiwang. Jujube tea, ssanghwa tea, flower tea and flower ades, with floor seating."
+],
+"menu": [
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"쌍화차 7,000원",
+"Ssanghwa tea ₩7,000"
+],
+[
+"꽃차 7,000원",
+"Flower tea ₩7,000"
+]
+],
+"raw": {
+"rid": "SRfbY4EW8FLu",
+"name": "정록",
+"addr": "경기 의왕시 부곡공원길 5",
+"tel": "031-462-7781",
+"lat": 37.3150098,
+"lng": 126.9584203,
+"week": "일:12:00-20:00 월:X 화:11:00-21:00 수:11:00-21:00 목:11:00-21:00 금:11:00-21:00 토:11:00-21:00",
+"tags": "무료주차",
+"mood": "숨은맛집 2"
+}
+},
+{
+"id": "dokssanseong",
+"area": "suwon",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Dokseongsanseong Teahouse",
+"desc": [
+"오산 독산성 아래의 전통찻집. 한방차와 대추차, 인삼차, 도라지차처럼 약재로 우린 차가 다양해요.",
+"A traditional teahouse below Dokseongsanseong Fortress, Osan. A wide choice of herbal teas such as hanbang, jujube, ginseng and bellflower root tea."
+],
+"menu": [
+[
+"한방차 10,000원",
+"Hanbang herbal tea ₩10,000"
+],
+[
+"대추차 10,000원",
+"Jujube tea ₩10,000"
+],
+[
+"인삼차 9,000원",
+"Ginseng tea ₩9,000"
+]
+],
+"raw": {
+"rid": "6FGqeCFqzqiu",
+"name": "전통찻집독산성",
+"addr": "경기 오산시 지곶길 18-9",
+"tel": "031-377-2007",
+"lat": 37.1777245,
+"lng": 127.021172,
+"week": "일:10:00-18:00 월:X 화:10:00-18:00 수:10:00-18:00 목:10:00-18:00 금:10:00-18:00 토:10:00-18:00",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "chamagodoosan",
+"area": "suwon",
+"tea": [
+"dark",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Chamagodo Pu-erh Osan",
+"desc": [
+"오산천 가까이의 보이차 찻집. 레몬 아이스 보이차와 꽃차, 배도라지차를 3천~4천 원대에 내요.",
+"A pu-erh teahouse near Osancheon Stream. Iced lemon pu-erh, flower tea and pear-bellflower tea for around ₩3,000 to ₩4,000."
+],
+"menu": [
+[
+"레몬아이스보이차 4,000원",
+"Iced lemon pu-erh ₩4,000"
+],
+[
+"꽃차 (따뜻한 것) 3,000원",
+"Flower tea (hot) ₩3,000"
+],
+[
+"배도라지차 4,000원",
+"Pear and bellflower root tea ₩4,000"
+]
+],
+"raw": {
+"rid": "zZ8jU2oR4YOW",
+"name": "차마고도보이차",
+"addr": "경기 오산시 현충로 95, 1층",
+"tel": "0507-1326-5286",
+"lat": 37.1618493,
+"lng": 127.078885,
+"week": "일:10:00-20:00 월:10:00-20:00 화:10:00-20:00 수:10:00-20:00 목:10:00-20:00 금:10:00-20:00 토:X",
+"tags": "무료주차",
+"mood": "서민적인 2숨은맛집 1가성비좋은 1"
+}
+},
+{
+"id": "teachayeon",
+"area": "northeast",
+"tea": [
+"dark"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Teachayeon",
+"desc": [
+"양주 광적면의 정원 찻집. 다식과 함께 나오는 보이차를 마시고, 족욕을 하며 보이차를 마시는 코스도 있어요.",
+"A garden teahouse in Gwangjeok-myeon, Yangju. Pu-erh served with small sweets, and a course that pairs pu-erh with a foot bath."
+],
+"menu": [
+[
+"보이차 1종과 다식 (1인) 13,000원",
+"One pu-erh with sweets (per person) ₩13,000"
+],
+[
+"보이차 2종과 다식 (1인) 20,000원",
+"Two pu-erhs with sweets (per person) ₩20,000"
+],
+[
+"보이차와 족욕 코스 (1인) 30,000원",
+"Pu-erh and foot bath course (per person) ₩30,000"
+]
+],
+"raw": {
+"rid": "OjjAhMj0vomi",
+"name": "티차연",
+"addr": "경기 양주시 광적면 현석로 313-49",
+"tel": "0507-1335-6809",
+"lat": 37.832435,
+"lng": 126.9425256,
+"week": "일:10:00-22:00(L21:30) 월:10:00-22:00(L21:30) 화:X 수:10:00-22:00(L21:30) 목:10:00-22:00(L21:30) 금:10:00-22:00(L21:30) 토:10:00-22:00(L21:30)",
+"tags": "무료주차",
+"mood": "숨은맛집 1예쁜 1이국적/이색적 1경관/야경이좋은 1"
+}
+},
+{
+"id": "yedambucheon",
+"area": "anyang",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Yedam",
+"desc": [
+"부천시청역 근처의 전통찻집. 20년 동안 끓여 온 쌍화차가 대표 메뉴이고 쌍화밀크티도 있어요.",
+"A traditional teahouse near Bucheon City Hall Station. The signature ssanghwa tea has been brewed here for 20 years, and there is a ssanghwa milk tea too."
+],
+"menu": [
+[
+"쌍화차 5,000원",
+"Ssanghwa tea ₩5,000"
+],
+[
+"프리미엄 쌍화차 6,500원",
+"Premium ssanghwa tea ₩6,500"
+],
+[
+"쌍화밀크티 6,500원",
+"Ssanghwa milk tea ₩6,500"
+]
+],
+"raw": {
+"rid": "d6MZIcbENvFY",
+"name": "예담",
+"addr": "경기 부천시 원미구 길주로 243",
+"tel": "0507-1349-5080",
+"lat": 37.5043117,
+"lng": 126.7696537,
+"week": "일:12:30-21:30(L21:00) 월:12:30-21:30(L21:00) 화:12:30-21:30(L21:00) 수:12:30-21:30(L21:00) 목:12:30-21:30(L21:00) 금:12:30-21:30(L21:00) 토:12:30-21:30(L21:00)",
+"tags": "주차불가",
+"mood": "조용한 2약방의 향이 나는 1서민적인 1캐주얼한 1숨은맛집 1격식있는 1지역주민이찾는 1"
+}
+},
+{
+"id": "soyodasil",
+"area": "anyang",
+"tea": [
+"green",
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Soyo Dasil",
+"desc": [
+"역곡역 근처 2층의 다실. 제주 세작과 말차, 청귤에 보이차를 채운 소청감, 운남 백차를 내요.",
+"A tea room on the second floor near Yeokgok Station. Jeju sejak green tea, matcha, pu-erh aged in green tangerine and Yunnan white tea."
+],
+"menu": [
+[
+"세작녹차 8,000원",
+"Sejak green tea ₩8,000"
+],
+[
+"말차 11,000원",
+"Matcha ₩11,000"
+],
+[
+"운남 소청감 10,000원",
+"Yunnan pu-erh in green tangerine ₩10,000"
+]
+],
+"raw": {
+"rid": "v1S6V9G2kTgt",
+"name": "소요다실",
+"addr": "경기 부천시 소사구 부광로 13, 2층",
+"tel": "0507-1494-5512",
+"lat": 37.4835468,
+"lng": 126.8131991,
+"week": "일:12:00-22:00(L21:30) 월:X 화:12:00-22:00(L21:30) 수:12:00-22:00(L21:30) 목:12:00-22:00(L21:30) 금:12:00-22:00(L21:30) 토:12:00-22:00(L21:30)",
+"tags": "",
+"mood": "격식있는 1예쁜 1경관/야경이좋은 1"
+}
+}
+]
+}

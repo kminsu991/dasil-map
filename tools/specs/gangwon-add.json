@@ -1,0 +1,45 @@
+{
+"prov": "gangwon",
+"provKo": "강원",
+"provEn": "Gangwon",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "matthew",
+"area": "odae",
+"tea": [
+"black"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Matthew's Teahouse",
+"desc": [
+"정선 나전역 근처 골목의 작은 찻집. 영국인 주인이 얼그레이 밀크티 '런던 포그'와 차이 라떼를 내요. 오후 4시에 닫아요.",
+"A small teahouse in an alley near Najeon Station, Jeongseon. The British owner serves London Fog, an Earl Grey milk tea, and chai latte. It closes at 4 p.m."
+],
+"menu": [
+[
+"런던 포그 5,000원",
+"London Fog ₩5,000"
+],
+[
+"차이라떼 5,000원",
+"Chai latte ₩5,000"
+]
+],
+"raw": {
+"rid": "NOSIH4sTG6c4",
+"name": "매튜네 찻집",
+"addr": "강원 정선군 북평면 북평6길 24, 1층",
+"tel": "0507-1487-5675",
+"lat": 37.4488927,
+"lng": 128.6686838,
+"week": "일:10:00-16:00 월:10:00-16:00 화:X 수:10:00-16:00 목:10:00-16:00 금:10:00-16:00 토:10:00-16:00",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

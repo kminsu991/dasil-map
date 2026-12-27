@@ -1,0 +1,124 @@
+{
+"prov": "jeonnam",
+"provKo": "전남광주",
+"provEn": "Jeonnam-Gwangju",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "pyeonghwa",
+"area": "southwest",
+"tea": [
+"dark",
+"green"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Pyeonghwa Dawon",
+"desc": [
+"장흥읍의 한적한 다원 찻집. 5년 넘게 묵힌 발효차 '청태전'과 야생 찻잎으로 손수 만든 녹차를 내요.",
+"A secluded tea farm teahouse in Jangheung-eup. Cheongtaejeon, a coin-shaped tea aged over five years, and green tea handmade from wild leaves."
+],
+"menu": [
+[
+"청태전 7,000원",
+"Cheongtaejeon tea ₩7,000"
+],
+[
+"녹차 7,000원",
+"Green tea ₩7,000"
+],
+[
+"발효차 6,000원",
+"Fermented tea ₩6,000"
+]
+],
+"raw": {
+"rid": "Ea2KIVjsUwy1",
+"name": "평화다원",
+"addr": "전남광주 장흥군 장흥읍 외평길 170",
+"tel": "010-8615-1364",
+"lat": 34.6643282,
+"lng": 126.9149734,
+"week": "일:10:30-19:30 월:10:30-19:30 화:10:30-19:30 수:10:30-19:30 목:10:30-19:30 금:10:30-19:30 토:10:30-19:30",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "dasowon",
+"area": "southwest",
+"tea": [
+"dark"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dasowon",
+"desc": [
+"장흥 읍내의 갤러리 찻집. 장흥의 전통 발효차 청태전을 대표로 내고 꽃차도 있어요.",
+"A gallery teahouse in central Jangheung. Its signature is cheongtaejeon, the traditional fermented tea of Jangheung, and there is flower tea too."
+],
+"menu": [
+[
+"청태전 5,000원",
+"Cheongtaejeon tea ₩5,000"
+],
+[
+"꽃차 (가격 확인 필요)",
+"Flower tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "1fr5sUWLVnVY",
+"name": "다소원",
+"addr": "전남광주 장흥군 장흥읍 읍성로 163-1",
+"tel": "061-863-3201",
+"lat": 34.6794484,
+"lng": 126.9025409,
+"week": "일:X 월:10:00-20:30 화:10:00-20:30 수:10:00-20:30 목:10:00-20:30 금:10:00-20:30 토:10:00-20:30",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "nogyuwon",
+"area": "najumuan",
+"tea": [
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Nogyuwon",
+"desc": [
+"함평 대동면의 넓은 정원 찻집. 쌍화 한방차와 대추차에 구운 가래떡을 곁들여요. 좌식 자리와 야외 자리가 있어요.",
+"A teahouse with a large garden in Daedong-myeon, Hampyeong. Ssanghwa herbal tea and jujube tea with grilled rice cake, indoors on the floor or outside."
+],
+"menu": [
+[
+"쌍화 한방차 8,000원",
+"Ssanghwa herbal tea ₩8,000"
+],
+[
+"대추차 8,000원",
+"Jujube tea ₩8,000"
+]
+],
+"raw": {
+"rid": "Lx2skJaCHAeD",
+"name": "녹유원",
+"addr": "전남광주 함평군 대동면 대동길 101",
+"tel": "0507-1330-1469",
+"lat": 35.072193,
+"lng": 126.5390689,
+"week": "일:10:00-17:30 월:X 화:10:00-17:30 수:10:00-17:30 목:10:00-17:30 금:10:00-17:30 토:10:00-17:30",
+"tags": "무료주차",
+"mood": "시끌벅적한 1예쁜 1고급스러운 1조용한 1깔끔한 1숨은맛집 1경관/야경이좋은 1지역주민이찾는 1"
+}
+}
+]
+}

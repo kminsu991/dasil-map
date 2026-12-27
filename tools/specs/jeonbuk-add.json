@@ -1,0 +1,92 @@
+{
+"prov": "jeonbuk",
+"provKo": "전북",
+"provEn": "Jeonbuk",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "haruimsil",
+"area": "east",
+"tea": [
+"dark",
+"hanbang"
+],
+"mood": [
+"hanok",
+"view"
+],
+"scene": "hanok",
+"nameEn": "Haru",
+"desc": [
+"옥정호가 내려다보이는 임실의 한옥 찻집. 황차와 쌍화차를 마시며 호수 풍경을 즐겨요. 한옥 자리는 예약해야 한다고 해요.",
+"A hanok teahouse in Imsil overlooking Okjeongho Lake. Enjoy yellow tea or ssanghwa tea with the lake view. The hanok rooms are said to need a booking."
+],
+"menu": [
+[
+"황차 (가격 확인 필요)",
+"Yellow (lightly fermented) tea (price to be confirmed)"
+],
+[
+"쌍화차 (가격 확인 필요)",
+"Ssanghwa tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "uJduUuQAJvaz",
+"name": "하루",
+"addr": "전북 임실군 운암면 강운로 1175-17",
+"tel": "0507-1346-5076",
+"lat": 35.6038728,
+"lng": 127.1131507,
+"week": "일:11:00-17:00(L16:30) 월:11:00-17:00(L16:30) 화:11:00-17:00(L16:30) 수:11:00-17:00(L16:30) 목:11:00-17:00(L16:30) 금:11:00-17:00(L16:30) 토:11:00-17:00(L16:30)",
+"tags": "무료주차",
+"mood": "경관/야경이 좋은 4경관/야경이좋은 4깔끔한 4조용한 3격식있는 3고급스러운 2시끌벅적한 1"
+},
+"hoursNote": [
+"월·화·수요일은 쉰다는 글도 있어요. 전화로 확인하고 가세요. 마지막 주문은 16:30이에요.",
+"Some posts say it closes Monday to Wednesday, so call first. Last order is 16:30."
+]
+},
+{
+"id": "sanneomeo",
+"area": "east",
+"tea": [
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Sanneomeo",
+"desc": [
+"순창 복흥면의 한적한 전통찻집. 정읍 샘골시장에서 고른 국산 재료로 쌍화차와 대추차를 달여요.",
+"A secluded traditional teahouse in Bokheung-myeon, Sunchang. Ssanghwa and jujube tea simmered from Korean ingredients chosen at Jeongeup's Saemgol Market."
+],
+"menu": [
+[
+"쌍화차 8,000원",
+"Ssanghwa tea ₩8,000"
+],
+[
+"대추차 7,000원",
+"Jujube tea ₩7,000"
+],
+[
+"더덕즙 8,000원",
+"Deodeok juice ₩8,000"
+]
+],
+"raw": {
+"rid": "RhrRTu0iiWx7",
+"name": "산너머",
+"addr": "전북 순창군 복흥면 화양로 309",
+"tel": "0507-1345-4422",
+"lat": 35.4735969,
+"lng": 126.9199082,
+"week": "일:10:00-20:00 월:10:00-20:00 화:10:00-20:00 수:10:00-20:00 목:10:00-20:00 금:10:00-20:00 토:10:00-20:00",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

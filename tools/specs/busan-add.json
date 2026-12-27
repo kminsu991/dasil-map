@@ -1,0 +1,218 @@
+{
+"prov": "busan",
+"provKo": "부산",
+"provEn": "Busan",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "hyangsanjae",
+"area": "central",
+"tea": [
+"dark",
+"black"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Hyangsanjae Cultural Center",
+"desc": [
+"동래 낙민동 주택에 자리한 차와 향의 공간. 차를 30여 년 이어 온 주인이 여러 차를 차례로 우려 주는 수업으로 운영해요.",
+"A space for tea and incense in a house in Nangmin-dong, Dongnae. Run as sessions in which the host, with some 30 years in tea, brews several teas in turn."
+],
+"menu": [
+[
+"그룹 클래스 (90분) 50,000원",
+"Group class (90 min) ₩50,000"
+],
+[
+"스페셜 클래스 (120분) 100,000원",
+"Special class (120 min) ₩100,000"
+]
+],
+"raw": {
+"rid": "vcxeOAyd0mNf",
+"name": "향산재문화원",
+"addr": "부산광역시 동래구 충렬대로272번가길 6-1",
+"tel": "010-2854-7000",
+"lat": 35.1999163,
+"lng": 129.0895434,
+"week": "일:10:00-20:00 월:10:00-20:00 화:10:00-20:00 수:10:00-20:00 목:10:00-20:00 금:10:00-20:00 토:10:00-20:00",
+"tags": "",
+"mood": ""
+},
+"hoursNote": [
+"가기 전에 전화나 인스타그램으로 일정을 확인하고 예약하세요.",
+"Check the schedule and book by phone or Instagram before you go."
+],
+"cls": [
+"차 수업(그룹, 스페셜)으로 차를 마셔요.",
+"Tea is served through group and special classes."
+],
+"book": true
+},
+{
+"id": "teaone",
+"area": "central",
+"tea": [
+"herb",
+"black"
+],
+"mood": [
+"view"
+],
+"scene": "garden",
+"nameEn": "TEA1",
+"desc": [
+"범어사 가는 길 숲속의 넓은 찻집. 물소리와 나무를 가까이 두고 매화꽃차와 홍차, 파이를 즐겨요. 밤늦게까지 열어요.",
+"A large teahouse in the woods on the way to Beomeosa Temple. Plum blossom tea, black tea and pastries beside trees and running water, open late."
+],
+"menu": [
+[
+"매화꽃차 7,000원",
+"Plum blossom tea ₩7,000"
+],
+[
+"홍차 (가격 확인 필요)",
+"Black tea (price to be confirmed)"
+],
+[
+"퀸 아망 6,500원",
+"Kouign-amann ₩6,500"
+]
+],
+"raw": {
+"rid": "KZDE0pGku5qS",
+"name": "TEA1",
+"addr": "부산광역시 금정구 범어사로 363",
+"tel": "051-508-2202",
+"lat": 35.2788778,
+"lng": 129.0800514,
+"week": "일:10:00-23:00(L22:30) 월:10:00-23:00(L22:30) 화:10:00-23:00(L22:30) 수:10:00-23:00(L22:30) 목:10:00-23:00(L22:30) 금:10:00-23:00(L22:30) 토:10:00-23:00(L22:30)",
+"tags": "무료주차",
+"mood": "경관/야경이좋은 9예쁜 3지역주민이찾는 2숨은맛집 2깔끔한 2조용한 1"
+}
+},
+{
+"id": "dadambeomeo",
+"area": "central",
+"tea": [
+"dark",
+"hanbang"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Dadam Beomeosa",
+"desc": [
+"범어사 아래 금샘로의 전통찻집. 보이차와 우전, 세작, 대추차까지 차 종류가 넓고 좌식 자리가 있어요.",
+"A traditional teahouse on Geumsaem-ro below Beomeosa Temple. A wide list from pu-erh, ujeon and sejak green tea to jujube tea, with floor seating."
+],
+"menu": [
+[
+"보이차 12,000원",
+"Pu-erh tea ₩12,000"
+],
+[
+"우전 10,000원",
+"Ujeon green tea ₩10,000"
+],
+[
+"대추차 11,000원",
+"Jujube tea ₩11,000"
+]
+],
+"raw": {
+"rid": "T6eTD4FoTiox",
+"name": "다담",
+"addr": "부산광역시 금정구 금샘로 586",
+"tel": "051-583-5333",
+"lat": 35.2745684,
+"lng": 129.0852067,
+"week": "일:11:00-22:00(L21:15) 월:11:00-22:00(L21:15) 화:11:00-22:00(L21:15) 수:11:00-22:00(L21:15) 목:11:00-22:00(L21:15) 금:11:00-22:00(L21:15) 토:11:00-22:00(L21:15)",
+"tags": "",
+"mood": ""
+}
+},
+{
+"id": "darakjae",
+"area": "central",
+"tea": [
+"black",
+"herb"
+],
+"mood": [
+"hanok"
+],
+"scene": "hanok",
+"nameEn": "Darakjae",
+"desc": [
+"화명동의 한옥풍 전통찻집. 한국차부터 홍차, 허브차까지 종류가 많고 좌식 자리와 따로 쓰는 방이 있어요.",
+"A hanok-style teahouse in Hwamyeong-dong. A long list from Korean tea to black and herbal tea, with floor seating and private rooms."
+],
+"menu": [
+[
+"아쌈 홍차 (가격 확인 필요)",
+"Assam black tea (price to be confirmed)"
+],
+[
+"캐모마일 (가격 확인 필요)",
+"Chamomile tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "VA4rHZCWKsWV",
+"name": "다락재",
+"addr": "부산광역시 북구 금곡대로 180",
+"tel": "051-365-0527",
+"lat": 35.2248875,
+"lng": 129.0101638,
+"week": "일:12:30-21:00 월:12:30-22:30 화:12:30-22:30 수:12:30-22:30 목:12:30-22:30 금:12:30-22:30 토:12:30-22:30",
+"tags": "",
+"mood": "숨은맛집 2격식있는 2조용한 2깔끔한 2지역주민이찾는 2예쁜 1서민적인 1고급스러운 1"
+}
+},
+{
+"id": "gitbi",
+"area": "central",
+"tea": [
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Tea Room Gitbi",
+"desc": [
+"덕천로의 깔끔한 티룸. 메리골드차와 연잎차, 발효무우차처럼 꽃과 잎으로 만든 차를 5천 원에 내요.",
+"A neat tea room on Deokcheon-ro. Marigold, lotus leaf and fermented radish teas for ₩5,000 each."
+],
+"menu": [
+[
+"메리골드차 5,000원",
+"Marigold tea ₩5,000"
+],
+[
+"연잎차 5,000원",
+"Lotus leaf tea ₩5,000"
+],
+[
+"발효무우차 5,000원",
+"Fermented radish tea ₩5,000"
+]
+],
+"raw": {
+"rid": "D5LDljL0IlwV",
+"name": "티룸깃비",
+"addr": "부산광역시 북구 덕천로 203, 1층",
+"tel": "0507-1369-7193",
+"lat": 35.2110717,
+"lng": 129.0265428,
+"week": "일:X 월:09:00-21:00(L20:45) 화:09:00-21:00(L20:45) 수:09:00-21:00(L20:45) 목:09:00-21:00(L20:45) 금:09:00-21:00(L20:45) 토:09:00-21:00(L20:45)",
+"tags": "",
+"mood": ""
+}
+}
+]
+}
