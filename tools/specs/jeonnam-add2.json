@@ -1,0 +1,47 @@
+{
+"prov": "jeonnam",
+"provKo": "전남광주",
+"provEn": "Jeonnam-Gwangju",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "baengnyeonga",
+"area": "gurye",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"hanok",
+"garden"
+],
+"scene": "hanok",
+"nameEn": "Baengnyeonga",
+"desc": [
+"곡성 옥과면의 오래된 한옥 카페. 국내산 대추로 만든 수제 대추차와 쌍화차를 정원 곁에서 즐겨요.",
+"An old hanok cafe in Okgwa-myeon, Gokseong. Homemade jujube tea from Korean jujubes and ssanghwa tea beside the garden."
+],
+"menu": [
+[
+"수제 대추차 7,000원",
+"Homemade jujube tea ₩7,000"
+],
+[
+"쌍화차 9,000원",
+"Ssanghwa tea ₩9,000"
+]
+],
+"raw": {
+"rid": "vi5VqtqtiAoX",
+"name": "백년가",
+"addr": "전남광주 곡성군 옥과면 옥과6길 9",
+"tel": "0507-1353-0165",
+"lat": 35.277783,
+"lng": 127.1344489,
+"week": "일:12:30-21:00 월:10:30-17:00(L16:30) 화:X 수:10:30-21:00(L20:30) 목:10:30-21:00(L20:30) 금:10:30-21:00(L20:30) 토:10:30-21:00(L20:30)",
+"tags": "무료주차",
+"mood": "경관/야경이좋은 1서민적인 1캐주얼한 1가성비좋은 1예쁜 1"
+}
+}
+]
+}

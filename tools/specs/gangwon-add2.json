@@ -1,0 +1,53 @@
+{
+"prov": "gangwon",
+"provKo": "강원",
+"provEn": "Gangwon",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "cheonghwang",
+"area": "sokcho",
+"tea": [
+"hanbang"
+],
+"mood": [
+"view"
+],
+"scene": "hanok",
+"nameEn": "Cheonghwang",
+"desc": [
+"고성 화암사 안의 전통찻집. 창가 자리에서 수바위를 바라보며 생강차와 쌍화탕을 마셔요.",
+"A traditional teahouse inside Hwaamsa Temple, Goseong. Have ginger tea or ssanghwa tang by the window facing Subawi Rock."
+],
+"menu": [
+[
+"생강차 6,000원",
+"Ginger tea ₩6,000"
+],
+[
+"쌍화탕 (가격 확인 필요)",
+"Ssanghwa tang (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "DbV9R7jdxSvF",
+"name": "청황",
+"addr": "강원 고성군 토성면 화암사길 100",
+"tel": "033-633-9998",
+"lat": 38.2263223,
+"lng": 128.4711825,
+"week": "일:09:00-17:00 월:09:00-17:00 화:09:00-17:00 수:09:00-17:00 목:09:00-17:00 금:09:00-17:00 토:09:00-17:00",
+"tags": "",
+"mood": "경관/야경이좋은 1"
+},
+"hoursNote": [
+"다녀온 사람의 글에 적힌 시간이에요. 가기 전에 전화로 확인하세요.",
+"These hours come from a visitor's post. Call before you go."
+],
+"parkNote": [
+"화암사 주차장을 써요. 주차비가 있다고 나와 있어요.",
+"Use the Hwaamsa Temple car park. A fee is listed."
+]
+}
+]
+}

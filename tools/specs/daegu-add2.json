@@ -1,0 +1,50 @@
+{
+"prov": "daegu",
+"provKo": "대구",
+"provEn": "Daegu",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "chahyang",
+"area": "outskirts",
+"tea": [
+"green",
+"hanbang"
+],
+"mood": [
+"garden"
+],
+"scene": "garden",
+"nameEn": "Chahyang Malli",
+"desc": [
+"군위 팔공산 한티로의 전통찻집. 넓은 마당과 계곡을 곁에 두고 우전 작설차와 말차, 대추차를 마셔요.",
+"A traditional teahouse on Hanti-ro, Palgongsan, Gunwi. Ujeon jakseol green tea, matcha and jujube tea beside a wide yard and a stream."
+],
+"menu": [
+[
+"우전 작설차 7,000원",
+"Ujeon jakseol green tea ₩7,000"
+],
+[
+"말차 5,000원",
+"Matcha ₩5,000"
+],
+[
+"대추차 5,000원",
+"Jujube tea ₩5,000"
+]
+],
+"raw": {
+"rid": "ZfIzLps9xPPw",
+"name": "차향만리",
+"addr": "대구광역시 군위군 부계면 한티로 1788-10",
+"tel": "054-383-7691",
+"lat": 36.0386664,
+"lng": 128.6409483,
+"week": "일:12:00-21:00 월:12:00-21:00 화:12:00-21:00 수:12:00-21:00 목:12:00-21:00 금:12:00-21:00 토:12:00-21:00",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

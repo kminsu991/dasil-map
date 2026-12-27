@@ -1,0 +1,87 @@
+{
+"prov": "seoul",
+"provKo": "서울",
+"provEn": "Seoul",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "teahousenani",
+"area": "north",
+"tea": [
+"black"
+],
+"mood": [
+"exotic"
+],
+"scene": "table",
+"nameEn": "Tea House Nani",
+"desc": [
+"중랑구 신내동 골목의 홍차 전문 찻집. 향을 맡고 맛을 본 뒤 밀크티와 직접 섞은 블렌딩 티를 고를 수 있어요.",
+"A black tea house in a Sinnae-dong alley, Jungnang-gu. Smell and taste before choosing a milk tea or one of the house blends."
+],
+"menu": [
+[
+"프리미엄 밀크티 (가격 확인 필요)",
+"Premium milk tea (price to be confirmed)"
+],
+[
+"블렌딩 티 (가격 확인 필요)",
+"Blended tea (price to be confirmed)"
+]
+],
+"raw": {
+"rid": "pHCzZrkVzCAh",
+"name": "티하우스나니",
+"addr": "서울특별시 중랑구 용마산로117길 26, 1층",
+"tel": "02-433-2726",
+"lat": 37.6002654,
+"lng": 127.0987635,
+"week": "일:10:00-18:00(L16:00) 월:10:00-18:00(L16:00) 화:10:00-18:00(L16:00) 수:10:00-18:00(L16:00) 목:10:00-18:00(L16:00) 금:10:00-18:00(L16:00) 토:10:00-18:00(L16:00)",
+"tags": "",
+"mood": "이국적/이색적 4예쁜 4고급스러운 4조용한 3깔끔한 2지역주민이찾는 2"
+},
+"hoursNote": [
+"지도 앱마다 문 여는 시간과 목요일 휴무가 다르게 나와요. 가기 전에 전화로 확인하세요.",
+"Map apps disagree on opening hours and on whether it closes on Thursdays. Call before you go."
+]
+},
+{
+"id": "yogodang",
+"area": "gangnam",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"neat"
+],
+"scene": "table",
+"nameEn": "Yogodang",
+"desc": [
+"사당역 근처 4층의 차와 쌀 디저트 카페. 유자쌍화와 대추차, 배도라지차에 다과가 나오는 한방차 한상이 있어요.",
+"A tea and rice dessert cafe on the fourth floor near Sadang Station. The herbal tea set pairs yuja ssanghwa, jujube or pear-bellflower tea with small sweets."
+],
+"menu": [
+[
+"한방차 한상 8,500원",
+"Herbal tea set with sweets ₩8,500"
+],
+[
+"계절꽃 에이드 6,500원",
+"Seasonal flower ade ₩6,500"
+]
+],
+"raw": {
+"rid": "aVmefzNjK9RM",
+"name": "요고당",
+"addr": "서울특별시 서초구 방배천로 12-9, 4층",
+"tel": "010-3067-8254",
+"lat": 37.47764,
+"lng": 126.983508,
+"week": "일:12:00-22:00 월:X 화:12:00-22:00(L21:45) 수:12:00-22:00(L21:45) 목:12:00-22:00(L21:45) 금:12:00-22:00(L21:45) 토:12:00-22:00(L21:45)",
+"tags": "",
+"mood": ""
+}
+}
+]
+}

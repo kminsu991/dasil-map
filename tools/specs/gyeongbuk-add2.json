@@ -1,0 +1,50 @@
+{
+"prov": "gyeongbuk",
+"provKo": "경북",
+"provEn": "Gyeongbuk",
+"checked": "2026년 12월 27일",
+"houses": [
+{
+"id": "yonggung",
+"area": "andong",
+"tea": [
+"hanbang",
+"herb"
+],
+"mood": [
+"hanok"
+],
+"scene": "table",
+"nameEn": "Cafe Yonggung",
+"desc": [
+"예천 용궁면의 아담한 카페. 직접 달인 걸쭉한 대추탕과 국화차, 유자차를 온돌 자리에서 마셔요.",
+"A small cafe in Yonggung-myeon, Yecheon. Thick house-simmered jujube tang, chrysanthemum tea and yuja tea on a heated floor."
+],
+"menu": [
+[
+"수제 대추탕 6,000원",
+"Homemade jujube tang ₩6,000"
+],
+[
+"국화차 4,500원",
+"Chrysanthemum tea ₩4,500"
+],
+[
+"유자차 5,000원",
+"Yuja tea ₩5,000"
+]
+],
+"raw": {
+"rid": "2TUTsm4Y6h7t",
+"name": "카페용궁",
+"addr": "경북 예천군 용궁면 용궁로 118",
+"tel": "054-655-3080",
+"lat": 36.6074553,
+"lng": 128.2780724,
+"week": "일:12:00-21:00(L20:30) 월:12:00-21:00(L20:30) 화:12:00-21:00(L20:30) 수:12:00-21:00(L20:30) 목:X 금:12:00-21:00(L20:30) 토:12:00-21:00(L20:30)",
+"tags": "",
+"mood": "서민적인 1"
+}
+}
+]
+}
