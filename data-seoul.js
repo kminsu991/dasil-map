@@ -119,7 +119,7 @@ HOUSES.push(...[
     desc:"서울숲 옆 밀크티 티룸. 향을 맡아 보고 차를 고를 수 있어요.",
     menu:["홍콩 밀크티 6,900원","얼그레이 코코 밀크티 6,900원","바스크치즈케이크 7,900원"],
     quiet:"mid", quietNote:"조용하다는 후기와 예쁘다는 후기가 비슷하게 있어요.", park:"none", parkNote:"주차는 안 돼요. 근처 공영주차장을 이용하세요.",
-    src:[dc("OewcHkLxF5qy"),["케이트립팁스","https://www.ktriptips.com/kor/food/2895090"]] },
+    src:[dc("OewcHkLxF5qy"),["K-Trip Tips","https://www.ktriptips.com/kor/food/2895090"]] },
 
   { id:"osul1979", prov:"seoul", name:"오설록 티하우스 1979점", region:"yongsan", lat:37.5287912, lng:126.9686735, addr:"서울 용산구 한강대로 100, 아모레퍼시픽 1층", tel:"070-5172-1171",
     hours:["11:00","19:00"], closed:[], except:{0:["11:00","20:00"],6:["11:00","20:00"]}, hoursNote:"마지막 주문은 닫기 30분 전이에요.", tea:["green"], mood:["neat"], scene:"table",
