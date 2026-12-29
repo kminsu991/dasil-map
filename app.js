@@ -19,6 +19,7 @@ const colorOf = h => TEA[h.tea[0]]?.[1] || "#66757a";
 
 /* 지역 자료 파일(data-지역.js)에 들어 있는 영어 글을 합침 */
 for (const m of self.EN_MORE || []) Object.assign(EN.HOUSES, m);
+for (const id in self.EN_NOTES || {}) EN.HOUSES[id] = { ...EN.HOUSES[id], hoursNote: [EN.HOUSES[id].hoursNote, self.EN_NOTES[id]].filter(Boolean).join(" ") }; // data-check.js의 안내
 
 /* ---------- 시·도 ---------- */
 const PROV = Object.fromEntries(PROVS.map(p => [p.id, p]));
@@ -29,13 +30,12 @@ const areaName = h => L(...areaPair(h));
 let cur = null; // 지금 보는 시·도. null이면 전국
 const whereText = h => (cur ? "" : provName(h.prov) + " · ") + areaName(h);
 const enDate = s => { const [y, m, d] = s.match(/\d+/g).map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(L("ko", "en-GB", "zh-CN", "ja-JP"), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
-/* 정보 확인일. 나중에 넣은 찻집은 자료 파일의 checked에 따로 적고, 없으면 시·도의 날짜를 씁니다. */
+/* 정보 확인일. 다시 확인했거나 나중에 넣은 찻집은 checked에 따로 적고, 없으면 시·도의 날짜를 씁니다. */
 const checkedKo = h => h.checked || PROV[h.prov].checked;
 const checkedOf = h => L(checkedKo(h), enDate(checkedKo(h)));
-const checkedList = houses => {
-  const days = list => [...new Set(list.map(checkedKo))].sort().map(d => L(d, enDate(d)));
-  const old = days(houses.filter(h => !h.checked)).join(", "), more = days(houses.filter(h => h.checked)).join(", ");
-  return more ? L(`${old} (나중에 넣은 곳은 ${more})`, `${old} (teahouses added later: ${more})`, `${old}（后来新增的茶馆：${more}）`, `${old}（あとから追加した茶房：${more}）`) : old;
+const checkedList = houses => { // 가장 최근 날짜를 먼저, 그 전에 확인한 날은 괄호 안에
+  const [last, ...before] = [...new Set(houses.map(checkedKo))].sort().reverse(), day = d => L(d, enDate(d)), old = before.reverse().map(day).join(", ");
+  return old ? L(`${last} (일부 찻집은 ${old})`, `${day(last)} (some teahouses: ${old})`, `${day(last)}（部分茶馆：${old}）`, `${day(last)}（一部の茶房：${old}）`) : day(last);
 };
 
 /* ---------- 영업 상태 (한국 시각) ---------- */

@@ -54,7 +54,7 @@ HOUSES.push(...[
     src:[dc("bP1jSk09zAh1")] },
 
   { id:"greendahyang", prov:"jeonnam", name:"그린다향", region:"boseong", lat:34.7134044, lng:127.0876584, addr:"전남광주 보성군 보성읍 녹차로 750, 봇재", tel:"061-850-8491",
-    hours:["10:00","20:00"], closed:[], tea:["green"], mood:["view"], scene:"field",
+    hours:["10:00","21:00"], closed:[], tea:["green"], mood:["view"], scene:"field",
     desc:"보성 봇재 건물 안의 넓은 찻집. 보성 우전을 다기에 우려 마셔요.",
     menu:["우전 1인 8,000원","우전 2인 12,000원","오미자레몬 5,000원"],
     quiet:"mid", quietNote:"풍경이 좋다는 후기가 많고, 손님이 많다는 후기도 있어요.", park:"yes", parkNote:"넓은 무료 주차장이 있어요.",

@@ -162,7 +162,7 @@ HOUSES.push(...[
     cls:"티블렌딩 원데이 클래스가 있어요 (30,000원).", src:[dc("gYUBBJHTJC6L")] },
 
   { id:"baengnok", prov:"gyeongnam", name:"백록림", region:"gimhae", lat:35.4501773, lng:129.0802616, addr:"경남 양산시 하북면 녹동길 6-132", tel:"0507-1342-2606",
-    hours:["10:00","17:00"], closed:[3], except:{0:["10:00","18:00"],4:["10:00","18:00"],6:["10:00","18:00"]}, tea:["hanbang"], mood:["hanok","view"], scene:"hanok",
+    hours:["10:00","17:00"], closed:[3], except:{0:["10:00","18:00"],6:["10:00","18:00"]}, tea:["hanbang"], mood:["hanok","view"], scene:"hanok",
     desc:"양산 하북면 산 위쪽의 한옥 카페. 밀양 대추로 만든 대추차와 수제 푸딩을 숲 풍경과 함께 즐겨요.",
     menu:["수제 대추차 6,500원","수제 커스터드 푸딩 5,800원"],
     quiet:"quiet", quietNote:"조용하고 경치가 좋다는 후기가 많아요.", park:"yes", parkNote:"무료 주차가 된다고 나와 있어요. 가는 길이 가파르다는 후기가 있어요.",

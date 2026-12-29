@@ -48,7 +48,7 @@ const out = H.map(h => {
 const count = P.map(p => `${p.ko} ${H.filter(h => h.prov === p.id).length}`).join(", ");
 const doc = {
   title: "다실 지도 찻집 자료",
-  checked: "2026년 12월 16일~27일",
+  checked: "2026년 12월 16일~29일",
   note: "인터넷 자료(주로 다이닝코드)로 확인했고 전화로 확인하지는 않았어요. 영업확인필요_요일이나 '확인'이 들어간 메모가 있는 곳은 가기 전에 확인이 필요해요.",
   count: `${out.length}곳 (${count})`,
   teahouses: out
