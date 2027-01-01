@@ -489,6 +489,23 @@ $("list").addEventListener("pointerover", e => setHot(e.target.closest(".card")?
 $("list").addEventListener("pointerleave", () => setHot(null));
 $("list").addEventListener("focusin", e => setHot(e.target.closest(".card")?.dataset.id || null));
 
+/* ---------- 오늘 영업 확인 ----------
+   우리 자료는 평소 시간이라, 그날 바뀐 시간은 지도 서비스의 그 찻집 화면에서 보게 합니다. */
+/* 공휴일과 대체공휴일 (2027년 월력요항). 해마다 다음 해 날짜를 더해 주세요. */
+const HOLIDAYS = new Set(["2027-01-01", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09", "2027-03-01", "2027-05-01", "2027-05-03", "2027-05-05", "2027-05-13", "2027-06-06", "2027-07-17", "2027-07-19", "2027-08-15", "2027-08-16", "2027-09-14", "2027-09-15", "2027-09-16", "2027-10-03", "2027-10-04", "2027-10-09", "2027-10-11", "2027-12-25", "2027-12-27"]);
+/* 지도에서 찾을 말: 광역시는 "서울 종로구 이름", 시·군은 "군산시 이름" */
+function findText(h) {
+  const [a, b] = h.ko.addr.split(" "), city = a === "전남광주" ? "광주" : a;
+  return (/구$/.test(b) ? `${city} ${b}` : /[시군]$/.test(b) ? b : city) + " " + h.ko.name;
+}
+function liveCheck(h) {
+  const q = encodeURIComponent(findText(h)), kakao = h.src.find(x => x[1].startsWith("https://place.map.kakao.com/"))?.[1];
+  const link = (url, name) => `<a class="btn" target="_blank" rel="noopener" href="${url}">${name}</a>`;
+  const K = link(kakao || `https://map.kakao.com/?q=${q}`, L("카카오맵", "KakaoMap")), N = link(`https://map.naver.com/p/search/${q}`, L("네이버", "Naver", "Naver", "Naver")), G = link(`https://www.google.com/maps/search/?api=1&query=${q}`, L("구글", "Google", "Google", "Google"));
+  const holiday = HOLIDAYS.has(now().date) ? `<p class="holiday">${L("오늘은 공휴일이라 쉬거나 시간이 다를 수 있어요.", "Today is a public holiday in Korea, so it may be closed or keep different hours.", "今天是韩国的公休日，可能休息或调整营业时间。", "今日は韓国の祝日のため、休業や時間変更の場合があります。")}</p>` : "";
+  return `<div class="live"><dt>${L("오늘 영업 확인하기", "Check today's hours", "查看今天的营业时间", "今日の営業を確認")}</dt><dd>${holiday}<p class="links">${kakao ? K + N + G : N + G + K}</p><small>${L("갑자기 쉬거나 시간이 바뀐 날은 여기에 먼저 나오기도 해요. 안 나오면 전화로 물어보세요.", "Sudden closures and changed hours often show up here first. If not, please call.", "临时休息或时间变动有时会先显示在这里。如果没有，请打电话询问。", "急な休業や時間変更は、ここに先に出ることがあります。出ていなければ電話で確認してください。")}</small></dd></div>`;
+}
+
 /* ---------- 상세 ---------- */
 const dlg = $("detail");
 function openDetail(id) {
@@ -498,7 +515,8 @@ function openDetail(id) {
   dlg.innerHTML = `<div class="shutbar"><button class="close" id="dClose">${L("닫기", "Close")}</button></div><div class="hero">${picture(h, true)}</div><div class="body">
     <h2 id="dName">${h.name}${L("", `<small lang="ko">${h.ko.name}</small>`)}</h2><p class="where">${provName(h.prov)} · ${areaName(h)} · ${h.mood.map(m => MOOD[m]).join(", ")}</p><p class="lead">${h.desc}</p>
     <div class="marks">${markBtns(h.id)}</div>
-    <dl>${row(L("오늘", "Today"), `<span class="${s[0]}">${s[1]}</span>`, s[0] === "ask" ? L("오늘 여는지 자료마다 달라요. 전화로 확인하고 가세요.", "Sources disagree about today. Please call before you go.") : L("등록된 영업시간 기준", "Based on listed hours"))}
+    <dl>${row(L("오늘", "Today"), `<span class="${s[0]}">${s[1]}</span>`, s[0] === "ask" ? L("오늘 여는지 자료마다 달라요. 전화로 확인하고 가세요.", "Sources disagree about today. Please call before you go.") : L("평소 영업시간 기준", "Based on usual hours", "根据平时的营业时间", "通常の営業時間による"))}
+    ${liveCheck(h)}
     ${row(L("영업시간", "Hours"), h.hours.join(L("~", "–")), ex + (h.hoursNote || ""))}
     ${row(L("쉬는 날", "Days off"), closedText(h))}
     ${row(L("주차", "Parking"), PARK[h.park], h.parkNote)}
